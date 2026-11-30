@@ -1,0 +1,841 @@
+{
+    "estrategia": "nova_estrategia_2",
+    "id_execucao": "fecam_cenario1_cifar100_inc20_resnet_seed2002_20261129_165949",
+    "nome_config": "fecam_cenario1_cifar100_inc20_resnet",
+    "arquivo_config": "/home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/config_fecam.json",
+    "configuracao_efetiva": {
+        "seed": 2002,
+        "dataset": "cifar100",
+        "num_tasks": 5,
+        "classes_por_tarefa": 20,
+        "classificador": "fecam",
+        "backbone": "resnet18",
+        "transformacao": null,
+        "embedding_dim": 512,
+        "perfil": "cenario1_cifar100_inc20_resnet",
+        "fecam": {
+            "alpha1": 1.0,
+            "alpha2": 1.0,
+            "tukey_beta": 0.5
+        },
+        "gauss_ca": null,
+        "pseudo_negativos": {
+            "modo": "nenhum",
+            "nota_modo": "'nenhum' reproduz a Nova Estratégia 1 (linha de base); 'gauss' = sorteio direto das gaussianas; 'is' = amostragem por importância focada onde há vazamento (recomendado começar por aqui); 'gfn' = GFlowNet híbrida com buffer do 'is' (só se o ESS do 'is' ficar muito baixo).",
+            "por_lote": 48,
+            "nota_por_lote": "Pseudo-negativos somados a cada lote real (default = batch_size).",
+            "lambda_pn": 0.5,
+            "nota_lambda_pn": "Peso da CE dos pseudo-negativos na perda total.",
+            "beta": 5.0,
+            "nota_beta": "Usado em 'is' e 'gfn'. Peso exp(beta * margem), margem = melhor score de classe nova - score da própria classe antiga (scores em [-1, 1]). beta = 0 equivale a 'gauss'; beta grande concentra tudo no pior ponto e derruba o ESS.",
+            "n_proposta": 4096,
+            "rank_cov": 32,
+            "encolhimento": 0.001,
+            "relu": true,
+            "nota_relu": "phi da ResNet-18 sai de ReLU + avgpool (não negativo); a gaussiana não é. relu=true aplica ReLU aos phi sintéticos antes de usá-los.",
+            "gfn": {
+                "passos": 4,
+                "oculta": 256,
+                "lr": 0.001,
+                "lr_logZ": 0.1,
+                "lote": 128,
+                "atualizacoes_por_lote": 1,
+                "fracao_buffer": 0.25,
+                "exploracao": 1.3
+            },
+            "nota_teste_rapido": "Para um primeiro teste de execução: treino.epochs_por_tarefa = 2 (mantendo 5 x 20). Isso já exercita todas as fronteiras, o banco com 80 classes e os gráficos de 100 classes.",
+            "nota_n_proposta": "Propostas da amostragem por importância por lote. Com até 80 classes antigas (tarefa 4), 4096 dá ~50 propostas por classe antiga; com 1024 seriam ~13, e o ESS ficaria instável.",
+            "margem_padronizada": false
+        }
+    },
+    "ambiente": {
+        "torch": "2.4.0",
+        "timm": null,
+        "gpu": "NVIDIA RTX A6000"
+    },
+    "particao_tarefas": {
+        "classes_originais_por_tarefa": [
+            [
+                93,
+                21,
+                91,
+                23,
+                71,
+                62,
+                3,
+                10,
+                68,
+                60,
+                76,
+                50,
+                42,
+                53,
+                34,
+                14,
+                33,
+                78,
+                83,
+                35
+            ],
+            [
+                99,
+                77,
+                90,
+                58,
+                48,
+                80,
+                85,
+                95,
+                17,
+                36,
+                40,
+                89,
+                82,
+                11,
+                65,
+                19,
+                52,
+                98,
+                0,
+                12
+            ],
+            [
+                51,
+                20,
+                94,
+                97,
+                86,
+                6,
+                27,
+                30,
+                55,
+                5,
+                24,
+                28,
+                84,
+                47,
+                16,
+                49,
+                29,
+                38,
+                92,
+                43
+            ],
+            [
+                54,
+                61,
+                64,
+                15,
+                96,
+                31,
+                88,
+                74,
+                2,
+                32,
+                63,
+                39,
+                66,
+                26,
+                41,
+                72,
+                46,
+                1,
+                67,
+                37
+            ],
+            [
+                45,
+                9,
+                70,
+                69,
+                7,
+                22,
+                59,
+                75,
+                57,
+                79,
+                25,
+                4,
+                87,
+                13,
+                56,
+                44,
+                73,
+                8,
+                18,
+                81
+            ]
+        ],
+        "nomes_por_tarefa": [
+            [
+                "turtle",
+                "chimpanzee",
+                "trout",
+                "cloud",
+                "sea",
+                "poppy",
+                "bear",
+                "bowl",
+                "road",
+                "plain",
+                "skyscraper",
+                "mouse",
+                "leopard",
+                "orange",
+                "fox",
+                "butterfly",
+                "forest",
+                "snake",
+                "sweet_pepper",
+                "girl"
+            ],
+            [
+                "worm",
+                "snail",
+                "train",
+                "pickup_truck",
+                "motorcycle",
+                "squirrel",
+                "tank",
+                "whale",
+                "castle",
+                "hamster",
+                "lamp",
+                "tractor",
+                "sunflower",
+                "boy",
+                "rabbit",
+                "cattle",
+                "oak_tree",
+                "woman",
+                "apple",
+                "bridge"
+            ],
+            [
+                "mushroom",
+                "chair",
+                "wardrobe",
+                "wolf",
+                "telephone",
+                "bee",
+                "crocodile",
+                "dolphin",
+                "otter",
+                "bed",
+                "cockroach",
+                "cup",
+                "table",
+                "maple_tree",
+                "can",
+                "mountain",
+                "dinosaur",
+                "kangaroo",
+                "tulip",
+                "lion"
+            ],
+            [
+                "orchid",
+                "plate",
+                "possum",
+                "camel",
+                "willow_tree",
+                "elephant",
+                "tiger",
+                "shrew",
+                "baby",
+                "flatfish",
+                "porcupine",
+                "keyboard",
+                "raccoon",
+                "crab",
+                "lawn_mower",
+                "seal",
+                "man",
+                "aquarium_fish",
+                "ray",
+                "house"
+            ],
+            [
+                "lobster",
+                "bottle",
+                "rose",
+                "rocket",
+                "beetle",
+                "clock",
+                "pine_tree",
+                "skunk",
+                "pear",
+                "spider",
+                "couch",
+                "beaver",
+                "television",
+                "bus",
+                "palm_tree",
+                "lizard",
+                "shark",
+                "bicycle",
+                "caterpillar",
+                "streetcar"
+            ]
+        ]
+    },
+    "tarefas": {
+        "0": {
+            "classes": [
+                "turtle",
+                "chimpanzee",
+                "trout",
+                "cloud",
+                "sea",
+                "poppy",
+                "bear",
+                "bowl",
+                "road",
+                "plain",
+                "skyscraper",
+                "mouse",
+                "leopard",
+                "orange",
+                "fox",
+                "butterfly",
+                "forest",
+                "snake",
+                "sweet_pepper",
+                "girl"
+            ],
+            "tempo_treino_s": 7.825967788696289
+        },
+        "1": {
+            "classes": [
+                "worm",
+                "snail",
+                "train",
+                "pickup_truck",
+                "motorcycle",
+                "squirrel",
+                "tank",
+                "whale",
+                "castle",
+                "hamster",
+                "lamp",
+                "tractor",
+                "sunflower",
+                "boy",
+                "rabbit",
+                "cattle",
+                "oak_tree",
+                "woman",
+                "apple",
+                "bridge"
+            ],
+            "tempo_treino_s": 7.492748737335205
+        },
+        "2": {
+            "classes": [
+                "mushroom",
+                "chair",
+                "wardrobe",
+                "wolf",
+                "telephone",
+                "bee",
+                "crocodile",
+                "dolphin",
+                "otter",
+                "bed",
+                "cockroach",
+                "cup",
+                "table",
+                "maple_tree",
+                "can",
+                "mountain",
+                "dinosaur",
+                "kangaroo",
+                "tulip",
+                "lion"
+            ],
+            "tempo_treino_s": 7.446681261062622
+        },
+        "3": {
+            "classes": [
+                "orchid",
+                "plate",
+                "possum",
+                "camel",
+                "willow_tree",
+                "elephant",
+                "tiger",
+                "shrew",
+                "baby",
+                "flatfish",
+                "porcupine",
+                "keyboard",
+                "raccoon",
+                "crab",
+                "lawn_mower",
+                "seal",
+                "man",
+                "aquarium_fish",
+                "ray",
+                "house"
+            ],
+            "tempo_treino_s": 7.461653232574463
+        },
+        "4": {
+            "classes": [
+                "lobster",
+                "bottle",
+                "rose",
+                "rocket",
+                "beetle",
+                "clock",
+                "pine_tree",
+                "skunk",
+                "pear",
+                "spider",
+                "couch",
+                "beaver",
+                "television",
+                "bus",
+                "palm_tree",
+                "lizard",
+                "shark",
+                "bicycle",
+                "caterpillar",
+                "streetcar"
+            ],
+            "tempo_treino_s": 7.548250675201416
+        }
+    },
+    "acc_apos_tarefa": [
+        77.35,
+        69.5,
+        64.05,
+        57.7625,
+        54.72
+    ],
+    "acc_por_tarefa_apos_tarefa": [
+        [
+            77.35
+        ],
+        [
+            68.8,
+            70.19999999999999
+        ],
+        [
+            62.949999999999996,
+            64.64999999999999,
+            64.55
+        ],
+        [
+            57.99999999999999,
+            60.150000000000006,
+            60.6,
+            52.300000000000004
+        ],
+        [
+            56.05,
+            57.099999999999994,
+            57.199999999999996,
+            49.15,
+            54.1
+        ]
+    ],
+    "metricas_vazamento_por_fronteira": {
+        "1": {
+            "acc": 0.695,
+            "vazamento": 0.14625,
+            "vazamento_balanceado": 0.14625,
+            "erro_dentro_da_tarefa": 0.15875,
+            "parcela_do_erro_por_vazamento": 0.4795081967213114,
+            "acc_oraculo_tarefa": 0.77825,
+            "teto_de_ganho": 0.08325000000000005,
+            "matriz_L": [
+                [
+                    0.8575,
+                    0.1425
+                ],
+                [
+                    0.15,
+                    0.85
+                ]
+            ],
+            "contagens": [
+                [
+                    1715,
+                    285
+                ],
+                [
+                    300,
+                    1700
+                ]
+            ],
+            "indice_direcao": 0.95,
+            "perfil_deslocamento": {
+                "-1": 0.15,
+                "1": 0.1425
+            },
+            "spearman_recencia": -0.9999999999999999,
+            "spearman_semantica": -0.9999999999999999,
+            "spearman_semantica_parcial": -0.9999999999999999,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        },
+        "2": {
+            "acc": 0.6405,
+            "vazamento": 0.23,
+            "vazamento_balanceado": 0.22999999999999998,
+            "erro_dentro_da_tarefa": 0.1295,
+            "parcela_do_erro_por_vazamento": 0.6397774687065368,
+            "acc_oraculo_tarefa": 0.772,
+            "teto_de_ganho": 0.13150000000000006,
+            "matriz_L": [
+                [
+                    0.752,
+                    0.1015,
+                    0.1465
+                ],
+                [
+                    0.1125,
+                    0.768,
+                    0.1195
+                ],
+                [
+                    0.1105,
+                    0.0995,
+                    0.79
+                ]
+            ],
+            "contagens": [
+                [
+                    1504,
+                    203,
+                    293
+                ],
+                [
+                    225,
+                    1536,
+                    239
+                ],
+                [
+                    221,
+                    199,
+                    1580
+                ]
+            ],
+            "indice_direcao": 1.1395348837209303,
+            "perfil_deslocamento": {
+                "-2": 0.1105,
+                "-1": 0.10600000000000001,
+                "1": 0.1105,
+                "2": 0.1465
+            },
+            "spearman_recencia": 0.5590653920196746,
+            "spearman_semantica": -0.7142857142857143,
+            "spearman_semantica_parcial": -0.8051163755486774,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        },
+        "3": {
+            "acc": 0.577625,
+            "vazamento": 0.311625,
+            "vazamento_balanceado": 0.31162500000000004,
+            "erro_dentro_da_tarefa": 0.11075,
+            "parcela_do_erro_por_vazamento": 0.7377922462266944,
+            "acc_oraculo_tarefa": 0.755375,
+            "teto_de_ganho": 0.17774999999999996,
+            "matriz_L": [
+                [
+                    0.673,
+                    0.0785,
+                    0.108,
+                    0.1405
+                ],
+                [
+                    0.0895,
+                    0.6965,
+                    0.0955,
+                    0.1185
+                ],
+                [
+                    0.0785,
+                    0.074,
+                    0.7335,
+                    0.114
+                ],
+                [
+                    0.118,
+                    0.1185,
+                    0.113,
+                    0.6505
+                ]
+            ],
+            "contagens": [
+                [
+                    1346,
+                    157,
+                    216,
+                    281
+                ],
+                [
+                    179,
+                    1393,
+                    191,
+                    237
+                ],
+                [
+                    157,
+                    148,
+                    1467,
+                    228
+                ],
+                [
+                    236,
+                    237,
+                    226,
+                    1301
+                ]
+            ],
+            "indice_direcao": 1.107354184277261,
+            "perfil_deslocamento": {
+                "-3": 0.118,
+                "-2": 0.0985,
+                "-1": 0.09216666666666666,
+                "1": 0.09599999999999999,
+                "2": 0.11324999999999999,
+                "3": 0.1405
+            },
+            "spearman_recencia": 0.25538320369742673,
+            "spearman_semantica": 0.5052662681922028,
+            "spearman_semantica_parcial": 0.5775142196562119,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        },
+        "4": {
+            "acc": 0.5472,
+            "vazamento": 0.3614,
+            "vazamento_balanceado": 0.36140000000000005,
+            "erro_dentro_da_tarefa": 0.0914,
+            "parcela_do_erro_por_vazamento": 0.7981448763250883,
+            "acc_oraculo_tarefa": 0.7578,
+            "teto_de_ganho": 0.2106,
+            "matriz_L": [
+                [
+                    0.638,
+                    0.07,
+                    0.0935,
+                    0.114,
+                    0.0845
+                ],
+                [
+                    0.08,
+                    0.649,
+                    0.082,
+                    0.102,
+                    0.087
+                ],
+                [
+                    0.0655,
+                    0.0605,
+                    0.6805,
+                    0.1025,
+                    0.091
+                ],
+                [
+                    0.105,
+                    0.1075,
+                    0.0955,
+                    0.601,
+                    0.091
+                ],
+                [
+                    0.075,
+                    0.1035,
+                    0.119,
+                    0.078,
+                    0.6245
+                ]
+            ],
+            "contagens": [
+                [
+                    1276,
+                    140,
+                    187,
+                    228,
+                    169
+                ],
+                [
+                    160,
+                    1298,
+                    164,
+                    204,
+                    174
+                ],
+                [
+                    131,
+                    121,
+                    1361,
+                    205,
+                    182
+                ],
+                [
+                    210,
+                    215,
+                    191,
+                    1202,
+                    182
+                ],
+                [
+                    150,
+                    207,
+                    238,
+                    156,
+                    1249
+                ]
+            ],
+            "indice_direcao": 1.031478358628443,
+            "perfil_deslocamento": {
+                "-4": 0.075,
+                "-3": 0.10425,
+                "-2": 0.09733333333333333,
+                "-1": 0.0785,
+                "1": 0.08637500000000001,
+                "2": 0.09549999999999999,
+                "3": 0.1005,
+                "4": 0.0845
+            },
+            "spearman_recencia": -0.0003803959090678879,
+            "spearman_semantica": 0.46934941265767427,
+            "spearman_semantica_parcial": 0.4717342553871935,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        }
+    },
+    "resultado_final": {
+        "acc_por_tarefa": [
+            56.05,
+            57.099999999999994,
+            57.199999999999996,
+            49.15,
+            54.1
+        ],
+        "aac": 54.720000000000006,
+        "aac_incremental": 64.67649999999999
+    },
+    "metricas_vazamento_final": {
+        "acc": 0.5472,
+        "vazamento": 0.3614,
+        "vazamento_balanceado": 0.36140000000000005,
+        "erro_dentro_da_tarefa": 0.0914,
+        "parcela_do_erro_por_vazamento": 0.7981448763250883,
+        "acc_oraculo_tarefa": 0.7578,
+        "teto_de_ganho": 0.2106,
+        "matriz_L": [
+            [
+                0.638,
+                0.07,
+                0.0935,
+                0.114,
+                0.0845
+            ],
+            [
+                0.08,
+                0.649,
+                0.082,
+                0.102,
+                0.087
+            ],
+            [
+                0.0655,
+                0.0605,
+                0.6805,
+                0.1025,
+                0.091
+            ],
+            [
+                0.105,
+                0.1075,
+                0.0955,
+                0.601,
+                0.091
+            ],
+            [
+                0.075,
+                0.1035,
+                0.119,
+                0.078,
+                0.6245
+            ]
+        ],
+        "contagens": [
+            [
+                1276,
+                140,
+                187,
+                228,
+                169
+            ],
+            [
+                160,
+                1298,
+                164,
+                204,
+                174
+            ],
+            [
+                131,
+                121,
+                1361,
+                205,
+                182
+            ],
+            [
+                210,
+                215,
+                191,
+                1202,
+                182
+            ],
+            [
+                150,
+                207,
+                238,
+                156,
+                1249
+            ]
+        ],
+        "indice_direcao": 1.031478358628443,
+        "perfil_deslocamento": {
+            "-4": 0.075,
+            "-3": 0.10425,
+            "-2": 0.09733333333333333,
+            "-1": 0.0785,
+            "1": 0.08637500000000001,
+            "2": 0.09549999999999999,
+            "3": 0.1005,
+            "4": 0.0845
+        },
+        "spearman_recencia": -0.0003803959090678879,
+        "spearman_semantica": 0.46934941265767427,
+        "spearman_semantica_parcial": 0.4717342553871935,
+        "vazamento_apos_normalizacao": null,
+        "parcela_atribuivel_a_escala": null
+    },
+    "metricas_vazamento_final_padronizada": null,
+    "versao_principal": "original",
+    "esquecimento_medio": 11.225,
+    "memoria": {
+        "bytes_por_classe": 1050624,
+        "descricao": "média + covariância completa por classe (FeCAM)"
+    },
+    "tempos": {
+        "cache_phi_s": 0.050962209701538086,
+        "treino_por_tarefa_s": [
+            7.825967788696289,
+            7.492748737335205,
+            7.446681261062622,
+            7.461653232574463,
+            7.548250675201416
+        ],
+        "total_s": 41.93658137321472
+    }
+}
