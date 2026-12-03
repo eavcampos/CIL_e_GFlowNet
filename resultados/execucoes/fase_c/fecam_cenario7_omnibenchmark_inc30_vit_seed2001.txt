@@ -1,0 +1,338 @@
+2026-12-03 05:35:31,606 [INFO] [Reprodutibilidade] Seed=2001 (random, numpy, torch, cudnn determinístico). Esta mesma seed também controla o sorteio das classes por tarefa.
+2026-12-03 05:35:31,607 [INFO] [Configuração] dataset=omnibenchmark | num_tasks=auto | classes_por_tarefa=30 | batch_size=48 | otimizador=SGD | device=cuda:0 | pseudo_negativos=nenhum
+2026-12-03 05:35:31,607 [INFO] === [Fase B] Braço sem adapters: fecam — dataset=omnibenchmark, seed=2001 ===
+2026-12-03 05:35:31,863 [INFO] [Dataset] omnibenchmark carregado — 300 classes, 89697 imagens de treino, 5985 imagens de teste, entrada Resize(256, bicúbica) + CenterCrop(224), sem normalização (transformação do PILOT).
+2026-12-03 05:35:33,589 [INFO] Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg_in21k)
+2026-12-03 05:35:33,868 [INFO] HTTP Request: HEAD https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-03 05:35:33,869 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-03 05:35:33,870 [INFO] [timm/vit_base_patch16_224.augreg_in21k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-12-03 05:35:33,925 [INFO] [Backbone] ViT-B/16 ImageNet-21k (vit_base_patch16_224.augreg_in21k, timm 1.0.27), congelado; dimensão de saída 768.
+/home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/cil_nova_estrategia_2.py:585: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  dados = torch.load(caminho, map_location="cpu")
+2026-12-03 05:35:34,279 [INFO] [Cache phi] lido de /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/cache_phi/omnibenchmark_vit_b16_in21k_9e6bb1ca1c.pt
+2026-12-03 05:35:34,739 [INFO] [FeCAM] hiperparâmetros: {'alpha1': 10.0, 'alpha2': 10.0, 'tukey_beta': None}
+2026-12-03 05:35:56,587 [INFO] [Tarefa 0] fecam: acurácia no teste acumulado 96.98% (21.7s)
+2026-12-03 05:36:18,129 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 1 ===
+2026-12-03 05:36:18,129 [INFO]    Acurácia CIL ................  90.79%
+2026-12-03 05:36:18,129 [INFO]    Vazamento (Lambda) ..........   5.27%
+2026-12-03 05:36:18,129 [INFO]    Vazamento balanceado ........   5.27%
+2026-12-03 05:36:18,129 [INFO]    Erro dentro da task (E_WP) ..   3.93%
+2026-12-03 05:36:18,129 [INFO]    Parcela do erro por vazamento  57.27%
+2026-12-03 05:36:18,129 [INFO]    Acurácia com oráculo de task   94.73%
+2026-12-03 05:36:18,130 [INFO]    Teto de ganho ...............   3.93 p.p.
+2026-12-03 05:36:18,130 [INFO]    Índice de direção D .........   0.801
+2026-12-03 05:36:18,130 [INFO]    Spearman(L, j-i) recência ...  -1.000
+2026-12-03 05:36:18,130 [INFO]    Spearman(L, S) semântica ....   1.000
+2026-12-03 05:36:18,130 [INFO]      parcial, controlando j-i ..   1.000
+2026-12-03 05:36:18,130 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:36:18,130 [INFO]      k = -1: 0.059
+2026-12-03 05:36:18,130 [INFO]      k = +1: 0.047
+2026-12-03 05:36:18,130 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:36:18,130 [INFO]      0.953 0.047
+2026-12-03 05:36:18,130 [INFO]      0.059 0.941
+2026-12-03 05:36:18,130 [INFO] [Tarefa 1] fecam: acurácia no teste acumulado 90.79% (21.5s)
+2026-12-03 05:36:39,562 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 2 ===
+2026-12-03 05:36:39,562 [INFO]    Acurácia CIL ................  86.06%
+2026-12-03 05:36:39,562 [INFO]    Vazamento (Lambda) ..........  10.26%
+2026-12-03 05:36:39,562 [INFO]    Vazamento balanceado ........  10.26%
+2026-12-03 05:36:39,562 [INFO]    Erro dentro da task (E_WP) ..   3.68%
+2026-12-03 05:36:39,563 [INFO]    Parcela do erro por vazamento  73.60%
+2026-12-03 05:36:39,563 [INFO]    Acurácia com oráculo de task   94.20%
+2026-12-03 05:36:39,563 [INFO]    Teto de ganho ...............   8.14 p.p.
+2026-12-03 05:36:39,563 [INFO]    Índice de direção D .........   1.045
+2026-12-03 05:36:39,563 [INFO]    Spearman(L, j-i) recência ...   0.147
+2026-12-03 05:36:39,563 [INFO]    Spearman(L, S) semântica ....   0.257
+2026-12-03 05:36:39,563 [INFO]      parcial, controlando j-i ..   0.833
+2026-12-03 05:36:39,563 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:36:39,563 [INFO]      k = -2: 0.045
+2026-12-03 05:36:39,563 [INFO]      k = -1: 0.053
+2026-12-03 05:36:39,563 [INFO]      k = +1: 0.055
+2026-12-03 05:36:39,563 [INFO]      k = +2: 0.047
+2026-12-03 05:36:39,563 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:36:39,563 [INFO]      0.918 0.035 0.047
+2026-12-03 05:36:39,563 [INFO]      0.042 0.883 0.075
+2026-12-03 05:36:39,564 [INFO]      0.045 0.064 0.891
+2026-12-03 05:36:39,564 [INFO] [Tarefa 2] fecam: acurácia no teste acumulado 86.06% (21.4s)
+2026-12-03 05:37:01,310 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 3 ===
+2026-12-03 05:37:01,310 [INFO]    Acurácia CIL ................  84.48%
+2026-12-03 05:37:01,310 [INFO]    Vazamento (Lambda) ..........  12.17%
+2026-12-03 05:37:01,310 [INFO]    Vazamento balanceado ........  12.17%
+2026-12-03 05:37:01,310 [INFO]    Erro dentro da task (E_WP) ..   3.35%
+2026-12-03 05:37:01,310 [INFO]    Parcela do erro por vazamento  78.44%
+2026-12-03 05:37:01,310 [INFO]    Acurácia com oráculo de task   93.68%
+2026-12-03 05:37:01,310 [INFO]    Teto de ganho ...............   9.20 p.p.
+2026-12-03 05:37:01,310 [INFO]    Índice de direção D .........   1.065
+2026-12-03 05:37:01,310 [INFO]    Spearman(L, j-i) recência ...   0.153
+2026-12-03 05:37:01,310 [INFO]    Spearman(L, S) semântica ....   0.007
+2026-12-03 05:37:01,310 [INFO]      parcial, controlando j-i ..   0.060
+2026-12-03 05:37:01,310 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:37:01,310 [INFO]      k = -3: 0.020
+2026-12-03 05:37:01,310 [INFO]      k = -2: 0.041
+2026-12-03 05:37:01,310 [INFO]      k = -1: 0.045
+2026-12-03 05:37:01,310 [INFO]      k = +1: 0.043
+2026-12-03 05:37:01,310 [INFO]      k = +2: 0.047
+2026-12-03 05:37:01,310 [INFO]      k = +3: 0.028
+2026-12-03 05:37:01,311 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:37:01,311 [INFO]      0.899 0.030 0.042 0.028
+2026-12-03 05:37:01,311 [INFO]      0.028 0.855 0.065 0.052
+2026-12-03 05:37:01,311 [INFO]      0.038 0.060 0.868 0.033
+2026-12-03 05:37:01,311 [INFO]      0.020 0.043 0.045 0.891
+2026-12-03 05:37:01,311 [INFO] [Tarefa 3] fecam: acurácia no teste acumulado 84.48% (21.7s)
+2026-12-03 05:37:23,034 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 4 ===
+2026-12-03 05:37:23,035 [INFO]    Acurácia CIL ................  84.62%
+2026-12-03 05:37:23,036 [INFO]    Vazamento (Lambda) ..........  12.34%
+2026-12-03 05:37:23,036 [INFO]    Vazamento balanceado ........  12.34%
+2026-12-03 05:37:23,036 [INFO]    Erro dentro da task (E_WP) ..   3.04%
+2026-12-03 05:37:23,036 [INFO]    Parcela do erro por vazamento  80.22%
+2026-12-03 05:37:23,036 [INFO]    Acurácia com oráculo de task   93.61%
+2026-12-03 05:37:23,036 [INFO]    Teto de ganho ...............   8.99 p.p.
+2026-12-03 05:37:23,036 [INFO]    Índice de direção D .........   0.944
+2026-12-03 05:37:23,036 [INFO]    Spearman(L, j-i) recência ...   0.060
+2026-12-03 05:37:23,036 [INFO]    Spearman(L, S) semântica ....   0.381
+2026-12-03 05:37:23,036 [INFO]      parcial, controlando j-i ..   0.401
+2026-12-03 05:37:23,036 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:37:23,036 [INFO]      k = -4: 0.012
+2026-12-03 05:37:23,036 [INFO]      k = -3: 0.028
+2026-12-03 05:37:23,036 [INFO]      k = -2: 0.033
+2026-12-03 05:37:23,036 [INFO]      k = -1: 0.038
+2026-12-03 05:37:23,037 [INFO]      k = +1: 0.033
+2026-12-03 05:37:23,037 [INFO]      k = +2: 0.035
+2026-12-03 05:37:23,037 [INFO]      k = +3: 0.026
+2026-12-03 05:37:23,037 [INFO]      k = +4: 0.013
+2026-12-03 05:37:23,037 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:37:23,037 [INFO]      0.891 0.027 0.042 0.027 0.013
+2026-12-03 05:37:23,037 [INFO]      0.027 0.844 0.060 0.043 0.025
+2026-12-03 05:37:23,037 [INFO]      0.035 0.059 0.856 0.032 0.018
+2026-12-03 05:37:23,037 [INFO]      0.017 0.040 0.040 0.891 0.012
+2026-12-03 05:37:23,037 [INFO]      0.012 0.038 0.025 0.025 0.900
+2026-12-03 05:37:23,037 [INFO] [Tarefa 4] fecam: acurácia no teste acumulado 84.62% (21.6s)
+2026-12-03 05:37:44,812 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 5 ===
+2026-12-03 05:37:44,812 [INFO]    Acurácia CIL ................  83.62%
+2026-12-03 05:37:44,812 [INFO]    Vazamento (Lambda) ..........  13.43%
+2026-12-03 05:37:44,812 [INFO]    Vazamento balanceado ........  13.43%
+2026-12-03 05:37:44,812 [INFO]    Erro dentro da task (E_WP) ..   2.95%
+2026-12-03 05:37:44,813 [INFO]    Parcela do erro por vazamento  81.97%
+2026-12-03 05:37:44,813 [INFO]    Acurácia com oráculo de task   93.62%
+2026-12-03 05:37:44,813 [INFO]    Teto de ganho ...............  10.00 p.p.
+2026-12-03 05:37:44,813 [INFO]    Índice de direção D .........   0.993
+2026-12-03 05:37:44,813 [INFO]    Spearman(L, j-i) recência ...   0.072
+2026-12-03 05:37:44,813 [INFO]    Spearman(L, S) semântica ....   0.368
+2026-12-03 05:37:44,813 [INFO]      parcial, controlando j-i ..   0.366
+2026-12-03 05:37:44,813 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:37:44,813 [INFO]      k = -5: 0.010
+2026-12-03 05:37:44,813 [INFO]      k = -4: 0.017
+2026-12-03 05:37:44,813 [INFO]      k = -3: 0.033
+2026-12-03 05:37:44,813 [INFO]      k = -2: 0.025
+2026-12-03 05:37:44,813 [INFO]      k = -1: 0.032
+2026-12-03 05:37:44,813 [INFO]      k = +1: 0.029
+2026-12-03 05:37:44,813 [INFO]      k = +2: 0.029
+2026-12-03 05:37:44,813 [INFO]      k = +3: 0.028
+2026-12-03 05:37:44,813 [INFO]      k = +4: 0.014
+2026-12-03 05:37:44,813 [INFO]      k = +5: 0.028
+2026-12-03 05:37:44,813 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:37:44,813 [INFO]      0.871 0.027 0.039 0.022 0.013 0.028
+2026-12-03 05:37:44,813 [INFO]      0.025 0.838 0.054 0.043 0.025 0.015
+2026-12-03 05:37:44,813 [INFO]      0.032 0.057 0.826 0.030 0.018 0.037
+2026-12-03 05:37:44,813 [INFO]      0.015 0.038 0.040 0.880 0.012 0.015
+2026-12-03 05:37:44,813 [INFO]      0.010 0.037 0.023 0.025 0.882 0.023
+2026-12-03 05:37:44,813 [INFO]      0.010 0.023 0.047 0.007 0.015 0.898
+2026-12-03 05:37:44,814 [INFO] [Tarefa 5] fecam: acurácia no teste acumulado 83.62% (21.6s)
+2026-12-03 05:38:06,562 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 6 ===
+2026-12-03 05:38:06,562 [INFO]    Acurácia CIL ................  80.93%
+2026-12-03 05:38:06,563 [INFO]    Vazamento (Lambda) ..........  16.28%
+2026-12-03 05:38:06,563 [INFO]    Vazamento balanceado ........  16.28%
+2026-12-03 05:38:06,563 [INFO]    Erro dentro da task (E_WP) ..   2.79%
+2026-12-03 05:38:06,563 [INFO]    Parcela do erro por vazamento  85.36%
+2026-12-03 05:38:06,563 [INFO]    Acurácia com oráculo de task   93.05%
+2026-12-03 05:38:06,563 [INFO]    Teto de ganho ...............  12.13 p.p.
+2026-12-03 05:38:06,563 [INFO]    Índice de direção D .........   0.961
+2026-12-03 05:38:06,563 [INFO]    Spearman(L, j-i) recência ...  -0.013
+2026-12-03 05:38:06,563 [INFO]    Spearman(L, S) semântica ....   0.462
+2026-12-03 05:38:06,563 [INFO]      parcial, controlando j-i ..   0.464
+2026-12-03 05:38:06,563 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:38:06,563 [INFO]      k = -6: 0.033
+2026-12-03 05:38:06,563 [INFO]      k = -5: 0.024
+2026-12-03 05:38:06,563 [INFO]      k = -4: 0.026
+2026-12-03 05:38:06,563 [INFO]      k = -3: 0.030
+2026-12-03 05:38:06,563 [INFO]      k = -2: 0.027
+2026-12-03 05:38:06,564 [INFO]      k = -1: 0.028
+2026-12-03 05:38:06,564 [INFO]      k = +1: 0.026
+2026-12-03 05:38:06,564 [INFO]      k = +2: 0.032
+2026-12-03 05:38:06,564 [INFO]      k = +3: 0.024
+2026-12-03 05:38:06,564 [INFO]      k = +4: 0.020
+2026-12-03 05:38:06,564 [INFO]      k = +5: 0.028
+2026-12-03 05:38:06,564 [INFO]      k = +6: 0.037
+2026-12-03 05:38:06,564 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:38:06,564 [INFO]      0.851 0.025 0.034 0.015 0.013 0.025 0.037
+2026-12-03 05:38:06,564 [INFO]      0.022 0.811 0.054 0.043 0.025 0.015 0.030
+2026-12-03 05:38:06,564 [INFO]      0.028 0.054 0.808 0.028 0.017 0.035 0.030
+2026-12-03 05:38:06,564 [INFO]      0.013 0.038 0.035 0.870 0.008 0.015 0.020
+2026-12-03 05:38:06,564 [INFO]      0.010 0.030 0.020 0.015 0.852 0.023 0.050
+2026-12-03 05:38:06,564 [INFO]      0.010 0.022 0.047 0.005 0.015 0.886 0.015
+2026-12-03 05:38:06,564 [INFO]      0.033 0.038 0.047 0.032 0.042 0.025 0.783
+2026-12-03 05:38:06,565 [INFO] [Tarefa 6] fecam: acurácia no teste acumulado 80.93% (21.6s)
+2026-12-03 05:38:28,399 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 7 ===
+2026-12-03 05:38:28,400 [INFO]    Acurácia CIL ................  78.63%
+2026-12-03 05:38:28,400 [INFO]    Vazamento (Lambda) ..........  18.57%
+2026-12-03 05:38:28,400 [INFO]    Vazamento balanceado ........  18.57%
+2026-12-03 05:38:28,400 [INFO]    Erro dentro da task (E_WP) ..   2.80%
+2026-12-03 05:38:28,400 [INFO]    Parcela do erro por vazamento  86.90%
+2026-12-03 05:38:28,400 [INFO]    Acurácia com oráculo de task   92.42%
+2026-12-03 05:38:28,400 [INFO]    Teto de ganho ...............  13.79 p.p.
+2026-12-03 05:38:28,400 [INFO]    Índice de direção D .........   1.021
+2026-12-03 05:38:28,400 [INFO]    Spearman(L, j-i) recência ...   0.027
+2026-12-03 05:38:28,400 [INFO]    Spearman(L, S) semântica ....   0.488
+2026-12-03 05:38:28,401 [INFO]      parcial, controlando j-i ..   0.510
+2026-12-03 05:38:28,401 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:38:28,401 [INFO]      k = -7: 0.022
+2026-12-03 05:38:28,401 [INFO]      k = -6: 0.033
+2026-12-03 05:38:28,401 [INFO]      k = -5: 0.024
+2026-12-03 05:38:28,401 [INFO]      k = -4: 0.026
+2026-12-03 05:38:28,401 [INFO]      k = -3: 0.024
+2026-12-03 05:38:28,401 [INFO]      k = -2: 0.022
+2026-12-03 05:38:28,401 [INFO]      k = -1: 0.031
+2026-12-03 05:38:28,401 [INFO]      k = +1: 0.030
+2026-12-03 05:38:28,401 [INFO]      k = +2: 0.026
+2026-12-03 05:38:28,401 [INFO]      k = +3: 0.025
+2026-12-03 05:38:28,402 [INFO]      k = +4: 0.019
+2026-12-03 05:38:28,402 [INFO]      k = +5: 0.034
+2026-12-03 05:38:28,402 [INFO]      k = +6: 0.034
+2026-12-03 05:38:28,402 [INFO]      k = +7: 0.017
+2026-12-03 05:38:28,402 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:38:28,402 [INFO]      0.844 0.022 0.032 0.013 0.012 0.025 0.035 0.017
+2026-12-03 05:38:28,402 [INFO]      0.018 0.796 0.052 0.042 0.020 0.012 0.027 0.033
+2026-12-03 05:38:28,402 [INFO]      0.023 0.047 0.784 0.025 0.010 0.035 0.025 0.050
+2026-12-03 05:38:28,402 [INFO]      0.010 0.035 0.032 0.851 0.008 0.015 0.020 0.028
+2026-12-03 05:38:28,402 [INFO]      0.010 0.023 0.020 0.015 0.833 0.022 0.042 0.035
+2026-12-03 05:38:28,402 [INFO]      0.010 0.022 0.045 0.005 0.013 0.876 0.015 0.013
+2026-12-03 05:38:28,402 [INFO]      0.030 0.030 0.037 0.025 0.033 0.023 0.757 0.065
+2026-12-03 05:38:28,402 [INFO]      0.022 0.035 0.033 0.035 0.018 0.015 0.069 0.773
+2026-12-03 05:38:28,403 [INFO] [Tarefa 7] fecam: acurácia no teste acumulado 78.63% (21.6s)
+2026-12-03 05:38:50,299 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 8 ===
+2026-12-03 05:38:50,300 [INFO]    Acurácia CIL ................  78.65%
+2026-12-03 05:38:50,300 [INFO]    Vazamento (Lambda) ..........  18.90%
+2026-12-03 05:38:50,300 [INFO]    Vazamento balanceado ........  18.90%
+2026-12-03 05:38:50,300 [INFO]    Erro dentro da task (E_WP) ..   2.45%
+2026-12-03 05:38:50,300 [INFO]    Parcela do erro por vazamento  88.52%
+2026-12-03 05:38:50,300 [INFO]    Acurácia com oráculo de task   92.95%
+2026-12-03 05:38:50,300 [INFO]    Teto de ganho ...............  14.29 p.p.
+2026-12-03 05:38:50,300 [INFO]    Índice de direção D .........   0.959
+2026-12-03 05:38:50,300 [INFO]    Spearman(L, j-i) recência ...  -0.067
+2026-12-03 05:38:50,300 [INFO]    Spearman(L, S) semântica ....   0.425
+2026-12-03 05:38:50,300 [INFO]      parcial, controlando j-i ..   0.425
+2026-12-03 05:38:50,300 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:38:50,301 [INFO]      k = -8: 0.018
+2026-12-03 05:38:50,301 [INFO]      k = -7: 0.018
+2026-12-03 05:38:50,301 [INFO]      k = -6: 0.028
+2026-12-03 05:38:50,301 [INFO]      k = -5: 0.030
+2026-12-03 05:38:50,301 [INFO]      k = -4: 0.023
+2026-12-03 05:38:50,301 [INFO]      k = -3: 0.021
+2026-12-03 05:38:50,301 [INFO]      k = -2: 0.021
+2026-12-03 05:38:50,301 [INFO]      k = -1: 0.028
+2026-12-03 05:38:50,301 [INFO]      k = +1: 0.027
+2026-12-03 05:38:50,301 [INFO]      k = +2: 0.023
+2026-12-03 05:38:50,301 [INFO]      k = +3: 0.022
+2026-12-03 05:38:50,301 [INFO]      k = +4: 0.016
+2026-12-03 05:38:50,301 [INFO]      k = +5: 0.035
+2026-12-03 05:38:50,301 [INFO]      k = +6: 0.026
+2026-12-03 05:38:50,301 [INFO]      k = +7: 0.009
+2026-12-03 05:38:50,301 [INFO]      k = +8: 0.007
+2026-12-03 05:38:50,301 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:38:50,302 [INFO]      0.841 0.018 0.032 0.013 0.012 0.025 0.035 0.017 0.007
+2026-12-03 05:38:50,302 [INFO]      0.018 0.794 0.052 0.042 0.020 0.012 0.027 0.033 0.002
+2026-12-03 05:38:50,302 [INFO]      0.023 0.047 0.779 0.025 0.008 0.035 0.023 0.048 0.010
+2026-12-03 05:38:50,302 [INFO]      0.008 0.027 0.028 0.829 0.008 0.013 0.018 0.027 0.040
+2026-12-03 05:38:50,302 [INFO]      0.010 0.023 0.020 0.013 0.832 0.022 0.040 0.035 0.005
+2026-12-03 05:38:50,302 [INFO]      0.010 0.022 0.043 0.005 0.013 0.870 0.015 0.013 0.008
+2026-12-03 05:38:50,302 [INFO]      0.030 0.030 0.035 0.025 0.033 0.022 0.747 0.065 0.013
+2026-12-03 05:38:50,302 [INFO]      0.018 0.032 0.030 0.035 0.018 0.015 0.069 0.771 0.012
+2026-12-03 05:38:50,302 [INFO]      0.018 0.017 0.022 0.052 0.012 0.010 0.023 0.010 0.837
+2026-12-03 05:38:50,302 [INFO] [Tarefa 8] fecam: acurácia no teste acumulado 78.65% (21.6s)
+2026-12-03 05:39:12,376 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 9 ===
+2026-12-03 05:39:12,376 [INFO]    Acurácia CIL ................  78.35%
+2026-12-03 05:39:12,376 [INFO]    Vazamento (Lambda) ..........  19.43%
+2026-12-03 05:39:12,376 [INFO]    Vazamento balanceado ........  19.43%
+2026-12-03 05:39:12,376 [INFO]    Erro dentro da task (E_WP) ..   2.22%
+2026-12-03 05:39:12,376 [INFO]    Parcela do erro por vazamento  89.74%
+2026-12-03 05:39:12,376 [INFO]    Acurácia com oráculo de task   93.42%
+2026-12-03 05:39:12,376 [INFO]    Teto de ganho ...............  15.07 p.p.
+2026-12-03 05:39:12,376 [INFO]    Índice de direção D .........   0.946
+2026-12-03 05:39:12,376 [INFO]    Spearman(L, j-i) recência ...  -0.080
+2026-12-03 05:39:12,376 [INFO]    Spearman(L, S) semântica ....   0.454
+2026-12-03 05:39:12,376 [INFO]      parcial, controlando j-i ..   0.470
+2026-12-03 05:39:12,376 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:39:12,376 [INFO]      k = -9: 0.054
+2026-12-03 05:39:12,376 [INFO]      k = -8: 0.016
+2026-12-03 05:39:12,376 [INFO]      k = -7: 0.017
+2026-12-03 05:39:12,377 [INFO]      k = -6: 0.023
+2026-12-03 05:39:12,377 [INFO]      k = -5: 0.025
+2026-12-03 05:39:12,377 [INFO]      k = -4: 0.021
+2026-12-03 05:39:12,377 [INFO]      k = -3: 0.020
+2026-12-03 05:39:12,377 [INFO]      k = -2: 0.019
+2026-12-03 05:39:12,377 [INFO]      k = -1: 0.025
+2026-12-03 05:39:12,377 [INFO]      k = +1: 0.025
+2026-12-03 05:39:12,377 [INFO]      k = +2: 0.020
+2026-12-03 05:39:12,377 [INFO]      k = +3: 0.021
+2026-12-03 05:39:12,377 [INFO]      k = +4: 0.014
+2026-12-03 05:39:12,377 [INFO]      k = +5: 0.029
+2026-12-03 05:39:12,377 [INFO]      k = +6: 0.021
+2026-12-03 05:39:12,377 [INFO]      k = +7: 0.013
+2026-12-03 05:39:12,377 [INFO]      k = +8: 0.009
+2026-12-03 05:39:12,377 [INFO]      k = +9: 0.049
+2026-12-03 05:39:12,377 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:39:12,377 [INFO]      0.797 0.018 0.032 0.013 0.010 0.022 0.035 0.017 0.007 0.049
+2026-12-03 05:39:12,377 [INFO]      0.018 0.791 0.052 0.037 0.020 0.012 0.025 0.032 0.002 0.012
+2026-12-03 05:39:12,377 [INFO]      0.023 0.047 0.763 0.023 0.007 0.035 0.023 0.048 0.010 0.020
+2026-12-03 05:39:12,377 [INFO]      0.007 0.025 0.028 0.826 0.008 0.013 0.018 0.027 0.040 0.007
+2026-12-03 05:39:12,377 [INFO]      0.010 0.020 0.020 0.013 0.825 0.022 0.038 0.035 0.005 0.012
+2026-12-03 05:39:12,377 [INFO]      0.010 0.022 0.043 0.003 0.013 0.865 0.015 0.013 0.008 0.007
+2026-12-03 05:39:12,377 [INFO]      0.028 0.028 0.035 0.023 0.033 0.022 0.738 0.065 0.013 0.013
+2026-12-03 05:39:12,377 [INFO]      0.018 0.028 0.030 0.035 0.018 0.015 0.069 0.769 0.012 0.005
+2026-12-03 05:39:12,378 [INFO]      0.017 0.017 0.022 0.047 0.012 0.010 0.023 0.010 0.837 0.007
+2026-12-03 05:39:12,378 [INFO]      0.054 0.015 0.017 0.012 0.008 0.010 0.020 0.010 0.008 0.846
+2026-12-03 05:39:12,378 [INFO] [Tarefa 9] fecam: acurácia no teste acumulado 78.35% (21.8s)
+2026-12-03 05:39:12,408 [INFO] === MÉTRICAS DE VAZAMENTO — final ===
+2026-12-03 05:39:12,408 [INFO]    Acurácia CIL ................  78.35%
+2026-12-03 05:39:12,408 [INFO]    Vazamento (Lambda) ..........  19.43%
+2026-12-03 05:39:12,408 [INFO]    Vazamento balanceado ........  19.43%
+2026-12-03 05:39:12,408 [INFO]    Erro dentro da task (E_WP) ..   2.22%
+2026-12-03 05:39:12,408 [INFO]    Parcela do erro por vazamento  89.74%
+2026-12-03 05:39:12,408 [INFO]    Acurácia com oráculo de task   93.42%
+2026-12-03 05:39:12,408 [INFO]    Teto de ganho ...............  15.07 p.p.
+2026-12-03 05:39:12,408 [INFO]    Índice de direção D .........   0.946
+2026-12-03 05:39:12,408 [INFO]    Spearman(L, j-i) recência ...  -0.080
+2026-12-03 05:39:12,408 [INFO]    Spearman(L, S) semântica ....   0.454
+2026-12-03 05:39:12,408 [INFO]      parcial, controlando j-i ..   0.470
+2026-12-03 05:39:12,408 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 05:39:12,408 [INFO]      k = -9: 0.054
+2026-12-03 05:39:12,408 [INFO]      k = -8: 0.016
+2026-12-03 05:39:12,408 [INFO]      k = -7: 0.017
+2026-12-03 05:39:12,408 [INFO]      k = -6: 0.023
+2026-12-03 05:39:12,408 [INFO]      k = -5: 0.025
+2026-12-03 05:39:12,409 [INFO]      k = -4: 0.021
+2026-12-03 05:39:12,409 [INFO]      k = -3: 0.020
+2026-12-03 05:39:12,409 [INFO]      k = -2: 0.019
+2026-12-03 05:39:12,409 [INFO]      k = -1: 0.025
+2026-12-03 05:39:12,409 [INFO]      k = +1: 0.025
+2026-12-03 05:39:12,409 [INFO]      k = +2: 0.020
+2026-12-03 05:39:12,409 [INFO]      k = +3: 0.021
+2026-12-03 05:39:12,409 [INFO]      k = +4: 0.014
+2026-12-03 05:39:12,409 [INFO]      k = +5: 0.029
+2026-12-03 05:39:12,409 [INFO]      k = +6: 0.021
+2026-12-03 05:39:12,409 [INFO]      k = +7: 0.013
+2026-12-03 05:39:12,409 [INFO]      k = +8: 0.009
+2026-12-03 05:39:12,409 [INFO]      k = +9: 0.049
+2026-12-03 05:39:12,409 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 05:39:12,409 [INFO]      0.797 0.018 0.032 0.013 0.010 0.022 0.035 0.017 0.007 0.049
+2026-12-03 05:39:12,409 [INFO]      0.018 0.791 0.052 0.037 0.020 0.012 0.025 0.032 0.002 0.012
+2026-12-03 05:39:12,409 [INFO]      0.023 0.047 0.763 0.023 0.007 0.035 0.023 0.048 0.010 0.020
+2026-12-03 05:39:12,409 [INFO]      0.007 0.025 0.028 0.826 0.008 0.013 0.018 0.027 0.040 0.007
+2026-12-03 05:39:12,409 [INFO]      0.010 0.020 0.020 0.013 0.825 0.022 0.038 0.035 0.005 0.012
+2026-12-03 05:39:12,409 [INFO]      0.010 0.022 0.043 0.003 0.013 0.865 0.015 0.013 0.008 0.007
+2026-12-03 05:39:12,409 [INFO]      0.028 0.028 0.035 0.023 0.033 0.022 0.738 0.065 0.013 0.013
+2026-12-03 05:39:12,409 [INFO]      0.018 0.028 0.030 0.035 0.018 0.015 0.069 0.769 0.012 0.005
+2026-12-03 05:39:12,409 [INFO]      0.017 0.017 0.022 0.047 0.012 0.010 0.023 0.010 0.837 0.007
+2026-12-03 05:39:12,409 [INFO]      0.054 0.015 0.017 0.012 0.008 0.010 0.020 0.010 0.008 0.846
+2026-12-03 05:39:12,410 [INFO]  > fecam: acurácia final 78.35% | AAC incremental 84.31% | esquecimento médio 6.614565768269066
+2026-12-03 05:39:12,413 [INFO]  [JSON] /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/results/results_fecam_cenario7_omnibenchmark_inc30_vit_seed2001_20261203_053531.json

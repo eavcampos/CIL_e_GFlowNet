@@ -1,0 +1,1330 @@
+2026-12-02 22:24:30,053 [INFO] [Reprodutibilidade] Seed=2001 (random, numpy, torch, cudnn determinístico). Esta mesma seed também controla o sorteio das classes por tarefa.
+2026-12-02 22:24:30,053 [INFO] [Configuração] dataset=imagenet_r | num_tasks=auto | classes_por_tarefa=20 | batch_size=48 | otimizador=SGD | device=cuda:0 | pseudo_negativos=nenhum
+2026-12-02 22:24:30,053 [INFO] === [Nova Estratégia 2] Generalização da Estratégia 26 — auto tarefas x 20 classes, dataset=imagenet_r, seed=2001 ===
+2026-12-02 22:24:30,232 [INFO] [Dataset] imagenet_r carregado — 200 classes, 24000 imagens de treino, 6000 imagens de teste, entrada [64, 64] com recorte central.
+2026-12-02 22:24:30,233 [INFO] [Tarefas] num_tasks automático: 200 classes / 20 = 10 tarefas
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 0: classes originais [164, 106, 3, 122, 90, 148, 76, 193, 179, 177, 142, 192, 6, 43, 131, 30, 104, 20, 160, 115] -> ['n04266014', 'n02483362', 'n01498041', 'n02841315', 'n02325366', 'n03649909', 'n02129604', 'n07873807', 'n07695742', 'n07614500', 'n03494278', 'n07768694', 'n01531178', 'n02088466', 'n02966193', 'n01986214', 'n02480855', 'n01820546', 'n04146614', 'n02769748']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 1: classes originais [80, 69, 119, 55, 99, 78, 172, 185, 145, 8, 85, 47, 154, 13, 88, 195, 19, 178, 132, 51] -> ['n02165456', 'n02114367', 'n02808440', 'n02106166', 'n02423022', 'n02134084', 'n04487394', 'n07720875', 'n03594945', 'n01614925', 'n02233338', 'n02094433', 'n03930630', 'n01677366', 'n02279972', 'n07920052', 'n01806143', 'n07693725', 'n02980441', 'n02099601']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 2: classes originais [81, 70, 170, 87, 184, 113, 14, 7, 125, 117, 139, 79, 50, 107, 114, 97, 92, 174, 77, 41] -> ['n02190166', 'n02117135', 'n04409515', 'n02268443', 'n07718472', 'n02701002', 'n01694178', 'n01534433', 'n02906734', 'n02797295', 'n03452741', 'n02138441', 'n02098286', 'n02486410', 'n02749479', 'n02398521', 'n02356798', 'n04536866', 'n02130308', 'n02088238']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 3: classes originais [54, 150, 108, 35, 156, 149, 56, 130, 110, 40, 135, 196, 17, 91, 10, 173, 37, 22, 32, 100] -> ['n02106030', 'n03710193', 'n02510455', 'n02066245', 'n04086273', 'n03676483', 'n02106550', 'n02951358', 'n02607072', 'n02088094', 'n03272010', 'n09472597', 'n01774750', 'n02346627', 'n01630670', 'n04522168', 'n02077923', 'n01843383', 'n02009912', 'n02437616']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 4: classes originais [189, 12, 116, 66, 199, 71, 23, 161, 136, 94, 36, 158, 52, 67, 27, 187, 153, 63, 98, 33] -> ['n07749582', 'n01644373', 'n02793495', 'n02113023', 'n12267677', 'n02119022', 'n01847000', 'n04147183', 'n03345487', 'n02364673', 'n02071294', 'n04133789', 'n02099712', 'n02113624', 'n01910747', 'n07742313', 'n03888257', 'n02110958', 'n02410509', 'n02051845']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 5: classes originais [45, 74, 18, 93, 140, 59, 190, 165, 83, 15, 191, 5, 157, 123, 57, 138, 144, 53, 95, 166] -> ['n02091134', 'n02128757', 'n01784675', 'n02363005', 'n03467068', 'n02108915', 'n07753275', 'n04275548', 'n02219486', 'n01748264', 'n07753592', 'n01518878', 'n04118538', 'n02843684', 'n02106662', 'n03424325', 'n03498962', 'n02102318', 'n02391049', 'n04310018']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 6: classes originais [65, 49, 38, 25, 58, 11, 163, 75, 152, 89, 96, 159, 64, 34, 167, 168, 2, 176, 103, 102] -> ['n02112137', 'n02097298', 'n02085620', 'n01860187', 'n02108089', 'n01632777', 'n04254680', 'n02129165', 'n03775071', 'n02317335', 'n02395406', 'n04141076', 'n02112018', 'n02056570', 'n04325704', 'n04347754', 'n01494475', 'n04591713', 'n02480495', 'n02447366']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 7: classes originais [124, 29, 28, 73, 24, 180, 162, 84, 31, 197, 137, 126, 182, 133, 111, 61, 46, 155, 181, 188] -> ['n02883205', 'n01983481', 'n01944390', 'n02128385', 'n01855672', 'n07697313', 'n04192698', 'n02226429', 'n02007558', 'n09835506', 'n03372029', 'n02909870', 'n07714571', 'n02992529', 'n02655020', 'n02110185', 'n02092339', 'n03947888', 'n07697537', 'n07745940']
+2026-12-02 22:24:30,234 [INFO] [Partição de tarefas] Tarefa 8: classes originais [127, 21, 82, 169, 9, 143, 48, 109, 120, 183, 194, 146, 62, 112, 118, 129, 151, 175, 141, 86] -> ['n02939185', 'n01833805', 'n02206856', 'n04389033', 'n01616318', 'n03495258', 'n02096585', 'n02526121', 'n02814860', 'n07714990', 'n07880968', 'n03602883', 'n02110341', 'n02672831', 'n02802426', 'n02950826', 'n03773504', 'n04552348', 'n03481172', 'n02236044']
+2026-12-02 22:24:30,235 [INFO] [Partição de tarefas] Tarefa 9: classes originais [105, 72, 147, 39, 198, 121, 26, 44, 60, 171, 68, 42, 128, 1, 101, 186, 16, 134, 4, 0] -> ['n02481823', 'n02123045', 'n03630383', 'n02086240', 'n10565667', 'n02823750', 'n01882714', 'n02091032', 'n02109525', 'n04465501', 'n02113799', 'n02088364', 'n02948072', 'n01484850', 'n02445715', 'n07734744', 'n01770393', 'n03124170', 'n01514859', 'n01443537']
+2026-12-02 22:24:30,750 [INFO] [Backbone] ResNet-18 pré-treinada no ImageNet, congelada desde a criação.
+2026-12-02 22:24:31,525 [INFO] [Cache phi] lido de /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/cache_phi/imagenet_r_eea2611d96.pt
+2026-12-02 22:24:31,539 [INFO] [Cache phi] ATIVO: os Adapters treinam sobre phi pré-calculado.
+2026-12-02 22:24:31,877 [INFO] [Mapa LVQ] Grade hexagonal 40x80=3200 unidades (10 blocos de linha x 20 blocos de coluna, 16 unidades/classe).
+2026-12-02 22:24:32,182 [INFO] [Cabeça Mahalanobis] ATIVA (só avaliação): hiperparâmetros {'alpha1': 1.0, 'alpha2': 1.0, 'tukey_beta': None}
+2026-12-02 22:24:32,182 [INFO] [Estratégia 2] Pseudo-negativos: modo=nenhum ("nenhum" reproduz a Nova Estratégia 1).
+2026-12-02 22:24:32,554 [INFO] [Tarefa 0] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:24:32,555 [INFO] [Tarefa 0] Snapshots de θ_init (Adapter_0 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:24:32,566 [INFO] === Tarefa 0 (n04266014, n02483362, n01498041, n02841315, n02325366, n03649909, n02129604, n07873807, n07695742, n07614500, n03494278, n07768694, n01531178, n02088466, n02966193, n01986214, n02480855, n01820546, n04146614, n02769748): treinando Adapter_0 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:24:34,779 [INFO]    [Tarefa 0] Época [10/100] -> CE:1.5170 | L_LVQ:0.0000 | Acc treino: 57.34% | AAC acumulado: 47.42% | n04266014: 64.29% | n02483362: 27.78% | n01498041: 18.18% | n02841315: 25.93% | n02325366: 22.73% | n03649909: 64.00% | n02129604: 84.62% | n07873807: 46.43% | n07695742: 64.29% | n07614500: 48.84% | n03494278: 16.67% | n07768694: 57.89% | n01531178: 69.23% | n02088466: 37.50% | n02966193: 37.04% | n01986214: 39.39% | n02480855: 50.00% | n01820546: 53.85% | n04146614: 83.33% | n02769748: 36.36%
+2026-12-02 22:24:36,926 [INFO]    [Tarefa 0] Época [20/100] -> CE:1.0756 | L_LVQ:0.0000 | Acc treino: 68.25% | AAC acumulado: 46.75% | n04266014: 50.00% | n02483362: 22.22% | n01498041: 31.82% | n02841315: 25.93% | n02325366: 27.27% | n03649909: 44.00% | n02129604: 82.05% | n07873807: 46.43% | n07695742: 60.71% | n07614500: 51.16% | n03494278: 25.00% | n07768694: 57.89% | n01531178: 66.67% | n02088466: 25.00% | n02966193: 51.85% | n01986214: 48.48% | n02480855: 57.50% | n01820546: 42.31% | n04146614: 73.33% | n02769748: 45.45%
+2026-12-02 22:24:38,908 [INFO]    [Tarefa 0] Época [30/100] -> CE:0.6819 | L_LVQ:0.0000 | Acc treino: 81.04% | AAC acumulado: 46.42% | n04266014: 57.14% | n02483362: 27.78% | n01498041: 31.82% | n02841315: 22.22% | n02325366: 22.73% | n03649909: 52.00% | n02129604: 71.79% | n07873807: 28.57% | n07695742: 60.71% | n07614500: 41.86% | n03494278: 25.00% | n07768694: 42.11% | n01531178: 69.23% | n02088466: 37.50% | n02966193: 44.44% | n01986214: 39.39% | n02480855: 70.00% | n01820546: 65.38% | n04146614: 73.33% | n02769748: 45.45%
+2026-12-02 22:24:40,877 [INFO]    [Tarefa 0] Época [40/100] -> CE:0.3024 | L_LVQ:0.0000 | Acc treino: 95.67% | AAC acumulado: 45.83% | n04266014: 61.90% | n02483362: 27.78% | n01498041: 27.27% | n02841315: 29.63% | n02325366: 36.36% | n03649909: 56.00% | n02129604: 76.92% | n07873807: 21.43% | n07695742: 53.57% | n07614500: 41.86% | n03494278: 25.00% | n07768694: 47.37% | n01531178: 64.10% | n02088466: 25.00% | n02966193: 55.56% | n01986214: 45.45% | n02480855: 47.50% | n01820546: 65.38% | n04146614: 76.67% | n02769748: 31.82%
+2026-12-02 22:24:42,844 [INFO]    [Tarefa 0] Época [50/100] -> CE:0.1403 | L_LVQ:0.0000 | Acc treino: 99.76% | AAC acumulado: 45.21% | n04266014: 57.14% | n02483362: 22.22% | n01498041: 22.73% | n02841315: 29.63% | n02325366: 31.82% | n03649909: 40.00% | n02129604: 74.36% | n07873807: 35.71% | n07695742: 53.57% | n07614500: 46.51% | n03494278: 25.00% | n07768694: 36.84% | n01531178: 66.67% | n02088466: 37.50% | n02966193: 48.15% | n01986214: 36.36% | n02480855: 65.00% | n01820546: 65.38% | n04146614: 73.33% | n02769748: 36.36%
+2026-12-02 22:24:44,776 [INFO]    [Tarefa 0] Época [60/100] -> CE:0.0818 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 45.99% | n04266014: 61.90% | n02483362: 22.22% | n01498041: 22.73% | n02841315: 33.33% | n02325366: 31.82% | n03649909: 44.00% | n02129604: 76.92% | n07873807: 32.14% | n07695742: 50.00% | n07614500: 39.53% | n03494278: 25.00% | n07768694: 36.84% | n01531178: 64.10% | n02088466: 50.00% | n02966193: 48.15% | n01986214: 48.48% | n02480855: 57.50% | n01820546: 65.38% | n04146614: 73.33% | n02769748: 36.36%
+2026-12-02 22:24:46,712 [INFO]    [Tarefa 0] Época [70/100] -> CE:0.0591 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 45.54% | n04266014: 66.67% | n02483362: 22.22% | n01498041: 22.73% | n02841315: 33.33% | n02325366: 31.82% | n03649909: 44.00% | n02129604: 69.23% | n07873807: 32.14% | n07695742: 50.00% | n07614500: 44.19% | n03494278: 25.00% | n07768694: 36.84% | n01531178: 61.54% | n02088466: 50.00% | n02966193: 48.15% | n01986214: 45.45% | n02480855: 52.50% | n01820546: 65.38% | n04146614: 73.33% | n02769748: 36.36%
+2026-12-02 22:24:48,711 [INFO]    [Tarefa 0] Época [80/100] -> CE:0.0468 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 44.99% | n04266014: 64.29% | n02483362: 22.22% | n01498041: 22.73% | n02841315: 33.33% | n02325366: 27.27% | n03649909: 40.00% | n02129604: 74.36% | n07873807: 28.57% | n07695742: 46.43% | n07614500: 39.53% | n03494278: 25.00% | n07768694: 36.84% | n01531178: 69.23% | n02088466: 50.00% | n02966193: 44.44% | n01986214: 45.45% | n02480855: 55.00% | n01820546: 65.38% | n04146614: 73.33% | n02769748: 36.36%
+2026-12-02 22:24:50,634 [INFO]    [Tarefa 0] Época [90/100] -> CE:0.0385 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 45.51% | n04266014: 64.29% | n02483362: 22.22% | n01498041: 22.73% | n02841315: 33.33% | n02325366: 31.82% | n03649909: 44.00% | n02129604: 74.36% | n07873807: 32.14% | n07695742: 46.43% | n07614500: 39.53% | n03494278: 25.00% | n07768694: 36.84% | n01531178: 64.10% | n02088466: 50.00% | n02966193: 44.44% | n01986214: 45.45% | n02480855: 55.00% | n01820546: 65.38% | n04146614: 76.67% | n02769748: 36.36%
+2026-12-02 22:24:52,626 [INFO]    [Tarefa 0] Época [100/100] -> CE:0.0329 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 44.57% | n04266014: 61.90% | n02483362: 16.67% | n01498041: 22.73% | n02841315: 29.63% | n02325366: 27.27% | n03649909: 48.00% | n02129604: 71.79% | n07873807: 28.57% | n07695742: 46.43% | n07614500: 39.53% | n03494278: 25.00% | n07768694: 36.84% | n01531178: 64.10% | n02088466: 50.00% | n02966193: 44.44% | n01986214: 48.48% | n02480855: 55.00% | n01820546: 65.38% | n04146614: 73.33% | n02769748: 36.36%
+2026-12-02 22:24:52,640 [INFO] [Tarefa 0] Adapter_0 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 44.57%; treino em 20s).
+2026-12-02 22:24:52,682 [INFO] [Tarefa 0] Protótipo (FC) de n04266014 substituído (188 imagens de treino).
+2026-12-02 22:24:52,720 [INFO] [Tarefa 0] Protótipo (FC) de n02483362 substituído (46 imagens de treino).
+2026-12-02 22:24:52,760 [INFO] [Tarefa 0] Protótipo (FC) de n01498041 substituído (81 imagens de treino).
+2026-12-02 22:24:52,802 [INFO] [Tarefa 0] Protótipo (FC) de n02841315 substituído (101 imagens de treino).
+2026-12-02 22:24:52,838 [INFO] [Tarefa 0] Protótipo (FC) de n02325366 substituído (57 imagens de treino).
+2026-12-02 22:24:52,875 [INFO] [Tarefa 0] Protótipo (FC) de n03649909 substituído (54 imagens de treino).
+2026-12-02 22:24:52,917 [INFO] [Tarefa 0] Protótipo (FC) de n02129604 substituído (189 imagens de treino).
+2026-12-02 22:24:52,958 [INFO] [Tarefa 0] Protótipo (FC) de n07873807 substituído (120 imagens de treino).
+2026-12-02 22:24:52,999 [INFO] [Tarefa 0] Protótipo (FC) de n07695742 substituído (85 imagens de treino).
+2026-12-02 22:24:53,042 [INFO] [Tarefa 0] Protótipo (FC) de n07614500 substituído (202 imagens de treino).
+2026-12-02 22:24:53,081 [INFO] [Tarefa 0] Protótipo (FC) de n03494278 substituído (61 imagens de treino).
+2026-12-02 22:24:53,122 [INFO] [Tarefa 0] Protótipo (FC) de n07768694 substituído (98 imagens de treino).
+2026-12-02 22:24:53,164 [INFO] [Tarefa 0] Protótipo (FC) de n01531178 substituído (139 imagens de treino).
+2026-12-02 22:24:53,202 [INFO] [Tarefa 0] Protótipo (FC) de n02088466 substituído (45 imagens de treino).
+2026-12-02 22:24:53,243 [INFO] [Tarefa 0] Protótipo (FC) de n02966193 substituído (77 imagens de treino).
+2026-12-02 22:24:53,285 [INFO] [Tarefa 0] Protótipo (FC) de n01986214 substituído (114 imagens de treino).
+2026-12-02 22:24:53,330 [INFO] [Tarefa 0] Protótipo (FC) de n02480855 substituído (187 imagens de treino).
+2026-12-02 22:24:53,368 [INFO] [Tarefa 0] Protótipo (FC) de n01820546 substituído (101 imagens de treino).
+2026-12-02 22:24:53,409 [INFO] [Tarefa 0] Protótipo (FC) de n04146614 substituído (106 imagens de treino).
+2026-12-02 22:24:53,444 [INFO] [Tarefa 0] Protótipo (FC) de n02769748 substituído (75 imagens de treino).
+2026-12-02 22:24:53,815 [INFO] [Banco] n04266014: 188 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.3325).
+2026-12-02 22:24:53,831 [INFO] [Banco] n02483362: 46 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.2986).
+2026-12-02 22:24:53,846 [INFO] [Banco] n01498041: 81 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5100).
+2026-12-02 22:24:53,862 [INFO] [Banco] n02841315: 101 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.4087).
+2026-12-02 22:24:53,878 [INFO] [Banco] n02325366: 57 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.2317).
+2026-12-02 22:24:53,894 [INFO] [Banco] n03649909: 54 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0795).
+2026-12-02 22:24:53,910 [INFO] [Banco] n02129604: 189 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.9615).
+2026-12-02 22:24:53,926 [INFO] [Banco] n07873807: 120 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.4223).
+2026-12-02 22:24:53,942 [INFO] [Banco] n07695742: 85 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.3421).
+2026-12-02 22:24:53,958 [INFO] [Banco] n07614500: 202 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8657).
+2026-12-02 22:24:53,974 [INFO] [Banco] n03494278: 61 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6308).
+2026-12-02 22:24:53,990 [INFO] [Banco] n07768694: 98 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8979).
+2026-12-02 22:24:54,006 [INFO] [Banco] n01531178: 139 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4274).
+2026-12-02 22:24:54,021 [INFO] [Banco] n02088466: 45 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.5194).
+2026-12-02 22:24:54,037 [INFO] [Banco] n02966193: 77 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.1175).
+2026-12-02 22:24:54,053 [INFO] [Banco] n01986214: 114 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0778).
+2026-12-02 22:24:54,068 [INFO] [Banco] n02480855: 187 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4359).
+2026-12-02 22:24:54,083 [INFO] [Banco] n01820546: 101 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6878).
+2026-12-02 22:24:54,098 [INFO] [Banco] n04146614: 106 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9841).
+2026-12-02 22:24:54,113 [INFO] [Banco] n02769748: 75 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.0972).
+2026-12-02 22:24:54,177 [INFO] [Tarefa 0] Acurácia no teste acumulado após a tarefa: 48.00% (notas padronizadas: 48.00%)
+2026-12-02 22:25:01,328 [INFO] [Tarefa 0] Cabeça Mahalanobis: acurácia no teste acumulado 47.82% (padronizada: 47.82%)
+2026-12-02 22:25:01,504 [INFO] [Tarefa 1] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:25:01,504 [INFO] [Tarefa 1] Snapshots de θ_init (Adapter_1 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:25:01,515 [INFO] === Tarefa 1 (n02165456, n02114367, n02808440, n02106166, n02423022, n02134084, n04487394, n07720875, n03594945, n01614925, n02233338, n02094433, n03930630, n01677366, n02279972, n07920052, n01806143, n07693725, n02980441, n02099601): treinando Adapter_1 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:25:04,044 [INFO]    [Tarefa 1] Época [10/100] -> CE:1.4746 | L_LVQ:0.0000 | Acc treino: 59.59% | AAC acumulado: 32.26% | n02165456: 61.22% | n02114367: 42.31% | n02808440: 55.00% | n02106166: 58.82% | n02423022: 53.85% | n02134084: 42.86% | n04487394: 62.50% | n07720875: 54.55% | n03594945: 44.00% | n01614925: 58.54% | n02233338: 20.00% | n02094433: 52.94% | n03930630: 68.18% | n01677366: 27.78% | n02279972: 81.25% | n07920052: 34.62% | n01806143: 39.13% | n07693725: 31.58% | n02980441: 70.00% | n02099601: 90.48%
+2026-12-02 22:25:06,577 [INFO]    [Tarefa 1] Época [20/100] -> CE:1.1335 | L_LVQ:0.0000 | Acc treino: 66.02% | AAC acumulado: 30.80% | n02165456: 57.14% | n02114367: 42.31% | n02808440: 25.00% | n02106166: 58.82% | n02423022: 50.00% | n02134084: 54.29% | n04487394: 56.25% | n07720875: 77.27% | n03594945: 28.00% | n01614925: 65.85% | n02233338: 6.67% | n02094433: 52.94% | n03930630: 59.09% | n01677366: 22.22% | n02279972: 75.00% | n07920052: 23.08% | n01806143: 60.87% | n07693725: 36.84% | n02980441: 63.33% | n02099601: 100.00%
+2026-12-02 22:25:09,073 [INFO]    [Tarefa 1] Época [30/100] -> CE:0.9050 | L_LVQ:0.0000 | Acc treino: 73.00% | AAC acumulado: 30.25% | n02165456: 69.39% | n02114367: 30.77% | n02808440: 25.00% | n02106166: 64.71% | n02423022: 57.69% | n02134084: 51.43% | n04487394: 50.00% | n07720875: 59.09% | n03594945: 36.00% | n01614925: 65.85% | n02233338: 13.33% | n02094433: 41.18% | n03930630: 59.09% | n01677366: 22.22% | n02279972: 78.12% | n07920052: 34.62% | n01806143: 60.87% | n07693725: 31.58% | n02980441: 70.00% | n02099601: 100.00%
+2026-12-02 22:25:11,581 [INFO]    [Tarefa 1] Época [40/100] -> CE:0.6845 | L_LVQ:0.0000 | Acc treino: 81.23% | AAC acumulado: 31.73% | n02165456: 75.51% | n02114367: 30.77% | n02808440: 15.00% | n02106166: 64.71% | n02423022: 53.85% | n02134084: 42.86% | n04487394: 43.75% | n07720875: 72.73% | n03594945: 52.00% | n01614925: 63.41% | n02233338: 20.00% | n02094433: 41.18% | n03930630: 54.55% | n01677366: 33.33% | n02279972: 84.38% | n07920052: 34.62% | n01806143: 65.22% | n07693725: 26.32% | n02980441: 66.67% | n02099601: 95.24%
+2026-12-02 22:25:14,135 [INFO]    [Tarefa 1] Época [50/100] -> CE:0.4865 | L_LVQ:0.0000 | Acc treino: 89.38% | AAC acumulado: 31.47% | n02165456: 67.35% | n02114367: 26.92% | n02808440: 25.00% | n02106166: 64.71% | n02423022: 46.15% | n02134084: 40.00% | n04487394: 43.75% | n07720875: 68.18% | n03594945: 52.00% | n01614925: 70.73% | n02233338: 20.00% | n02094433: 35.29% | n03930630: 59.09% | n01677366: 38.89% | n02279972: 84.38% | n07920052: 50.00% | n01806143: 65.22% | n07693725: 36.84% | n02980441: 63.33% | n02099601: 80.95%
+2026-12-02 22:25:16,625 [INFO]    [Tarefa 1] Época [60/100] -> CE:0.3250 | L_LVQ:0.0000 | Acc treino: 95.09% | AAC acumulado: 30.90% | n02165456: 67.35% | n02114367: 34.62% | n02808440: 20.00% | n02106166: 64.71% | n02423022: 50.00% | n02134084: 54.29% | n04487394: 50.00% | n07720875: 63.64% | n03594945: 48.00% | n01614925: 75.61% | n02233338: 20.00% | n02094433: 35.29% | n03930630: 54.55% | n01677366: 33.33% | n02279972: 84.38% | n07920052: 30.77% | n01806143: 56.52% | n07693725: 26.32% | n02980441: 56.67% | n02099601: 80.95%
+2026-12-02 22:25:19,118 [INFO]    [Tarefa 1] Época [70/100] -> CE:0.2168 | L_LVQ:0.0000 | Acc treino: 97.84% | AAC acumulado: 31.60% | n02165456: 73.47% | n02114367: 38.46% | n02808440: 20.00% | n02106166: 64.71% | n02423022: 46.15% | n02134084: 51.43% | n04487394: 50.00% | n07720875: 68.18% | n03594945: 52.00% | n01614925: 73.17% | n02233338: 20.00% | n02094433: 35.29% | n03930630: 59.09% | n01677366: 27.78% | n02279972: 75.00% | n07920052: 30.77% | n01806143: 56.52% | n07693725: 26.32% | n02980441: 53.33% | n02099601: 85.71%
+2026-12-02 22:25:21,641 [INFO]    [Tarefa 1] Época [80/100] -> CE:0.1579 | L_LVQ:0.0000 | Acc treino: 99.46% | AAC acumulado: 31.07% | n02165456: 67.35% | n02114367: 42.31% | n02808440: 20.00% | n02106166: 64.71% | n02423022: 53.85% | n02134084: 54.29% | n04487394: 50.00% | n07720875: 68.18% | n03594945: 48.00% | n01614925: 70.73% | n02233338: 6.67% | n02094433: 35.29% | n03930630: 59.09% | n01677366: 38.89% | n02279972: 65.62% | n07920052: 46.15% | n01806143: 52.17% | n07693725: 31.58% | n02980441: 46.67% | n02099601: 85.71%
+2026-12-02 22:25:24,180 [INFO]    [Tarefa 1] Época [90/100] -> CE:0.1096 | L_LVQ:0.0000 | Acc treino: 99.95% | AAC acumulado: 30.49% | n02165456: 67.35% | n02114367: 38.46% | n02808440: 20.00% | n02106166: 64.71% | n02423022: 50.00% | n02134084: 54.29% | n04487394: 50.00% | n07720875: 68.18% | n03594945: 44.00% | n01614925: 70.73% | n02233338: 13.33% | n02094433: 35.29% | n03930630: 54.55% | n01677366: 22.22% | n02279972: 71.88% | n07920052: 46.15% | n01806143: 56.52% | n07693725: 26.32% | n02980441: 50.00% | n02099601: 80.95%
+2026-12-02 22:25:26,550 [INFO]    [Tarefa 1] Época [100/100] -> CE:0.0858 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 29.56% | n02165456: 69.39% | n02114367: 34.62% | n02808440: 20.00% | n02106166: 64.71% | n02423022: 50.00% | n02134084: 57.14% | n04487394: 43.75% | n07720875: 68.18% | n03594945: 40.00% | n01614925: 65.85% | n02233338: 6.67% | n02094433: 35.29% | n03930630: 54.55% | n01677366: 27.78% | n02279972: 68.75% | n07920052: 42.31% | n01806143: 56.52% | n07693725: 26.32% | n02980441: 46.67% | n02099601: 85.71%
+2026-12-02 22:25:26,561 [INFO] [Tarefa 1] Adapter_1 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 29.56%; treino em 25s).
+2026-12-02 22:25:26,601 [INFO] [Tarefa 1] Protótipo (FC) de n02165456 substituído (221 imagens de treino).
+2026-12-02 22:25:26,637 [INFO] [Tarefa 1] Protótipo (FC) de n02114367 substituído (64 imagens de treino).
+2026-12-02 22:25:26,674 [INFO] [Tarefa 1] Protótipo (FC) de n02808440 substituído (98 imagens de treino).
+2026-12-02 22:25:26,708 [INFO] [Tarefa 1] Protótipo (FC) de n02106166 substituído (78 imagens de treino).
+2026-12-02 22:25:26,746 [INFO] [Tarefa 1] Protótipo (FC) de n02423022 substituído (113 imagens de treino).
+2026-12-02 22:25:26,785 [INFO] [Tarefa 1] Protótipo (FC) de n02134084 substituído (195 imagens de treino).
+2026-12-02 22:25:26,826 [INFO] [Tarefa 1] Protótipo (FC) de n04487394 substituído (81 imagens de treino).
+2026-12-02 22:25:26,871 [INFO] [Tarefa 1] Protótipo (FC) de n07720875 substituído (114 imagens de treino).
+2026-12-02 22:25:26,914 [INFO] [Tarefa 1] Protótipo (FC) de n03594945 substituído (112 imagens de treino).
+2026-12-02 22:25:26,956 [INFO] [Tarefa 1] Protótipo (FC) de n01614925 substituído (194 imagens de treino).
+2026-12-02 22:25:26,995 [INFO] [Tarefa 1] Protótipo (FC) de n02233338 substituído (82 imagens de treino).
+2026-12-02 22:25:27,032 [INFO] [Tarefa 1] Protótipo (FC) de n02094433 substituído (72 imagens de treino).
+2026-12-02 22:25:27,077 [INFO] [Tarefa 1] Protótipo (FC) de n03930630 substituído (115 imagens de treino).
+2026-12-02 22:25:27,117 [INFO] [Tarefa 1] Protótipo (FC) de n01677366 substituído (56 imagens de treino).
+2026-12-02 22:25:27,162 [INFO] [Tarefa 1] Protótipo (FC) de n02279972 substituído (120 imagens de treino).
+2026-12-02 22:25:27,201 [INFO] [Tarefa 1] Protótipo (FC) de n07920052 substituído (67 imagens de treino).
+2026-12-02 22:25:27,238 [INFO] [Tarefa 1] Protótipo (FC) de n01806143 substituído (137 imagens de treino).
+2026-12-02 22:25:27,288 [INFO] [Tarefa 1] Protótipo (FC) de n07693725 substituído (72 imagens de treino).
+2026-12-02 22:25:27,327 [INFO] [Tarefa 1] Protótipo (FC) de n02980441 substituído (113 imagens de treino).
+2026-12-02 22:25:27,365 [INFO] [Tarefa 1] Protótipo (FC) de n02099601 substituído (118 imagens de treino).
+2026-12-02 22:25:27,614 [INFO] [Banco] n02165456: 221 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1374).
+2026-12-02 22:25:27,630 [INFO] [Banco] n02114367: 64 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.3193).
+2026-12-02 22:25:27,646 [INFO] [Banco] n02808440: 98 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.0441).
+2026-12-02 22:25:27,661 [INFO] [Banco] n02106166: 78 vetores phi -> gaussiana (posto 32, variância média por dimensão 6.0352).
+2026-12-02 22:25:27,677 [INFO] [Banco] n02423022: 113 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.5327).
+2026-12-02 22:25:27,694 [INFO] [Banco] n02134084: 195 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6390).
+2026-12-02 22:25:27,709 [INFO] [Banco] n04487394: 81 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.4153).
+2026-12-02 22:25:27,725 [INFO] [Banco] n07720875: 114 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7384).
+2026-12-02 22:25:27,741 [INFO] [Banco] n03594945: 112 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8585).
+2026-12-02 22:25:27,757 [INFO] [Banco] n01614925: 194 vetores phi -> gaussiana (posto 32, variância média por dimensão 6.1293).
+2026-12-02 22:25:27,773 [INFO] [Banco] n02233338: 82 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7169).
+2026-12-02 22:25:27,789 [INFO] [Banco] n02094433: 72 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.7314).
+2026-12-02 22:25:27,804 [INFO] [Banco] n03930630: 115 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6025).
+2026-12-02 22:25:27,820 [INFO] [Banco] n01677366: 56 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0401).
+2026-12-02 22:25:27,835 [INFO] [Banco] n02279972: 120 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9408).
+2026-12-02 22:25:27,851 [INFO] [Banco] n07920052: 67 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7084).
+2026-12-02 22:25:27,866 [INFO] [Banco] n01806143: 137 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1516).
+2026-12-02 22:25:27,881 [INFO] [Banco] n07693725: 72 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6880).
+2026-12-02 22:25:27,896 [INFO] [Banco] n02980441: 113 vetores phi -> gaussiana (posto 32, variância média por dimensão 2.9493).
+2026-12-02 22:25:27,911 [INFO] [Banco] n02099601: 118 vetores phi -> gaussiana (posto 32, variância média por dimensão 6.4282).
+2026-12-02 22:25:28,057 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 1 ===
+2026-12-02 22:25:28,070 [INFO]    Acurácia CIL ................  31.43%
+2026-12-02 22:25:28,070 [INFO]    Vazamento (Lambda) ..........  46.19%
+2026-12-02 22:25:28,070 [INFO]    Vazamento balanceado ........  44.32%
+2026-12-02 22:25:28,070 [INFO]    Erro dentro da task (E_WP) ..  22.38%
+2026-12-02 22:25:28,071 [INFO]    Parcela do erro por vazamento  67.36%
+2026-12-02 22:25:28,071 [INFO]    Acurácia com oráculo de task   50.57%
+2026-12-02 22:25:28,071 [INFO]    Teto de ganho ...............  19.14 p.p.
+2026-12-02 22:25:28,071 [INFO]    Índice de direção D .........  16.727
+2026-12-02 22:25:28,071 [INFO]    Spearman(L, j-i) recência ...   1.000
+2026-12-02 22:25:28,071 [INFO]    Spearman(L, S) semântica ....   1.000
+2026-12-02 22:25:28,071 [INFO]      parcial, controlando j-i ..   1.000
+2026-12-02 22:25:28,071 [INFO]    Vazamento após normalização .  36.38%
+2026-12-02 22:25:28,071 [INFO]    Parcela atribuível a escala .  21.24%
+2026-12-02 22:25:28,071 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:25:28,071 [INFO]      k = -1: 0.050
+2026-12-02 22:25:28,071 [INFO]      k = +1: 0.836
+2026-12-02 22:25:28,071 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:25:28,071 [INFO]      0.164 0.836
+2026-12-02 22:25:28,071 [INFO]      0.050 0.950
+2026-12-02 22:25:28,089 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 1 (notas padronizadas) ===
+2026-12-02 22:25:28,090 [INFO]    Acurácia CIL ................  38.86%
+2026-12-02 22:25:28,090 [INFO]    Vazamento (Lambda) ..........  36.38%
+2026-12-02 22:25:28,090 [INFO]    Vazamento balanceado ........  36.16%
+2026-12-02 22:25:28,090 [INFO]    Erro dentro da task (E_WP) ..  24.76%
+2026-12-02 22:25:28,090 [INFO]    Parcela do erro por vazamento  59.50%
+2026-12-02 22:25:28,090 [INFO]    Acurácia com oráculo de task   50.57%
+2026-12-02 22:25:28,090 [INFO]    Teto de ganho ...............  11.71 p.p.
+2026-12-02 22:25:28,090 [INFO]    Índice de direção D .........   1.289
+2026-12-02 22:25:28,090 [INFO]    Spearman(L, j-i) recência ...   1.000
+2026-12-02 22:25:28,090 [INFO]    Spearman(L, S) semântica ....   1.000
+2026-12-02 22:25:28,090 [INFO]      parcial, controlando j-i ..   1.000
+2026-12-02 22:25:28,090 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:25:28,090 [INFO]      k = -1: 0.316
+2026-12-02 22:25:28,090 [INFO]      k = +1: 0.407
+2026-12-02 22:25:28,090 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:25:28,090 [INFO]      0.593 0.407
+2026-12-02 22:25:28,091 [INFO]      0.316 0.684
+2026-12-02 22:25:28,164 [INFO] [Tarefa 1] Acurácia no teste acumulado após a tarefa: 31.43% (notas padronizadas: 38.86%)
+2026-12-02 22:25:35,327 [INFO] [Tarefa 1] Cabeça Mahalanobis: acurácia no teste acumulado 33.05% (padronizada: 38.29%)
+2026-12-02 22:25:35,630 [INFO] [Tarefa 2] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:25:35,630 [INFO] [Tarefa 2] Snapshots de θ_init (Adapter_2 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:25:35,642 [INFO] === Tarefa 2 (n02190166, n02117135, n04409515, n02268443, n07718472, n02701002, n01694178, n01534433, n02906734, n02797295, n03452741, n02138441, n02098286, n02486410, n02749479, n02398521, n02356798, n04536866, n02130308, n02088238): treinando Adapter_2 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:25:38,498 [INFO]    [Tarefa 2] Época [10/100] -> CE:2.2158 | L_LVQ:0.0000 | Acc treino: 42.65% | AAC acumulado: 19.87% | n02190166: 34.78% | n02117135: 16.00% | n04409515: 56.52% | n02268443: 54.29% | n07718472: 75.00% | n02701002: 47.37% | n01694178: 42.86% | n01534433: 33.33% | n02906734: 17.07% | n02797295: 19.23% | n03452741: 40.00% | n02138441: 38.00% | n02098286: 61.54% | n02486410: 15.38% | n02749479: 50.00% | n02398521: 11.11% | n02356798: 18.18% | n04536866: 33.33% | n02130308: 60.00% | n02088238: 51.85%
+2026-12-02 22:25:41,051 [INFO]    [Tarefa 2] Época [20/100] -> CE:1.9210 | L_LVQ:0.0000 | Acc treino: 45.09% | AAC acumulado: 17.57% | n02190166: 30.43% | n02117135: 24.00% | n04409515: 56.52% | n02268443: 57.14% | n07718472: 58.33% | n02701002: 42.11% | n01694178: 61.90% | n01534433: 16.67% | n02906734: 9.76% | n02797295: 19.23% | n03452741: 45.00% | n02138441: 26.00% | n02098286: 61.54% | n02486410: 7.69% | n02749479: 40.91% | n02398521: 22.22% | n02356798: 9.09% | n04536866: 33.33% | n02130308: 57.14% | n02088238: 59.26%
+2026-12-02 22:25:43,669 [INFO]    [Tarefa 2] Época [30/100] -> CE:1.7205 | L_LVQ:0.0000 | Acc treino: 49.28% | AAC acumulado: 18.31% | n02190166: 26.09% | n02117135: 24.00% | n04409515: 60.87% | n02268443: 45.71% | n07718472: 58.33% | n02701002: 47.37% | n01694178: 76.19% | n01534433: 33.33% | n02906734: 17.07% | n02797295: 23.08% | n03452741: 55.00% | n02138441: 28.00% | n02098286: 69.23% | n02486410: 0.00% | n02749479: 31.82% | n02398521: 30.56% | n02356798: 9.09% | n04536866: 33.33% | n02130308: 51.43% | n02088238: 70.37%
+2026-12-02 22:25:46,478 [INFO]    [Tarefa 2] Época [40/100] -> CE:1.5527 | L_LVQ:0.0000 | Acc treino: 54.56% | AAC acumulado: 17.51% | n02190166: 21.74% | n02117135: 16.00% | n04409515: 60.87% | n02268443: 40.00% | n07718472: 50.00% | n02701002: 42.11% | n01694178: 57.14% | n01534433: 33.33% | n02906734: 21.95% | n02797295: 23.08% | n03452741: 55.00% | n02138441: 32.00% | n02098286: 69.23% | n02486410: 3.85% | n02749479: 36.36% | n02398521: 27.78% | n02356798: 18.18% | n04536866: 36.36% | n02130308: 45.71% | n02088238: 74.07%
+2026-12-02 22:25:49,242 [INFO]    [Tarefa 2] Época [50/100] -> CE:1.3940 | L_LVQ:0.0000 | Acc treino: 59.64% | AAC acumulado: 17.93% | n02190166: 21.74% | n02117135: 12.00% | n04409515: 47.83% | n02268443: 45.71% | n07718472: 50.00% | n02701002: 47.37% | n01694178: 66.67% | n01534433: 33.33% | n02906734: 21.95% | n02797295: 19.23% | n03452741: 65.00% | n02138441: 24.00% | n02098286: 69.23% | n02486410: 3.85% | n02749479: 40.91% | n02398521: 30.56% | n02356798: 9.09% | n04536866: 33.33% | n02130308: 42.86% | n02088238: 62.96%
+2026-12-02 22:25:51,954 [INFO]    [Tarefa 2] Época [60/100] -> CE:1.2279 | L_LVQ:0.0000 | Acc treino: 64.23% | AAC acumulado: 17.95% | n02190166: 26.09% | n02117135: 20.00% | n04409515: 47.83% | n02268443: 37.14% | n07718472: 33.33% | n02701002: 52.63% | n01694178: 42.86% | n01534433: 41.67% | n02906734: 21.95% | n02797295: 19.23% | n03452741: 65.00% | n02138441: 28.00% | n02098286: 84.62% | n02486410: 15.38% | n02749479: 40.91% | n02398521: 33.33% | n02356798: 27.27% | n04536866: 24.24% | n02130308: 40.00% | n02088238: 62.96%
+2026-12-02 22:25:54,700 [INFO]    [Tarefa 2] Época [70/100] -> CE:1.0453 | L_LVQ:0.0000 | Acc treino: 70.95% | AAC acumulado: 19.49% | n02190166: 21.74% | n02117135: 16.00% | n04409515: 47.83% | n02268443: 34.29% | n07718472: 25.00% | n02701002: 57.89% | n01694178: 42.86% | n01534433: 41.67% | n02906734: 24.39% | n02797295: 19.23% | n03452741: 70.00% | n02138441: 34.00% | n02098286: 69.23% | n02486410: 19.23% | n02749479: 40.91% | n02398521: 33.33% | n02356798: 18.18% | n04536866: 21.21% | n02130308: 42.86% | n02088238: 62.96%
+2026-12-02 22:25:57,318 [INFO]    [Tarefa 2] Época [80/100] -> CE:0.8614 | L_LVQ:0.0000 | Acc treino: 77.63% | AAC acumulado: 19.34% | n02190166: 26.09% | n02117135: 20.00% | n04409515: 47.83% | n02268443: 34.29% | n07718472: 41.67% | n02701002: 57.89% | n01694178: 28.57% | n01534433: 41.67% | n02906734: 29.27% | n02797295: 23.08% | n03452741: 70.00% | n02138441: 28.00% | n02098286: 69.23% | n02486410: 23.08% | n02749479: 40.91% | n02398521: 27.78% | n02356798: 27.27% | n04536866: 24.24% | n02130308: 34.29% | n02088238: 62.96%
+2026-12-02 22:26:00,019 [INFO]    [Tarefa 2] Época [90/100] -> CE:0.6585 | L_LVQ:0.0000 | Acc treino: 86.05% | AAC acumulado: 19.79% | n02190166: 17.39% | n02117135: 24.00% | n04409515: 47.83% | n02268443: 34.29% | n07718472: 41.67% | n02701002: 57.89% | n01694178: 38.10% | n01534433: 33.33% | n02906734: 19.51% | n02797295: 23.08% | n03452741: 70.00% | n02138441: 30.00% | n02098286: 61.54% | n02486410: 15.38% | n02749479: 45.45% | n02398521: 30.56% | n02356798: 36.36% | n04536866: 24.24% | n02130308: 34.29% | n02088238: 62.96%
+2026-12-02 22:26:02,699 [INFO]    [Tarefa 2] Época [100/100] -> CE:0.4920 | L_LVQ:0.0000 | Acc treino: 92.08% | AAC acumulado: 19.11% | n02190166: 17.39% | n02117135: 28.00% | n04409515: 43.48% | n02268443: 37.14% | n07718472: 50.00% | n02701002: 47.37% | n01694178: 42.86% | n01534433: 25.00% | n02906734: 19.51% | n02797295: 19.23% | n03452741: 65.00% | n02138441: 30.00% | n02098286: 61.54% | n02486410: 19.23% | n02749479: 50.00% | n02398521: 27.78% | n02356798: 36.36% | n04536866: 33.33% | n02130308: 37.14% | n02088238: 51.85%
+2026-12-02 22:26:02,710 [INFO] [Tarefa 2] Adapter_2 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 19.11%; treino em 27s).
+2026-12-02 22:26:02,747 [INFO] [Tarefa 2] Protótipo (FC) de n02190166 substituído (57 imagens de treino).
+2026-12-02 22:26:02,782 [INFO] [Tarefa 2] Protótipo (FC) de n02117135 substituído (92 imagens de treino).
+2026-12-02 22:26:02,835 [INFO] [Tarefa 2] Protótipo (FC) de n04409515 substituído (87 imagens de treino).
+2026-12-02 22:26:02,871 [INFO] [Tarefa 2] Protótipo (FC) de n02268443 substituído (190 imagens de treino).
+2026-12-02 22:26:02,905 [INFO] [Tarefa 2] Protótipo (FC) de n07718472 substituído (75 imagens de treino).
+2026-12-02 22:26:02,939 [INFO] [Tarefa 2] Protótipo (FC) de n02701002 substituído (79 imagens de treino).
+2026-12-02 22:26:02,976 [INFO] [Tarefa 2] Protótipo (FC) de n01694178 substituído (155 imagens de treino).
+2026-12-02 22:26:03,012 [INFO] [Tarefa 2] Protótipo (FC) de n01534433 substituído (44 imagens de treino).
+2026-12-02 22:26:03,049 [INFO] [Tarefa 2] Protótipo (FC) de n02906734 substituído (137 imagens de treino).
+2026-12-02 22:26:03,082 [INFO] [Tarefa 2] Protótipo (FC) de n02797295 substituído (77 imagens de treino).
+2026-12-02 22:26:03,115 [INFO] [Tarefa 2] Protótipo (FC) de n03452741 substituído (74 imagens de treino).
+2026-12-02 22:26:03,151 [INFO] [Tarefa 2] Protótipo (FC) de n02138441 substituído (123 imagens de treino).
+2026-12-02 22:26:03,185 [INFO] [Tarefa 2] Protótipo (FC) de n02098286 substituído (61 imagens de treino).
+2026-12-02 22:26:03,221 [INFO] [Tarefa 2] Protótipo (FC) de n02486410 substituído (107 imagens de treino).
+2026-12-02 22:26:03,255 [INFO] [Tarefa 2] Protótipo (FC) de n02749479 substituído (71 imagens de treino).
+2026-12-02 22:26:03,290 [INFO] [Tarefa 2] Protótipo (FC) de n02398521 substituído (132 imagens de treino).
+2026-12-02 22:26:03,323 [INFO] [Tarefa 2] Protótipo (FC) de n02356798 substituído (53 imagens de treino).
+2026-12-02 22:26:03,359 [INFO] [Tarefa 2] Protótipo (FC) de n04536866 substituído (140 imagens de treino).
+2026-12-02 22:26:03,395 [INFO] [Tarefa 2] Protótipo (FC) de n02130308 substituído (129 imagens de treino).
+2026-12-02 22:26:03,431 [INFO] [Tarefa 2] Protótipo (FC) de n02088238 substituído (124 imagens de treino).
+2026-12-02 22:26:03,669 [INFO] [Banco] n02190166: 57 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8454).
+2026-12-02 22:26:03,685 [INFO] [Banco] n02117135: 92 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.0646).
+2026-12-02 22:26:03,701 [INFO] [Banco] n04409515: 87 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9725).
+2026-12-02 22:26:03,717 [INFO] [Banco] n02268443: 190 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6881).
+2026-12-02 22:26:03,733 [INFO] [Banco] n07718472: 75 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5199).
+2026-12-02 22:26:03,749 [INFO] [Banco] n02701002: 79 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.1004).
+2026-12-02 22:26:03,765 [INFO] [Banco] n01694178: 155 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8837).
+2026-12-02 22:26:03,780 [INFO] [Banco] n01534433: 44 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4464).
+2026-12-02 22:26:03,796 [INFO] [Banco] n02906734: 137 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0726).
+2026-12-02 22:26:03,812 [INFO] [Banco] n02797295: 77 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.3730).
+2026-12-02 22:26:03,828 [INFO] [Banco] n03452741: 74 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8939).
+2026-12-02 22:26:03,843 [INFO] [Banco] n02138441: 123 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6212).
+2026-12-02 22:26:03,858 [INFO] [Banco] n02098286: 61 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2655).
+2026-12-02 22:26:03,872 [INFO] [Banco] n02486410: 107 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.8171).
+2026-12-02 22:26:03,887 [INFO] [Banco] n02749479: 71 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7282).
+2026-12-02 22:26:03,902 [INFO] [Banco] n02398521: 132 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.3533).
+2026-12-02 22:26:03,917 [INFO] [Banco] n02356798: 53 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4701).
+2026-12-02 22:26:03,932 [INFO] [Banco] n04536866: 140 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9543).
+2026-12-02 22:26:03,948 [INFO] [Banco] n02130308: 129 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6535).
+2026-12-02 22:26:03,963 [INFO] [Banco] n02088238: 124 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.9769).
+2026-12-02 22:26:04,152 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 2 ===
+2026-12-02 22:26:04,152 [INFO]    Acurácia CIL ................  19.04%
+2026-12-02 22:26:04,152 [INFO]    Vazamento (Lambda) ..........  60.38%
+2026-12-02 22:26:04,152 [INFO]    Vazamento balanceado ........  59.50%
+2026-12-02 22:26:04,152 [INFO]    Erro dentro da task (E_WP) ..  20.58%
+2026-12-02 22:26:04,153 [INFO]    Parcela do erro por vazamento  74.58%
+2026-12-02 22:26:04,153 [INFO]    Acurácia com oráculo de task   46.15%
+2026-12-02 22:26:04,153 [INFO]    Teto de ganho ...............  27.12 p.p.
+2026-12-02 22:26:04,153 [INFO]    Índice de direção D .........  17.562
+2026-12-02 22:26:04,153 [INFO]    Spearman(L, j-i) recência ...   0.971
+2026-12-02 22:26:04,153 [INFO]    Spearman(L, S) semântica ....  -0.086
+2026-12-02 22:26:04,153 [INFO]      parcial, controlando j-i ..   0.744
+2026-12-02 22:26:04,153 [INFO]    Vazamento após normalização .  50.96%
+2026-12-02 22:26:04,153 [INFO]    Parcela atribuível a escala .  15.61%
+2026-12-02 22:26:04,153 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:26:04,153 [INFO]      k = -2: 0.002
+2026-12-02 22:26:04,153 [INFO]      k = -1: 0.047
+2026-12-02 22:26:04,153 [INFO]      k = +1: 0.417
+2026-12-02 22:26:04,154 [INFO]      k = +2: 0.855
+2026-12-02 22:26:04,154 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:26:04,154 [INFO]      0.027 0.118 0.855
+2026-12-02 22:26:04,154 [INFO]      0.004 0.280 0.716
+2026-12-02 22:26:04,154 [INFO]      0.002 0.090 0.908
+2026-12-02 22:26:04,162 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 2 (notas padronizadas) ===
+2026-12-02 22:26:04,163 [INFO]    Acurácia CIL ................  29.68%
+2026-12-02 22:26:04,163 [INFO]    Vazamento (Lambda) ..........  50.96%
+2026-12-02 22:26:04,163 [INFO]    Vazamento balanceado ........  50.78%
+2026-12-02 22:26:04,163 [INFO]    Erro dentro da task (E_WP) ..  19.36%
+2026-12-02 22:26:04,163 [INFO]    Parcela do erro por vazamento  72.47%
+2026-12-02 22:26:04,163 [INFO]    Acurácia com oráculo de task   46.15%
+2026-12-02 22:26:04,163 [INFO]    Teto de ganho ...............  16.47 p.p.
+2026-12-02 22:26:04,163 [INFO]    Índice de direção D .........   1.738
+2026-12-02 22:26:04,163 [INFO]    Spearman(L, j-i) recência ...   0.794
+2026-12-02 22:26:04,163 [INFO]    Spearman(L, S) semântica ....   0.086
+2026-12-02 22:26:04,164 [INFO]      parcial, controlando j-i ..   0.506
+2026-12-02 22:26:04,164 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:26:04,164 [INFO]      k = -2: 0.190
+2026-12-02 22:26:04,164 [INFO]      k = -1: 0.183
+2026-12-02 22:26:04,164 [INFO]      k = +1: 0.298
+2026-12-02 22:26:04,164 [INFO]      k = +2: 0.371
+2026-12-02 22:26:04,164 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:26:04,164 [INFO]      0.411 0.218 0.371
+2026-12-02 22:26:04,164 [INFO]      0.174 0.448 0.378
+2026-12-02 22:26:04,164 [INFO]      0.190 0.192 0.618
+2026-12-02 22:26:04,245 [INFO] [Tarefa 2] Acurácia no teste acumulado após a tarefa: 19.04% (notas padronizadas: 29.68%)
+2026-12-02 22:26:11,311 [INFO] [Tarefa 2] Cabeça Mahalanobis: acurácia no teste acumulado 22.69% (padronizada: 30.13%)
+2026-12-02 22:26:11,642 [INFO] [Tarefa 3] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:26:11,642 [INFO] [Tarefa 3] Snapshots de θ_init (Adapter_3 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:26:11,655 [INFO] === Tarefa 3 (n02106030, n03710193, n02510455, n02066245, n04086273, n03676483, n02106550, n02951358, n02607072, n02088094, n03272010, n09472597, n01774750, n02346627, n01630670, n04522168, n02077923, n01843383, n02009912, n02437616): treinando Adapter_3 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:26:15,230 [INFO]    [Tarefa 3] Época [10/100] -> CE:2.4406 | L_LVQ:0.0000 | Acc treino: 42.30% | AAC acumulado: 14.96% | n02106030: 57.89% | n03710193: 10.53% | n02510455: 44.44% | n02066245: 28.57% | n04086273: 32.50% | n03676483: 21.05% | n02106550: 45.00% | n02951358: 33.33% | n02607072: 55.88% | n02088094: 7.14% | n03272010: 24.32% | n09472597: 52.63% | n01774750: 46.43% | n02346627: 25.00% | n01630670: 44.44% | n04522168: 55.56% | n02077923: 8.33% | n01843383: 62.50% | n02009912: 28.57% | n02437616: 10.00%
+2026-12-02 22:26:18,498 [INFO]    [Tarefa 3] Época [20/100] -> CE:2.1964 | L_LVQ:0.0000 | Acc treino: 42.76% | AAC acumulado: 12.53% | n02106030: 68.42% | n03710193: 15.79% | n02510455: 55.56% | n02066245: 14.29% | n04086273: 27.50% | n03676483: 10.53% | n02106550: 70.00% | n02951358: 22.22% | n02607072: 44.12% | n02088094: 35.71% | n03272010: 16.22% | n09472597: 44.74% | n01774750: 35.71% | n02346627: 20.00% | n01630670: 22.22% | n04522168: 44.44% | n02077923: 8.33% | n01843383: 61.11% | n02009912: 35.71% | n02437616: 15.00%
+2026-12-02 22:26:21,837 [INFO]    [Tarefa 3] Época [30/100] -> CE:2.0054 | L_LVQ:0.0000 | Acc treino: 45.53% | AAC acumulado: 11.83% | n02106030: 57.89% | n03710193: 31.58% | n02510455: 55.56% | n02066245: 0.00% | n04086273: 45.00% | n03676483: 15.79% | n02106550: 60.00% | n02951358: 27.78% | n02607072: 50.00% | n02088094: 28.57% | n03272010: 16.22% | n09472597: 50.00% | n01774750: 39.29% | n02346627: 20.00% | n01630670: 11.11% | n04522168: 44.44% | n02077923: 8.33% | n01843383: 63.89% | n02009912: 35.71% | n02437616: 7.50%
+2026-12-02 22:26:24,866 [INFO]    [Tarefa 3] Época [40/100] -> CE:1.8679 | L_LVQ:0.0000 | Acc treino: 49.79% | AAC acumulado: 11.37% | n02106030: 63.16% | n03710193: 21.05% | n02510455: 61.11% | n02066245: 21.43% | n04086273: 55.00% | n03676483: 10.53% | n02106550: 40.00% | n02951358: 27.78% | n02607072: 38.24% | n02088094: 35.71% | n03272010: 16.22% | n09472597: 42.11% | n01774750: 50.00% | n02346627: 25.00% | n01630670: 11.11% | n04522168: 33.33% | n02077923: 0.00% | n01843383: 61.11% | n02009912: 7.14% | n02437616: 17.50%
+2026-12-02 22:26:28,141 [INFO]    [Tarefa 3] Época [50/100] -> CE:1.7403 | L_LVQ:0.0000 | Acc treino: 54.47% | AAC acumulado: 12.04% | n02106030: 57.89% | n03710193: 36.84% | n02510455: 52.78% | n02066245: 21.43% | n04086273: 57.50% | n03676483: 10.53% | n02106550: 45.00% | n02951358: 38.89% | n02607072: 44.12% | n02088094: 35.71% | n03272010: 16.22% | n09472597: 50.00% | n01774750: 50.00% | n02346627: 35.00% | n01630670: 11.11% | n04522168: 37.04% | n02077923: 0.00% | n01843383: 63.89% | n02009912: 14.29% | n02437616: 15.00%
+2026-12-02 22:26:31,391 [INFO]    [Tarefa 3] Época [60/100] -> CE:1.6144 | L_LVQ:0.0000 | Acc treino: 57.70% | AAC acumulado: 12.47% | n02106030: 57.89% | n03710193: 31.58% | n02510455: 52.78% | n02066245: 21.43% | n04086273: 52.50% | n03676483: 21.05% | n02106550: 50.00% | n02951358: 27.78% | n02607072: 41.18% | n02088094: 50.00% | n03272010: 18.92% | n09472597: 39.47% | n01774750: 53.57% | n02346627: 30.00% | n01630670: 11.11% | n04522168: 37.04% | n02077923: 0.00% | n01843383: 62.50% | n02009912: 35.71% | n02437616: 12.50%
+2026-12-02 22:26:34,701 [INFO]    [Tarefa 3] Época [70/100] -> CE:1.5310 | L_LVQ:0.0000 | Acc treino: 59.93% | AAC acumulado: 13.08% | n02106030: 57.89% | n03710193: 26.32% | n02510455: 52.78% | n02066245: 21.43% | n04086273: 45.00% | n03676483: 26.32% | n02106550: 55.00% | n02951358: 27.78% | n02607072: 44.12% | n02088094: 42.86% | n03272010: 13.51% | n09472597: 47.37% | n01774750: 53.57% | n02346627: 35.00% | n01630670: 11.11% | n04522168: 44.44% | n02077923: 8.33% | n01843383: 61.11% | n02009912: 42.86% | n02437616: 15.00%
+2026-12-02 22:26:38,062 [INFO]    [Tarefa 3] Época [80/100] -> CE:1.3640 | L_LVQ:0.0000 | Acc treino: 65.57% | AAC acumulado: 13.27% | n02106030: 52.63% | n03710193: 42.11% | n02510455: 50.00% | n02066245: 21.43% | n04086273: 47.50% | n03676483: 21.05% | n02106550: 55.00% | n02951358: 22.22% | n02607072: 44.12% | n02088094: 42.86% | n03272010: 16.22% | n09472597: 44.74% | n01774750: 50.00% | n02346627: 35.00% | n01630670: 11.11% | n04522168: 48.15% | n02077923: 8.33% | n01843383: 51.39% | n02009912: 35.71% | n02437616: 17.50%
+2026-12-02 22:26:41,478 [INFO]    [Tarefa 3] Época [90/100] -> CE:1.2222 | L_LVQ:0.0000 | Acc treino: 70.80% | AAC acumulado: 13.79% | n02106030: 57.89% | n03710193: 26.32% | n02510455: 55.56% | n02066245: 21.43% | n04086273: 52.50% | n03676483: 21.05% | n02106550: 55.00% | n02951358: 22.22% | n02607072: 35.29% | n02088094: 50.00% | n03272010: 16.22% | n09472597: 42.11% | n01774750: 50.00% | n02346627: 25.00% | n01630670: 11.11% | n04522168: 44.44% | n02077923: 0.00% | n01843383: 54.17% | n02009912: 50.00% | n02437616: 15.00%
+2026-12-02 22:26:44,779 [INFO]    [Tarefa 3] Época [100/100] -> CE:1.1302 | L_LVQ:0.0000 | Acc treino: 72.61% | AAC acumulado: 14.18% | n02106030: 52.63% | n03710193: 47.37% | n02510455: 44.44% | n02066245: 21.43% | n04086273: 50.00% | n03676483: 15.79% | n02106550: 55.00% | n02951358: 38.89% | n02607072: 35.29% | n02088094: 35.71% | n03272010: 24.32% | n09472597: 50.00% | n01774750: 50.00% | n02346627: 30.00% | n01630670: 11.11% | n04522168: 44.44% | n02077923: 16.67% | n01843383: 51.39% | n02009912: 50.00% | n02437616: 20.00%
+2026-12-02 22:26:44,790 [INFO] [Tarefa 3] Adapter_3 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 14.18%; treino em 33s).
+2026-12-02 22:26:44,823 [INFO] [Tarefa 3] Protótipo (FC) de n02106030 substituído (60 imagens de treino).
+2026-12-02 22:26:44,857 [INFO] [Tarefa 3] Protótipo (FC) de n03710193 substituído (60 imagens de treino).
+2026-12-02 22:26:44,899 [INFO] [Tarefa 3] Protótipo (FC) de n02510455 substituído (166 imagens de treino).
+2026-12-02 22:26:44,935 [INFO] [Tarefa 3] Protótipo (FC) de n02066245 substituído (67 imagens de treino).
+2026-12-02 22:26:44,974 [INFO] [Tarefa 3] Protótipo (FC) de n04086273 substituído (164 imagens de treino).
+2026-12-02 22:26:45,010 [INFO] [Tarefa 3] Protótipo (FC) de n03676483 substituído (60 imagens de treino).
+2026-12-02 22:26:45,046 [INFO] [Tarefa 3] Protótipo (FC) de n02106550 substituído (88 imagens de treino).
+2026-12-02 22:26:45,082 [INFO] [Tarefa 3] Protótipo (FC) de n02951358 substituído (74 imagens de treino).
+2026-12-02 22:26:45,119 [INFO] [Tarefa 3] Protótipo (FC) de n02607072 substituído (139 imagens de treino).
+2026-12-02 22:26:45,152 [INFO] [Tarefa 3] Protótipo (FC) de n02088094 substituído (65 imagens de treino).
+2026-12-02 22:26:45,190 [INFO] [Tarefa 3] Protótipo (FC) de n03272010 substituído (113 imagens de treino).
+2026-12-02 22:26:45,229 [INFO] [Tarefa 3] Protótipo (FC) de n09472597 substituído (173 imagens de treino).
+2026-12-02 22:26:45,267 [INFO] [Tarefa 3] Protótipo (FC) de n01774750 substituído (115 imagens de treino).
+2026-12-02 22:26:45,302 [INFO] [Tarefa 3] Protótipo (FC) de n02346627 substituído (78 imagens de treino).
+2026-12-02 22:26:45,340 [INFO] [Tarefa 3] Protótipo (FC) de n01630670 substituído (69 imagens de treino).
+2026-12-02 22:26:45,377 [INFO] [Tarefa 3] Protótipo (FC) de n04522168 substituído (133 imagens de treino).
+2026-12-02 22:26:45,415 [INFO] [Tarefa 3] Protótipo (FC) de n02077923 substituído (68 imagens de treino).
+2026-12-02 22:26:45,453 [INFO] [Tarefa 3] Protótipo (FC) de n01843383 substituído (280 imagens de treino).
+2026-12-02 22:26:45,488 [INFO] [Tarefa 3] Protótipo (FC) de n02009912 substituído (68 imagens de treino).
+2026-12-02 22:26:45,527 [INFO] [Tarefa 3] Protótipo (FC) de n02437616 substituído (121 imagens de treino).
+2026-12-02 22:26:45,778 [INFO] [Banco] n02106030: 60 vetores phi -> gaussiana (posto 32, variância média por dimensão 6.8800).
+2026-12-02 22:26:45,793 [INFO] [Banco] n03710193: 60 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.2141).
+2026-12-02 22:26:45,810 [INFO] [Banco] n02510455: 166 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6076).
+2026-12-02 22:26:45,825 [INFO] [Banco] n02066245: 67 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1686).
+2026-12-02 22:26:45,841 [INFO] [Banco] n04086273: 164 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9113).
+2026-12-02 22:26:45,857 [INFO] [Banco] n03676483: 60 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.4263).
+2026-12-02 22:26:45,872 [INFO] [Banco] n02106550: 88 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.5067).
+2026-12-02 22:26:45,888 [INFO] [Banco] n02951358: 74 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5380).
+2026-12-02 22:26:45,904 [INFO] [Banco] n02607072: 139 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9780).
+2026-12-02 22:26:45,920 [INFO] [Banco] n02088094: 65 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2667).
+2026-12-02 22:26:45,935 [INFO] [Banco] n03272010: 113 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1665).
+2026-12-02 22:26:45,951 [INFO] [Banco] n09472597: 173 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9432).
+2026-12-02 22:26:45,967 [INFO] [Banco] n01774750: 115 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8521).
+2026-12-02 22:26:45,983 [INFO] [Banco] n02346627: 78 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.1242).
+2026-12-02 22:26:45,998 [INFO] [Banco] n01630670: 69 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.3628).
+2026-12-02 22:26:46,015 [INFO] [Banco] n04522168: 133 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5190).
+2026-12-02 22:26:46,030 [INFO] [Banco] n02077923: 68 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1474).
+2026-12-02 22:26:46,046 [INFO] [Banco] n01843383: 280 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2427).
+2026-12-02 22:26:46,061 [INFO] [Banco] n02009912: 68 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0678).
+2026-12-02 22:26:46,076 [INFO] [Banco] n02437616: 121 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.2145).
+2026-12-02 22:26:46,368 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 3 ===
+2026-12-02 22:26:46,369 [INFO]    Acurácia CIL ................  14.31%
+2026-12-02 22:26:46,369 [INFO]    Vazamento (Lambda) ..........  71.00%
+2026-12-02 22:26:46,369 [INFO]    Vazamento balanceado ........  71.16%
+2026-12-02 22:26:46,369 [INFO]    Erro dentro da task (E_WP) ..  14.69%
+2026-12-02 22:26:46,369 [INFO]    Parcela do erro por vazamento  82.86%
+2026-12-02 22:26:46,369 [INFO]    Acurácia com oráculo de task   44.93%
+2026-12-02 22:26:46,369 [INFO]    Teto de ganho ...............  30.62 p.p.
+2026-12-02 22:26:46,369 [INFO]    Índice de direção D .........  29.714
+2026-12-02 22:26:46,369 [INFO]    Spearman(L, j-i) recência ...   0.885
+2026-12-02 22:26:46,369 [INFO]    Spearman(L, S) semântica ....  -0.077
+2026-12-02 22:26:46,370 [INFO]      parcial, controlando j-i ..   0.126
+2026-12-02 22:26:46,370 [INFO]    Vazamento após normalização .  61.96%
+2026-12-02 22:26:46,370 [INFO]    Parcela atribuível a escala .  12.74%
+2026-12-02 22:26:46,370 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:26:46,370 [INFO]      k = -3: 0.000
+2026-12-02 22:26:46,370 [INFO]      k = -2: 0.007
+2026-12-02 22:26:46,370 [INFO]      k = -1: 0.026
+2026-12-02 22:26:46,370 [INFO]      k = +1: 0.310
+2026-12-02 22:26:46,370 [INFO]      k = +2: 0.467
+2026-12-02 22:26:46,370 [INFO]      k = +3: 0.891
+2026-12-02 22:26:46,370 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:26:46,370 [INFO]      0.005 0.015 0.089 0.891
+2026-12-02 22:26:46,370 [INFO]      0.000 0.080 0.076 0.844
+2026-12-02 22:26:46,371 [INFO]      0.000 0.006 0.155 0.839
+2026-12-02 22:26:46,371 [INFO]      0.000 0.013 0.074 0.913
+2026-12-02 22:26:46,382 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 3 (notas padronizadas) ===
+2026-12-02 22:26:46,382 [INFO]    Acurácia CIL ................  23.54%
+2026-12-02 22:26:46,382 [INFO]    Vazamento (Lambda) ..........  61.96%
+2026-12-02 22:26:46,383 [INFO]    Vazamento balanceado ........  61.93%
+2026-12-02 22:26:46,383 [INFO]    Erro dentro da task (E_WP) ..  14.50%
+2026-12-02 22:26:46,383 [INFO]    Parcela do erro por vazamento  81.04%
+2026-12-02 22:26:46,383 [INFO]    Acurácia com oráculo de task   44.93%
+2026-12-02 22:26:46,383 [INFO]    Teto de ganho ...............  21.39 p.p.
+2026-12-02 22:26:46,383 [INFO]    Índice de direção D .........   2.004
+2026-12-02 22:26:46,383 [INFO]    Spearman(L, j-i) recência ...   0.758
+2026-12-02 22:26:46,383 [INFO]    Spearman(L, S) semântica ....  -0.091
+2026-12-02 22:26:46,383 [INFO]      parcial, controlando j-i ..   0.039
+2026-12-02 22:26:46,383 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:26:46,383 [INFO]      k = -3: 0.125
+2026-12-02 22:26:46,383 [INFO]      k = -2: 0.125
+2026-12-02 22:26:46,383 [INFO]      k = -1: 0.150
+2026-12-02 22:26:46,384 [INFO]      k = +1: 0.250
+2026-12-02 22:26:46,384 [INFO]      k = +2: 0.274
+2026-12-02 22:26:46,384 [INFO]      k = +3: 0.356
+2026-12-02 22:26:46,384 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:26:46,384 [INFO]      0.282 0.135 0.227 0.356
+2026-12-02 22:26:46,384 [INFO]      0.122 0.326 0.232 0.320
+2026-12-02 22:26:46,384 [INFO]      0.116 0.104 0.398 0.382
+2026-12-02 22:26:46,384 [INFO]      0.125 0.134 0.225 0.517
+2026-12-02 22:26:46,517 [INFO] [Tarefa 3] Acurácia no teste acumulado após a tarefa: 14.31% (notas padronizadas: 23.54%)
+2026-12-02 22:26:53,492 [INFO] [Tarefa 3] Cabeça Mahalanobis: acurácia no teste acumulado 17.18% (padronizada: 23.92%)
+2026-12-02 22:26:53,948 [INFO] [Tarefa 4] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:26:53,949 [INFO] [Tarefa 4] Snapshots de θ_init (Adapter_4 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:26:53,965 [INFO] === Tarefa 4 (n07749582, n01644373, n02793495, n02113023, n12267677, n02119022, n01847000, n04147183, n03345487, n02364673, n02071294, n04133789, n02099712, n02113624, n01910747, n07742313, n03888257, n02110958, n02410509, n02051845): treinando Adapter_4 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:26:58,718 [INFO]    [Tarefa 4] Época [10/100] -> CE:2.7705 | L_LVQ:0.0000 | Acc treino: 47.96% | AAC acumulado: 12.62% | n07749582: 58.62% | n01644373: 65.71% | n02793495: 31.25% | n02113023: 41.67% | n12267677: 16.22% | n02119022: 36.11% | n01847000: 25.71% | n04147183: 47.37% | n03345487: 60.87% | n02364673: 20.59% | n02071294: 55.00% | n04133789: 53.33% | n02099712: 25.00% | n02113624: 57.14% | n01910747: 56.94% | n07742313: 57.14% | n03888257: 30.77% | n02110958: 51.85% | n02410509: 41.30% | n02051845: 18.52%
+2026-12-02 22:27:03,134 [INFO]    [Tarefa 4] Época [20/100] -> CE:2.5057 | L_LVQ:0.0000 | Acc treino: 39.74% | AAC acumulado: 10.24% | n07749582: 41.38% | n01644373: 40.00% | n02793495: 25.00% | n02113023: 50.00% | n12267677: 18.92% | n02119022: 25.00% | n01847000: 22.86% | n04147183: 47.37% | n03345487: 73.91% | n02364673: 20.59% | n02071294: 57.50% | n04133789: 40.00% | n02099712: 43.75% | n02113624: 42.86% | n01910747: 41.67% | n07742313: 47.62% | n03888257: 26.92% | n02110958: 44.44% | n02410509: 36.96% | n02051845: 14.81%
+2026-12-02 22:27:07,005 [INFO]    [Tarefa 4] Época [30/100] -> CE:2.3006 | L_LVQ:0.0000 | Acc treino: 39.34% | AAC acumulado: 9.26% | n07749582: 37.93% | n01644373: 28.57% | n02793495: 43.75% | n02113023: 33.33% | n12267677: 18.92% | n02119022: 30.56% | n01847000: 20.00% | n04147183: 47.37% | n03345487: 82.61% | n02364673: 23.53% | n02071294: 67.50% | n04133789: 33.33% | n02099712: 43.75% | n02113624: 71.43% | n01910747: 23.61% | n07742313: 52.38% | n03888257: 26.92% | n02110958: 33.33% | n02410509: 39.13% | n02051845: 29.63%
+2026-12-02 22:27:11,174 [INFO]    [Tarefa 4] Época [40/100] -> CE:2.1877 | L_LVQ:0.0000 | Acc treino: 40.89% | AAC acumulado: 9.15% | n07749582: 24.14% | n01644373: 31.43% | n02793495: 50.00% | n02113023: 33.33% | n12267677: 13.51% | n02119022: 30.56% | n01847000: 17.14% | n04147183: 52.63% | n03345487: 78.26% | n02364673: 17.65% | n02071294: 67.50% | n04133789: 13.33% | n02099712: 43.75% | n02113624: 71.43% | n01910747: 20.83% | n07742313: 52.38% | n03888257: 19.23% | n02110958: 46.30% | n02410509: 43.48% | n02051845: 37.04%
+2026-12-02 22:27:15,768 [INFO]    [Tarefa 4] Época [50/100] -> CE:2.1060 | L_LVQ:0.0000 | Acc treino: 44.37% | AAC acumulado: 8.53% | n07749582: 24.14% | n01644373: 25.71% | n02793495: 43.75% | n02113023: 58.33% | n12267677: 8.11% | n02119022: 38.89% | n01847000: 11.43% | n04147183: 42.11% | n03345487: 69.57% | n02364673: 17.65% | n02071294: 67.50% | n04133789: 13.33% | n02099712: 43.75% | n02113624: 71.43% | n01910747: 30.56% | n07742313: 52.38% | n03888257: 3.85% | n02110958: 50.00% | n02410509: 43.48% | n02051845: 37.04%
+2026-12-02 22:27:20,330 [INFO]    [Tarefa 4] Época [60/100] -> CE:2.0368 | L_LVQ:0.0000 | Acc treino: 46.69% | AAC acumulado: 8.87% | n07749582: 34.48% | n01644373: 28.57% | n02793495: 43.75% | n02113023: 50.00% | n12267677: 13.51% | n02119022: 36.11% | n01847000: 8.57% | n04147183: 42.11% | n03345487: 69.57% | n02364673: 14.71% | n02071294: 62.50% | n04133789: 20.00% | n02099712: 43.75% | n02113624: 71.43% | n01910747: 33.33% | n07742313: 52.38% | n03888257: 7.69% | n02110958: 57.41% | n02410509: 45.65% | n02051845: 33.33%
+2026-12-02 22:27:24,685 [INFO]    [Tarefa 4] Época [70/100] -> CE:1.9806 | L_LVQ:0.0000 | Acc treino: 48.88% | AAC acumulado: 8.83% | n07749582: 41.38% | n01644373: 28.57% | n02793495: 43.75% | n02113023: 50.00% | n12267677: 13.51% | n02119022: 38.89% | n01847000: 8.57% | n04147183: 42.11% | n03345487: 69.57% | n02364673: 17.65% | n02071294: 62.50% | n04133789: 13.33% | n02099712: 43.75% | n02113624: 57.14% | n01910747: 38.89% | n07742313: 52.38% | n03888257: 7.69% | n02110958: 61.11% | n02410509: 52.17% | n02051845: 40.74%
+2026-12-02 22:27:29,131 [INFO]    [Tarefa 4] Época [80/100] -> CE:1.9312 | L_LVQ:0.0000 | Acc treino: 50.44% | AAC acumulado: 8.85% | n07749582: 41.38% | n01644373: 34.29% | n02793495: 56.25% | n02113023: 58.33% | n12267677: 16.22% | n02119022: 27.78% | n01847000: 8.57% | n04147183: 47.37% | n03345487: 56.52% | n02364673: 17.65% | n02071294: 65.00% | n04133789: 0.00% | n02099712: 43.75% | n02113624: 57.14% | n01910747: 38.89% | n07742313: 52.38% | n03888257: 15.38% | n02110958: 57.41% | n02410509: 52.17% | n02051845: 40.74%
+2026-12-02 22:27:33,655 [INFO]    [Tarefa 4] Época [90/100] -> CE:1.8853 | L_LVQ:0.0000 | Acc treino: 51.92% | AAC acumulado: 9.02% | n07749582: 44.83% | n01644373: 31.43% | n02793495: 43.75% | n02113023: 41.67% | n12267677: 13.51% | n02119022: 27.78% | n01847000: 8.57% | n04147183: 42.11% | n03345487: 60.87% | n02364673: 14.71% | n02071294: 65.00% | n04133789: 0.00% | n02099712: 37.50% | n02113624: 71.43% | n01910747: 40.28% | n07742313: 52.38% | n03888257: 19.23% | n02110958: 62.96% | n02410509: 47.83% | n02051845: 37.04%
+2026-12-02 22:27:38,197 [INFO]    [Tarefa 4] Época [100/100] -> CE:1.8409 | L_LVQ:0.0000 | Acc treino: 53.12% | AAC acumulado: 9.70% | n07749582: 51.72% | n01644373: 34.29% | n02793495: 56.25% | n02113023: 41.67% | n12267677: 13.51% | n02119022: 27.78% | n01847000: 14.29% | n04147183: 42.11% | n03345487: 60.87% | n02364673: 20.59% | n02071294: 65.00% | n04133789: 6.67% | n02099712: 37.50% | n02113624: 71.43% | n01910747: 41.67% | n07742313: 57.14% | n03888257: 26.92% | n02110958: 62.96% | n02410509: 47.83% | n02051845: 37.04%
+2026-12-02 22:27:38,207 [INFO] [Tarefa 4] Adapter_4 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 9.70%; treino em 44s).
+2026-12-02 22:27:38,251 [INFO] [Tarefa 4] Protótipo (FC) de n07749582 substituído (147 imagens de treino).
+2026-12-02 22:27:38,293 [INFO] [Tarefa 4] Protótipo (FC) de n01644373 substituído (165 imagens de treino).
+2026-12-02 22:27:38,331 [INFO] [Tarefa 4] Protótipo (FC) de n02793495 substituído (62 imagens de treino).
+2026-12-02 22:27:38,367 [INFO] [Tarefa 4] Protótipo (FC) de n02113023 substituído (51 imagens de treino).
+2026-12-02 22:27:38,412 [INFO] [Tarefa 4] Protótipo (FC) de n12267677 substituído (152 imagens de treino).
+2026-12-02 22:27:38,461 [INFO] [Tarefa 4] Protótipo (FC) de n02119022 substituído (163 imagens de treino).
+2026-12-02 22:27:38,509 [INFO] [Tarefa 4] Protótipo (FC) de n01847000 substituído (150 imagens de treino).
+2026-12-02 22:27:38,551 [INFO] [Tarefa 4] Protótipo (FC) de n04147183 substituído (73 imagens de treino).
+2026-12-02 22:27:38,594 [INFO] [Tarefa 4] Protótipo (FC) de n03345487 substituído (87 imagens de treino).
+2026-12-02 22:27:38,639 [INFO] [Tarefa 4] Protótipo (FC) de n02364673 substituído (110 imagens de treino).
+2026-12-02 22:27:38,682 [INFO] [Tarefa 4] Protótipo (FC) de n02071294 substituído (167 imagens de treino).
+2026-12-02 22:27:38,722 [INFO] [Tarefa 4] Protótipo (FC) de n04133789 substituído (76 imagens de treino).
+2026-12-02 22:27:38,761 [INFO] [Tarefa 4] Protótipo (FC) de n02099712 substituído (58 imagens de treino).
+2026-12-02 22:27:38,799 [INFO] [Tarefa 4] Protótipo (FC) de n02113624 substituído (53 imagens de treino).
+2026-12-02 22:27:38,840 [INFO] [Tarefa 4] Protótipo (FC) de n01910747 substituído (237 imagens de treino).
+2026-12-02 22:27:38,882 [INFO] [Tarefa 4] Protótipo (FC) de n07742313 substituído (85 imagens de treino).
+2026-12-02 22:27:38,922 [INFO] [Tarefa 4] Protótipo (FC) de n03888257 substituído (97 imagens de treino).
+2026-12-02 22:27:38,964 [INFO] [Tarefa 4] Protótipo (FC) de n02110958 substituído (259 imagens de treino).
+2026-12-02 22:27:39,005 [INFO] [Tarefa 4] Protótipo (FC) de n02410509 substituído (200 imagens de treino).
+2026-12-02 22:27:39,046 [INFO] [Tarefa 4] Protótipo (FC) de n02051845 substituído (112 imagens de treino).
+2026-12-02 22:27:39,348 [INFO] [Banco] n07749582: 147 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7911).
+2026-12-02 22:27:39,364 [INFO] [Banco] n01644373: 165 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5150).
+2026-12-02 22:27:39,380 [INFO] [Banco] n02793495: 62 vetores phi -> gaussiana (posto 32, variância média por dimensão 2.8995).
+2026-12-02 22:27:39,396 [INFO] [Banco] n02113023: 51 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.6917).
+2026-12-02 22:27:39,412 [INFO] [Banco] n12267677: 152 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4287).
+2026-12-02 22:27:39,428 [INFO] [Banco] n02119022: 163 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2965).
+2026-12-02 22:27:39,444 [INFO] [Banco] n01847000: 150 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1852).
+2026-12-02 22:27:39,460 [INFO] [Banco] n04147183: 73 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.0450).
+2026-12-02 22:27:39,476 [INFO] [Banco] n03345487: 87 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5615).
+2026-12-02 22:27:39,491 [INFO] [Banco] n02364673: 110 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.8364).
+2026-12-02 22:27:39,508 [INFO] [Banco] n02071294: 167 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4279).
+2026-12-02 22:27:39,523 [INFO] [Banco] n04133789: 76 vetores phi -> gaussiana (posto 32, variância média por dimensão 2.9670).
+2026-12-02 22:27:39,539 [INFO] [Banco] n02099712: 58 vetores phi -> gaussiana (posto 32, variância média por dimensão 6.3942).
+2026-12-02 22:27:39,554 [INFO] [Banco] n02113624: 53 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2123).
+2026-12-02 22:27:39,571 [INFO] [Banco] n01910747: 237 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6942).
+2026-12-02 22:27:39,587 [INFO] [Banco] n07742313: 85 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0051).
+2026-12-02 22:27:39,603 [INFO] [Banco] n03888257: 97 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5733).
+2026-12-02 22:27:39,619 [INFO] [Banco] n02110958: 259 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4616).
+2026-12-02 22:27:39,635 [INFO] [Banco] n02410509: 200 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.0182).
+2026-12-02 22:27:39,649 [INFO] [Banco] n02051845: 112 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.1295).
+2026-12-02 22:27:40,067 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 4 ===
+2026-12-02 22:27:40,068 [INFO]    Acurácia CIL ................  11.08%
+2026-12-02 22:27:40,068 [INFO]    Vazamento (Lambda) ..........  75.72%
+2026-12-02 22:27:40,068 [INFO]    Vazamento balanceado ........  77.92%
+2026-12-02 22:27:40,068 [INFO]    Erro dentro da task (E_WP) ..  13.20%
+2026-12-02 22:27:40,068 [INFO]    Parcela do erro por vazamento  85.16%
+2026-12-02 22:27:40,068 [INFO]    Acurácia com oráculo de task   44.16%
+2026-12-02 22:27:40,068 [INFO]    Teto de ganho ...............  33.09 p.p.
+2026-12-02 22:27:40,068 [INFO]    Índice de direção D ......... 152.153
+2026-12-02 22:27:40,068 [INFO]    Spearman(L, j-i) recência ...   0.721
+2026-12-02 22:27:40,068 [INFO]    Spearman(L, S) semântica ....  -0.002
+2026-12-02 22:27:40,068 [INFO]      parcial, controlando j-i ..  -0.125
+2026-12-02 22:27:40,068 [INFO]    Vazamento após normalização .  67.66%
+2026-12-02 22:27:40,068 [INFO]    Parcela atribuível a escala .  10.65%
+2026-12-02 22:27:40,069 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:27:40,069 [INFO]      k = -4: 0.000
+2026-12-02 22:27:40,069 [INFO]      k = -3: 0.001
+2026-12-02 22:27:40,069 [INFO]      k = -2: 0.000
+2026-12-02 22:27:40,069 [INFO]      k = -1: 0.006
+2026-12-02 22:27:40,069 [INFO]      k = +1: 0.234
+2026-12-02 22:27:40,069 [INFO]      k = +2: 0.331
+2026-12-02 22:27:40,069 [INFO]      k = +3: 0.492
+2026-12-02 22:27:40,069 [INFO]      k = +4: 0.958
+2026-12-02 22:27:40,069 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:27:40,069 [INFO]      0.000 0.000 0.000 0.042 0.958
+2026-12-02 22:27:40,069 [INFO]      0.000 0.008 0.004 0.046 0.942
+2026-12-02 22:27:40,069 [INFO]      0.000 0.000 0.012 0.041 0.947
+2026-12-02 22:27:40,070 [INFO]      0.000 0.000 0.004 0.106 0.891
+2026-12-02 22:27:40,070 [INFO]      0.000 0.002 0.000 0.020 0.978
+2026-12-02 22:27:40,086 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 4 (notas padronizadas) ===
+2026-12-02 22:27:40,086 [INFO]    Acurácia CIL ................  19.96%
+2026-12-02 22:27:40,086 [INFO]    Vazamento (Lambda) ..........  67.66%
+2026-12-02 22:27:40,086 [INFO]    Vazamento balanceado ........  68.32%
+2026-12-02 22:27:40,086 [INFO]    Erro dentro da task (E_WP) ..  12.38%
+2026-12-02 22:27:40,086 [INFO]    Parcela do erro por vazamento  84.53%
+2026-12-02 22:27:40,087 [INFO]    Acurácia com oráculo de task   44.16%
+2026-12-02 22:27:40,087 [INFO]    Teto de ganho ...............  24.20 p.p.
+2026-12-02 22:27:40,087 [INFO]    Índice de direção D .........   2.808
+2026-12-02 22:27:40,087 [INFO]    Spearman(L, j-i) recência ...   0.746
+2026-12-02 22:27:40,087 [INFO]    Spearman(L, S) semântica ....   0.002
+2026-12-02 22:27:40,087 [INFO]      parcial, controlando j-i ..  -0.129
+2026-12-02 22:27:40,087 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:27:40,087 [INFO]      k = -4: 0.067
+2026-12-02 22:27:40,087 [INFO]      k = -3: 0.070
+2026-12-02 22:27:40,087 [INFO]      k = -2: 0.087
+2026-12-02 22:27:40,087 [INFO]      k = -1: 0.107
+2026-12-02 22:27:40,087 [INFO]      k = +1: 0.210
+2026-12-02 22:27:40,088 [INFO]      k = +2: 0.248
+2026-12-02 22:27:40,088 [INFO]      k = +3: 0.266
+2026-12-02 22:27:40,088 [INFO]      k = +4: 0.402
+2026-12-02 22:27:40,088 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:27:40,088 [INFO]      0.216 0.075 0.144 0.164 0.402
+2026-12-02 22:27:40,088 [INFO]      0.080 0.244 0.144 0.164 0.368
+2026-12-02 22:27:40,088 [INFO]      0.067 0.057 0.255 0.184 0.437
+2026-12-02 22:27:40,088 [INFO]      0.070 0.058 0.117 0.317 0.438
+2026-12-02 22:27:40,088 [INFO]      0.067 0.070 0.137 0.175 0.552
+2026-12-02 22:27:40,322 [INFO] [Tarefa 4] Acurácia no teste acumulado após a tarefa: 11.08% (notas padronizadas: 19.96%)
+2026-12-02 22:27:47,138 [INFO] [Tarefa 4] Cabeça Mahalanobis: acurácia no teste acumulado 14.13% (padronizada: 19.41%)
+2026-12-02 22:27:47,640 [INFO] [Tarefa 5] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:27:47,641 [INFO] [Tarefa 5] Snapshots de θ_init (Adapter_5 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:27:47,653 [INFO] === Tarefa 5 (n02091134, n02128757, n01784675, n02363005, n03467068, n02108915, n07753275, n04275548, n02219486, n01748264, n07753592, n01518878, n04118538, n02843684, n02106662, n03424325, n03498962, n02102318, n02391049, n04310018): treinando Adapter_5 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:27:52,725 [INFO]    [Tarefa 5] Época [10/100] -> CE:3.1150 | L_LVQ:0.0000 | Acc treino: 56.16% | AAC acumulado: 7.79% | n02091134: 50.00% | n02128757: 53.85% | n01784675: 55.56% | n02363005: 28.12% | n03467068: 66.67% | n02108915: 34.62% | n07753275: 55.00% | n04275548: 45.00% | n02219486: 28.57% | n01748264: 34.62% | n07753592: 57.45% | n01518878: 34.48% | n04118538: 38.89% | n02843684: 29.63% | n02106662: 45.16% | n03424325: 40.48% | n03498962: 31.58% | n02102318: 81.25% | n02391049: 40.54% | n04310018: 78.00%
+2026-12-02 22:27:57,444 [INFO]    [Tarefa 5] Época [20/100] -> CE:3.1176 | L_LVQ:0.0000 | Acc treino: 56.08% | AAC acumulado: 7.83% | n02091134: 50.00% | n02128757: 53.85% | n01784675: 55.56% | n02363005: 28.12% | n03467068: 66.67% | n02108915: 34.62% | n07753275: 55.00% | n04275548: 47.50% | n02219486: 31.43% | n01748264: 34.62% | n07753592: 53.19% | n01518878: 36.21% | n04118538: 38.89% | n02843684: 33.33% | n02106662: 45.16% | n03424325: 40.48% | n03498962: 31.58% | n02102318: 84.38% | n02391049: 40.54% | n04310018: 76.00%
+2026-12-02 22:28:02,003 [INFO]    [Tarefa 5] Época [30/100] -> CE:3.1188 | L_LVQ:0.0000 | Acc treino: 55.99% | AAC acumulado: 7.94% | n02091134: 50.00% | n02128757: 69.23% | n01784675: 55.56% | n02363005: 25.00% | n03467068: 66.67% | n02108915: 34.62% | n07753275: 52.50% | n04275548: 47.50% | n02219486: 31.43% | n01748264: 34.62% | n07753592: 53.19% | n01518878: 39.66% | n04118538: 44.44% | n02843684: 29.63% | n02106662: 45.16% | n03424325: 40.48% | n03498962: 31.58% | n02102318: 84.38% | n02391049: 43.24% | n04310018: 74.00%
+2026-12-02 22:28:06,712 [INFO]    [Tarefa 5] Época [40/100] -> CE:3.1196 | L_LVQ:0.0000 | Acc treino: 56.12% | AAC acumulado: 7.85% | n02091134: 50.00% | n02128757: 53.85% | n01784675: 55.56% | n02363005: 28.12% | n03467068: 66.67% | n02108915: 34.62% | n07753275: 55.00% | n04275548: 47.50% | n02219486: 28.57% | n01748264: 34.62% | n07753592: 55.32% | n01518878: 37.93% | n04118538: 44.44% | n02843684: 37.04% | n02106662: 45.16% | n03424325: 40.48% | n03498962: 31.58% | n02102318: 81.25% | n02391049: 40.54% | n04310018: 74.00%
+2026-12-02 22:28:11,494 [INFO]    [Tarefa 5] Época [50/100] -> CE:3.1200 | L_LVQ:0.0000 | Acc treino: 56.08% | AAC acumulado: 7.86% | n02091134: 50.00% | n02128757: 53.85% | n01784675: 55.56% | n02363005: 25.00% | n03467068: 66.67% | n02108915: 34.62% | n07753275: 60.00% | n04275548: 47.50% | n02219486: 28.57% | n01748264: 34.62% | n07753592: 55.32% | n01518878: 37.93% | n04118538: 44.44% | n02843684: 37.04% | n02106662: 45.16% | n03424325: 38.10% | n03498962: 31.58% | n02102318: 84.38% | n02391049: 40.54% | n04310018: 72.00%
+2026-12-02 22:28:16,083 [INFO]    [Tarefa 5] Época [60/100] -> CE:3.1202 | L_LVQ:0.0000 | Acc treino: 55.86% | AAC acumulado: 7.90% | n02091134: 54.55% | n02128757: 61.54% | n01784675: 55.56% | n02363005: 25.00% | n03467068: 66.67% | n02108915: 34.62% | n07753275: 60.00% | n04275548: 47.50% | n02219486: 28.57% | n01748264: 34.62% | n07753592: 53.19% | n01518878: 37.93% | n04118538: 38.89% | n02843684: 37.04% | n02106662: 45.16% | n03424325: 38.10% | n03498962: 31.58% | n02102318: 84.38% | n02391049: 40.54% | n04310018: 72.00%
+2026-12-02 22:28:20,658 [INFO]    [Tarefa 5] Época [70/100] -> CE:3.1203 | L_LVQ:0.0000 | Acc treino: 55.99% | AAC acumulado: 7.96% | n02091134: 54.55% | n02128757: 61.54% | n01784675: 55.56% | n02363005: 21.88% | n03467068: 66.67% | n02108915: 38.46% | n07753275: 62.50% | n04275548: 47.50% | n02219486: 28.57% | n01748264: 34.62% | n07753592: 55.32% | n01518878: 37.93% | n04118538: 38.89% | n02843684: 37.04% | n02106662: 45.16% | n03424325: 38.10% | n03498962: 31.58% | n02102318: 84.38% | n02391049: 40.54% | n04310018: 74.00%
+2026-12-02 22:28:25,350 [INFO]    [Tarefa 5] Época [80/100] -> CE:3.1202 | L_LVQ:0.0000 | Acc treino: 55.69% | AAC acumulado: 7.97% | n02091134: 54.55% | n02128757: 61.54% | n01784675: 55.56% | n02363005: 25.00% | n03467068: 66.67% | n02108915: 38.46% | n07753275: 62.50% | n04275548: 47.50% | n02219486: 28.57% | n01748264: 34.62% | n07753592: 53.19% | n01518878: 37.93% | n04118538: 38.89% | n02843684: 37.04% | n02106662: 45.16% | n03424325: 40.48% | n03498962: 31.58% | n02102318: 84.38% | n02391049: 40.54% | n04310018: 72.00%
+2026-12-02 22:28:29,940 [INFO]    [Tarefa 5] Época [90/100] -> CE:3.1198 | L_LVQ:0.0000 | Acc treino: 55.31% | AAC acumulado: 7.99% | n02091134: 59.09% | n02128757: 61.54% | n01784675: 55.56% | n02363005: 18.75% | n03467068: 66.67% | n02108915: 38.46% | n07753275: 62.50% | n04275548: 47.50% | n02219486: 28.57% | n01748264: 34.62% | n07753592: 57.45% | n01518878: 37.93% | n04118538: 38.89% | n02843684: 33.33% | n02106662: 48.39% | n03424325: 38.10% | n03498962: 31.58% | n02102318: 84.38% | n02391049: 43.24% | n04310018: 72.00%
+2026-12-02 22:28:34,598 [INFO]    [Tarefa 5] Época [100/100] -> CE:3.1193 | L_LVQ:0.0000 | Acc treino: 55.31% | AAC acumulado: 7.96% | n02091134: 59.09% | n02128757: 61.54% | n01784675: 55.56% | n02363005: 18.75% | n03467068: 66.67% | n02108915: 42.31% | n07753275: 62.50% | n04275548: 47.50% | n02219486: 25.71% | n01748264: 34.62% | n07753592: 55.32% | n01518878: 37.93% | n04118538: 38.89% | n02843684: 33.33% | n02106662: 51.61% | n03424325: 35.71% | n03498962: 31.58% | n02102318: 81.25% | n02391049: 43.24% | n04310018: 72.00%
+2026-12-02 22:28:34,607 [INFO] [Tarefa 5] Adapter_5 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 7.96%; treino em 47s).
+2026-12-02 22:28:34,641 [INFO] [Tarefa 5] Protótipo (FC) de n02091134 substituído (95 imagens de treino).
+2026-12-02 22:28:34,677 [INFO] [Tarefa 5] Protótipo (FC) de n02128757 substituído (115 imagens de treino).
+2026-12-02 22:28:34,717 [INFO] [Tarefa 5] Protótipo (FC) de n01784675 substituído (83 imagens de treino).
+2026-12-02 22:28:34,756 [INFO] [Tarefa 5] Protótipo (FC) de n02363005 substituído (140 imagens de treino).
+2026-12-02 22:28:34,794 [INFO] [Tarefa 5] Protótipo (FC) de n03467068 substituído (56 imagens de treino).
+2026-12-02 22:28:34,834 [INFO] [Tarefa 5] Protótipo (FC) de n02108915 substituído (146 imagens de treino).
+2026-12-02 22:28:34,874 [INFO] [Tarefa 5] Protótipo (FC) de n07753275 substituído (161 imagens de treino).
+2026-12-02 22:28:34,913 [INFO] [Tarefa 5] Protótipo (FC) de n04275548 substituído (107 imagens de treino).
+2026-12-02 22:28:34,952 [INFO] [Tarefa 5] Protótipo (FC) de n02219486 substituído (132 imagens de treino).
+2026-12-02 22:28:34,990 [INFO] [Tarefa 5] Protótipo (FC) de n01748264 substituído (80 imagens de treino).
+2026-12-02 22:28:35,030 [INFO] [Tarefa 5] Protótipo (FC) de n07753592 substituído (199 imagens de treino).
+2026-12-02 22:28:35,068 [INFO] [Tarefa 5] Protótipo (FC) de n01518878 substituído (142 imagens de treino).
+2026-12-02 22:28:35,106 [INFO] [Tarefa 5] Protótipo (FC) de n04118538 substituído (63 imagens de treino).
+2026-12-02 22:28:35,144 [INFO] [Tarefa 5] Protótipo (FC) de n02843684 substituído (103 imagens de treino).
+2026-12-02 22:28:35,184 [INFO] [Tarefa 5] Protótipo (FC) de n02106662 substituído (99 imagens de treino).
+2026-12-02 22:28:35,223 [INFO] [Tarefa 5] Protótipo (FC) de n03424325 substituído (127 imagens de treino).
+2026-12-02 22:28:35,261 [INFO] [Tarefa 5] Protótipo (FC) de n03498962 substituído (79 imagens de treino).
+2026-12-02 22:28:35,300 [INFO] [Tarefa 5] Protótipo (FC) de n02102318 substituído (89 imagens de treino).
+2026-12-02 22:28:35,342 [INFO] [Tarefa 5] Protótipo (FC) de n02391049 substituído (148 imagens de treino).
+2026-12-02 22:28:35,388 [INFO] [Tarefa 5] Protótipo (FC) de n04310018 substituído (181 imagens de treino).
+2026-12-02 22:28:35,622 [INFO] [Banco] n02091134: 95 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.3712).
+2026-12-02 22:28:35,638 [INFO] [Banco] n02128757: 115 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1237).
+2026-12-02 22:28:35,654 [INFO] [Banco] n01784675: 83 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.5211).
+2026-12-02 22:28:35,669 [INFO] [Banco] n02363005: 140 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.3896).
+2026-12-02 22:28:35,685 [INFO] [Banco] n03467068: 56 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.0667).
+2026-12-02 22:28:35,701 [INFO] [Banco] n02108915: 146 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.7813).
+2026-12-02 22:28:35,717 [INFO] [Banco] n07753275: 161 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8852).
+2026-12-02 22:28:35,733 [INFO] [Banco] n04275548: 107 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5508).
+2026-12-02 22:28:35,749 [INFO] [Banco] n02219486: 132 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7978).
+2026-12-02 22:28:35,765 [INFO] [Banco] n01748264: 80 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.5195).
+2026-12-02 22:28:35,781 [INFO] [Banco] n07753592: 199 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1220).
+2026-12-02 22:28:35,796 [INFO] [Banco] n01518878: 142 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1280).
+2026-12-02 22:28:35,811 [INFO] [Banco] n04118538: 63 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5905).
+2026-12-02 22:28:35,826 [INFO] [Banco] n02843684: 103 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7727).
+2026-12-02 22:28:35,841 [INFO] [Banco] n02106662: 99 vetores phi -> gaussiana (posto 32, variância média por dimensão 6.0300).
+2026-12-02 22:28:35,856 [INFO] [Banco] n03424325: 127 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9157).
+2026-12-02 22:28:35,870 [INFO] [Banco] n03498962: 79 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6368).
+2026-12-02 22:28:35,885 [INFO] [Banco] n02102318: 89 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.6936).
+2026-12-02 22:28:35,900 [INFO] [Banco] n02391049: 148 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.7215).
+2026-12-02 22:28:35,916 [INFO] [Banco] n04310018: 181 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6519).
+2026-12-02 22:28:36,395 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 5 ===
+2026-12-02 22:28:36,396 [INFO]    Acurácia CIL ................   9.17%
+2026-12-02 22:28:36,396 [INFO]    Vazamento (Lambda) ..........  80.85%
+2026-12-02 22:28:36,396 [INFO]    Vazamento balanceado ........  83.33%
+2026-12-02 22:28:36,396 [INFO]    Erro dentro da task (E_WP) ..   9.98%
+2026-12-02 22:28:36,396 [INFO]    Parcela do erro por vazamento  89.01%
+2026-12-02 22:28:36,396 [INFO]    Acurácia com oráculo de task   44.88%
+2026-12-02 22:28:36,396 [INFO]    Teto de ganho ...............  35.71 p.p.
+2026-12-02 22:28:36,396 [INFO]    Índice de direção D .........     inf
+2026-12-02 22:28:36,396 [INFO]    Spearman(L, j-i) recência ...   0.495
+2026-12-02 22:28:36,396 [INFO]    Spearman(L, S) semântica ....   0.078
+2026-12-02 22:28:36,397 [INFO]      parcial, controlando j-i ..  -0.010
+2026-12-02 22:28:36,397 [INFO]    Vazamento após normalização .  73.13%
+2026-12-02 22:28:36,397 [INFO]    Parcela atribuível a escala .   9.55%
+2026-12-02 22:28:36,397 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:28:36,397 [INFO]      k = -5: 0.000
+2026-12-02 22:28:36,397 [INFO]      k = -4: 0.000
+2026-12-02 22:28:36,397 [INFO]      k = -3: 0.000
+2026-12-02 22:28:36,397 [INFO]      k = -2: 0.000
+2026-12-02 22:28:36,397 [INFO]      k = -1: 0.000
+2026-12-02 22:28:36,397 [INFO]      k = +1: 0.200
+2026-12-02 22:28:36,397 [INFO]      k = +2: 0.250
+2026-12-02 22:28:36,397 [INFO]      k = +3: 0.333
+2026-12-02 22:28:36,397 [INFO]      k = +4: 0.500
+2026-12-02 22:28:36,397 [INFO]      k = +5: 1.000
+2026-12-02 22:28:36,397 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:28:36,398 [INFO]      0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:28:36,398 [INFO]      0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:28:36,398 [INFO]      0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:28:36,398 [INFO]      0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:28:36,398 [INFO]      0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:28:36,398 [INFO]      0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:28:36,420 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 5 (notas padronizadas) ===
+2026-12-02 22:28:36,420 [INFO]    Acurácia CIL ................  16.80%
+2026-12-02 22:28:36,420 [INFO]    Vazamento (Lambda) ..........  73.13%
+2026-12-02 22:28:36,421 [INFO]    Vazamento balanceado ........  73.77%
+2026-12-02 22:28:36,421 [INFO]    Erro dentro da task (E_WP) ..  10.07%
+2026-12-02 22:28:36,421 [INFO]    Parcela do erro por vazamento  87.90%
+2026-12-02 22:28:36,421 [INFO]    Acurácia com oráculo de task   44.88%
+2026-12-02 22:28:36,421 [INFO]    Teto de ganho ...............  28.07 p.p.
+2026-12-02 22:28:36,421 [INFO]    Índice de direção D .........   2.441
+2026-12-02 22:28:36,421 [INFO]    Spearman(L, j-i) recência ...   0.671
+2026-12-02 22:28:36,421 [INFO]    Spearman(L, S) semântica ....   0.025
+2026-12-02 22:28:36,421 [INFO]      parcial, controlando j-i ..  -0.126
+2026-12-02 22:28:36,421 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:28:36,421 [INFO]      k = -5: 0.052
+2026-12-02 22:28:36,421 [INFO]      k = -4: 0.060
+2026-12-02 22:28:36,421 [INFO]      k = -3: 0.068
+2026-12-02 22:28:36,421 [INFO]      k = -2: 0.083
+2026-12-02 22:28:36,422 [INFO]      k = -1: 0.116
+2026-12-02 22:28:36,422 [INFO]      k = +1: 0.177
+2026-12-02 22:28:36,422 [INFO]      k = +2: 0.179
+2026-12-02 22:28:36,422 [INFO]      k = +3: 0.223
+2026-12-02 22:28:36,422 [INFO]      k = +4: 0.269
+2026-12-02 22:28:36,422 [INFO]      k = +5: 0.335
+2026-12-02 22:28:36,422 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:28:36,422 [INFO]      0.167 0.055 0.095 0.093 0.256 0.335
+2026-12-02 22:28:36,422 [INFO]      0.062 0.198 0.096 0.102 0.260 0.282
+2026-12-02 22:28:36,422 [INFO]      0.047 0.039 0.190 0.122 0.286 0.316
+2026-12-02 22:28:36,422 [INFO]      0.057 0.042 0.083 0.260 0.326 0.232
+2026-12-02 22:28:36,422 [INFO]      0.048 0.052 0.102 0.113 0.400 0.285
+2026-12-02 22:28:36,422 [INFO]      0.052 0.072 0.096 0.141 0.281 0.358
+2026-12-02 22:28:36,752 [INFO] [Tarefa 5] Acurácia no teste acumulado após a tarefa: 9.17% (notas padronizadas: 16.80%)
+2026-12-02 22:28:43,863 [INFO] [Tarefa 5] Cabeça Mahalanobis: acurácia no teste acumulado 9.74% (padronizada: 16.08%)
+2026-12-02 22:28:44,412 [INFO] [Tarefa 6] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:28:44,412 [INFO] [Tarefa 6] Snapshots de θ_init (Adapter_6 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:28:44,424 [INFO] === Tarefa 6 (n02112137, n02097298, n02085620, n01860187, n02108089, n01632777, n04254680, n02129165, n03775071, n02317335, n02395406, n04141076, n02112018, n02056570, n04325704, n04347754, n01494475, n04591713, n02480495, n02447366): treinando Adapter_6 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:28:50,310 [INFO]    [Tarefa 6] Época [10/100] -> CE:3.7383 | L_LVQ:0.0000 | Acc treino: 46.51% | AAC acumulado: 6.07% | n02112137: 20.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 27.59% | n04254680: 50.00% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 51.61% | n02395406: 27.27% | n04141076: 50.98% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 36.11% | n04591713: 50.00% | n02480495: 57.14% | n02447366: 30.00%
+2026-12-02 22:28:55,532 [INFO]    [Tarefa 6] Época [20/100] -> CE:3.7303 | L_LVQ:0.0000 | Acc treino: 46.42% | AAC acumulado: 5.86% | n02112137: 10.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 62.50% | n02317335: 51.61% | n02395406: 25.45% | n04141076: 52.94% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 53.57% | n02447366: 30.00%
+2026-12-02 22:29:00,785 [INFO]    [Tarefa 6] Época [30/100] -> CE:3.7270 | L_LVQ:0.0000 | Acc treino: 46.21% | AAC acumulado: 5.82% | n02112137: 10.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 51.61% | n02395406: 25.45% | n04141076: 50.98% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 53.57% | n02447366: 30.00%
+2026-12-02 22:29:06,068 [INFO]    [Tarefa 6] Época [40/100] -> CE:3.7252 | L_LVQ:0.0000 | Acc treino: 46.55% | AAC acumulado: 5.78% | n02112137: 10.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 27.59% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 51.61% | n02395406: 23.64% | n04141076: 50.98% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 53.57% | n02447366: 30.00%
+2026-12-02 22:29:11,363 [INFO]    [Tarefa 6] Época [50/100] -> CE:3.7240 | L_LVQ:0.0000 | Acc treino: 46.72% | AAC acumulado: 5.93% | n02112137: 20.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 62.50% | n02317335: 51.61% | n02395406: 21.82% | n04141076: 52.94% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 57.14% | n02447366: 30.00%
+2026-12-02 22:29:16,713 [INFO]    [Tarefa 6] Época [60/100] -> CE:3.7231 | L_LVQ:0.0000 | Acc treino: 46.60% | AAC acumulado: 5.84% | n02112137: 10.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 51.61% | n02395406: 23.64% | n04141076: 52.94% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 57.14% | n02447366: 30.00%
+2026-12-02 22:29:22,067 [INFO]    [Tarefa 6] Época [70/100] -> CE:3.7225 | L_LVQ:0.0000 | Acc treino: 46.68% | AAC acumulado: 5.82% | n02112137: 10.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 51.61% | n02395406: 23.64% | n04141076: 52.94% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 53.57% | n02447366: 30.00%
+2026-12-02 22:29:27,470 [INFO]    [Tarefa 6] Época [80/100] -> CE:3.7220 | L_LVQ:0.0000 | Acc treino: 46.77% | AAC acumulado: 5.85% | n02112137: 10.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 54.84% | n02395406: 25.45% | n04141076: 52.94% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 53.57% | n02447366: 30.00%
+2026-12-02 22:29:32,731 [INFO]    [Tarefa 6] Época [90/100] -> CE:3.7216 | L_LVQ:0.0000 | Acc treino: 46.85% | AAC acumulado: 5.92% | n02112137: 20.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 54.84% | n02395406: 21.82% | n04141076: 52.94% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 57.14% | n02447366: 30.00%
+2026-12-02 22:29:38,082 [INFO]    [Tarefa 6] Época [100/100] -> CE:3.7212 | L_LVQ:0.0000 | Acc treino: 46.81% | AAC acumulado: 5.84% | n02112137: 10.00% | n02097298: 55.56% | n02085620: 26.67% | n01860187: 47.06% | n02108089: 44.44% | n01632777: 31.03% | n04254680: 47.37% | n02129165: 34.72% | n03775071: 58.33% | n02317335: 54.84% | n02395406: 23.64% | n04141076: 52.94% | n02112018: 37.50% | n02056570: 31.25% | n04325704: 26.67% | n04347754: 63.16% | n01494475: 38.89% | n04591713: 50.00% | n02480495: 53.57% | n02447366: 30.00%
+2026-12-02 22:29:38,096 [INFO] [Tarefa 6] Adapter_6 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 5.84%; treino em 54s).
+2026-12-02 22:29:38,134 [INFO] [Tarefa 6] Protótipo (FC) de n02112137 substituído (46 imagens de treino).
+2026-12-02 22:29:38,177 [INFO] [Tarefa 6] Protótipo (FC) de n02097298 substituído (86 imagens de treino).
+2026-12-02 22:29:38,220 [INFO] [Tarefa 6] Protótipo (FC) de n02085620 substituído (125 imagens de treino).
+2026-12-02 22:29:38,260 [INFO] [Tarefa 6] Protótipo (FC) de n01860187 substituído (64 imagens de treino).
+2026-12-02 22:29:38,301 [INFO] [Tarefa 6] Protótipo (FC) de n02108089 substituído (65 imagens de treino).
+2026-12-02 22:29:38,345 [INFO] [Tarefa 6] Protótipo (FC) de n01632777 substituído (136 imagens de treino).
+2026-12-02 22:29:38,389 [INFO] [Tarefa 6] Protótipo (FC) de n04254680 substituído (152 imagens de treino).
+2026-12-02 22:29:38,433 [INFO] [Tarefa 6] Protótipo (FC) de n02129165 substituído (261 imagens de treino).
+2026-12-02 22:29:38,474 [INFO] [Tarefa 6] Protótipo (FC) de n03775071 substituído (53 imagens de treino).
+2026-12-02 22:29:38,518 [INFO] [Tarefa 6] Protótipo (FC) de n02317335 substituído (135 imagens de treino).
+2026-12-02 22:29:38,563 [INFO] [Tarefa 6] Protótipo (FC) de n02395406 substituído (215 imagens de treino).
+2026-12-02 22:29:38,607 [INFO] [Tarefa 6] Protótipo (FC) de n04141076 substituído (207 imagens de treino).
+2026-12-02 22:29:38,647 [INFO] [Tarefa 6] Protótipo (FC) de n02112018 substituído (83 imagens de treino).
+2026-12-02 22:29:38,688 [INFO] [Tarefa 6] Protótipo (FC) de n02056570 substituído (66 imagens de treino).
+2026-12-02 22:29:38,729 [INFO] [Tarefa 6] Protótipo (FC) de n04325704 substituído (68 imagens de treino).
+2026-12-02 22:29:38,769 [INFO] [Tarefa 6] Protótipo (FC) de n04347754 substituído (124 imagens de treino).
+2026-12-02 22:29:38,809 [INFO] [Tarefa 6] Protótipo (FC) de n01494475 substituído (154 imagens de treino).
+2026-12-02 22:29:38,847 [INFO] [Tarefa 6] Protótipo (FC) de n04591713 substituído (94 imagens de treino).
+2026-12-02 22:29:38,888 [INFO] [Tarefa 6] Protótipo (FC) de n02480495 substituído (106 imagens de treino).
+2026-12-02 22:29:38,927 [INFO] [Tarefa 6] Protótipo (FC) de n02447366 substituído (95 imagens de treino).
+2026-12-02 22:29:39,221 [INFO] [Banco] n02112137: 46 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.7475).
+2026-12-02 22:29:39,237 [INFO] [Banco] n02097298: 86 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.5934).
+2026-12-02 22:29:39,253 [INFO] [Banco] n02085620: 125 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2961).
+2026-12-02 22:29:39,269 [INFO] [Banco] n01860187: 64 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6968).
+2026-12-02 22:29:39,284 [INFO] [Banco] n02108089: 65 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.7227).
+2026-12-02 22:29:39,300 [INFO] [Banco] n01632777: 136 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6577).
+2026-12-02 22:29:39,316 [INFO] [Banco] n04254680: 152 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.5448).
+2026-12-02 22:29:39,334 [INFO] [Banco] n02129165: 261 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.1105).
+2026-12-02 22:29:39,349 [INFO] [Banco] n03775071: 53 vetores phi -> gaussiana (posto 32, variância média por dimensão 2.7871).
+2026-12-02 22:29:39,365 [INFO] [Banco] n02317335: 135 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8990).
+2026-12-02 22:29:39,381 [INFO] [Banco] n02395406: 215 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4076).
+2026-12-02 22:29:39,396 [INFO] [Banco] n04141076: 207 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8604).
+2026-12-02 22:29:39,411 [INFO] [Banco] n02112018: 83 vetores phi -> gaussiana (posto 32, variância média por dimensão 6.2452).
+2026-12-02 22:29:39,426 [INFO] [Banco] n02056570: 66 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.5721).
+2026-12-02 22:29:39,441 [INFO] [Banco] n04325704: 68 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8828).
+2026-12-02 22:29:39,456 [INFO] [Banco] n04347754: 124 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7801).
+2026-12-02 22:29:39,471 [INFO] [Banco] n01494475: 154 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6838).
+2026-12-02 22:29:39,486 [INFO] [Banco] n04591713: 94 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8759).
+2026-12-02 22:29:39,501 [INFO] [Banco] n02480495: 106 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.3426).
+2026-12-02 22:29:39,516 [INFO] [Banco] n02447366: 95 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6695).
+2026-12-02 22:29:40,151 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 6 ===
+2026-12-02 22:29:40,152 [INFO]    Acurácia CIL ................   6.14%
+2026-12-02 22:29:40,152 [INFO]    Vazamento (Lambda) ..........  85.11%
+2026-12-02 22:29:40,152 [INFO]    Vazamento balanceado ........  85.71%
+2026-12-02 22:29:40,152 [INFO]    Erro dentro da task (E_WP) ..   8.75%
+2026-12-02 22:29:40,152 [INFO]    Parcela do erro por vazamento  90.68%
+2026-12-02 22:29:40,152 [INFO]    Acurácia com oráculo de task   44.33%
+2026-12-02 22:29:40,152 [INFO]    Teto de ganho ...............  38.19 p.p.
+2026-12-02 22:29:40,152 [INFO]    Índice de direção D .........     inf
+2026-12-02 22:29:40,152 [INFO]    Spearman(L, j-i) recência ...   0.454
+2026-12-02 22:29:40,152 [INFO]    Spearman(L, S) semântica ....   0.051
+2026-12-02 22:29:40,152 [INFO]      parcial, controlando j-i ..  -0.022
+2026-12-02 22:29:40,152 [INFO]    Vazamento após normalização .  75.03%
+2026-12-02 22:29:40,152 [INFO]    Parcela atribuível a escala .  11.84%
+2026-12-02 22:29:40,153 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:29:40,153 [INFO]      k = -6: 0.000
+2026-12-02 22:29:40,153 [INFO]      k = -5: 0.000
+2026-12-02 22:29:40,153 [INFO]      k = -4: 0.000
+2026-12-02 22:29:40,153 [INFO]      k = -3: 0.000
+2026-12-02 22:29:40,153 [INFO]      k = -2: 0.000
+2026-12-02 22:29:40,153 [INFO]      k = -1: 0.000
+2026-12-02 22:29:40,153 [INFO]      k = +1: 0.167
+2026-12-02 22:29:40,153 [INFO]      k = +2: 0.200
+2026-12-02 22:29:40,153 [INFO]      k = +3: 0.250
+2026-12-02 22:29:40,153 [INFO]      k = +4: 0.333
+2026-12-02 22:29:40,153 [INFO]      k = +5: 0.500
+2026-12-02 22:29:40,153 [INFO]      k = +6: 1.000
+2026-12-02 22:29:40,153 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:29:40,154 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:29:40,154 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:29:40,154 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:29:40,154 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:29:40,154 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:29:40,154 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:29:40,154 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:29:40,185 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 6 (notas padronizadas) ===
+2026-12-02 22:29:40,185 [INFO]    Acurácia CIL ................  15.35%
+2026-12-02 22:29:40,185 [INFO]    Vazamento (Lambda) ..........  75.03%
+2026-12-02 22:29:40,185 [INFO]    Vazamento balanceado ........  75.46%
+2026-12-02 22:29:40,185 [INFO]    Erro dentro da task (E_WP) ..   9.62%
+2026-12-02 22:29:40,185 [INFO]    Parcela do erro por vazamento  88.64%
+2026-12-02 22:29:40,185 [INFO]    Acurácia com oráculo de task   44.33%
+2026-12-02 22:29:40,185 [INFO]    Teto de ganho ...............  28.98 p.p.
+2026-12-02 22:29:40,185 [INFO]    Índice de direção D .........   1.695
+2026-12-02 22:29:40,185 [INFO]    Spearman(L, j-i) recência ...   0.592
+2026-12-02 22:29:40,186 [INFO]    Spearman(L, S) semântica ....   0.097
+2026-12-02 22:29:40,186 [INFO]      parcial, controlando j-i ..   0.008
+2026-12-02 22:29:40,186 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:29:40,186 [INFO]      k = -6: 0.045
+2026-12-02 22:29:40,186 [INFO]      k = -5: 0.046
+2026-12-02 22:29:40,186 [INFO]      k = -4: 0.066
+2026-12-02 22:29:40,186 [INFO]      k = -3: 0.077
+2026-12-02 22:29:40,186 [INFO]      k = -2: 0.118
+2026-12-02 22:29:40,186 [INFO]      k = -1: 0.121
+2026-12-02 22:29:40,186 [INFO]      k = +1: 0.145
+2026-12-02 22:29:40,186 [INFO]      k = +2: 0.150
+2026-12-02 22:29:40,186 [INFO]      k = +3: 0.165
+2026-12-02 22:29:40,186 [INFO]      k = +4: 0.189
+2026-12-02 22:29:40,186 [INFO]      k = +5: 0.166
+2026-12-02 22:29:40,186 [INFO]      k = +6: 0.147
+2026-12-02 22:29:40,186 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:29:40,187 [INFO]      0.160 0.053 0.093 0.085 0.238 0.224 0.147
+2026-12-02 22:29:40,187 [INFO]      0.056 0.194 0.094 0.094 0.246 0.208 0.108
+2026-12-02 22:29:40,187 [INFO]      0.047 0.039 0.182 0.118 0.275 0.220 0.120
+2026-12-02 22:29:40,187 [INFO]      0.053 0.040 0.079 0.242 0.313 0.166 0.108
+2026-12-02 22:29:40,187 [INFO]      0.045 0.052 0.095 0.110 0.382 0.195 0.122
+2026-12-02 22:29:40,187 [INFO]      0.050 0.069 0.091 0.133 0.264 0.295 0.097
+2026-12-02 22:29:40,187 [INFO]      0.045 0.041 0.084 0.113 0.275 0.179 0.263
+2026-12-02 22:29:40,593 [INFO] [Tarefa 6] Acurácia no teste acumulado após a tarefa: 6.14% (notas padronizadas: 15.35%)
+2026-12-02 22:29:47,819 [INFO] [Tarefa 6] Cabeça Mahalanobis: acurácia no teste acumulado 6.14% (padronizada: 14.40%)
+2026-12-02 22:29:48,429 [INFO] [Tarefa 7] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:29:48,430 [INFO] [Tarefa 7] Snapshots de θ_init (Adapter_7 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:29:48,442 [INFO] === Tarefa 7 (n02883205, n01983481, n01944390, n02128385, n01855672, n07697313, n04192698, n02226429, n02007558, n09835506, n03372029, n02909870, n07714571, n02992529, n02655020, n02110185, n02092339, n03947888, n07697537, n07745940): treinando Adapter_7 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:29:55,838 [INFO]    [Tarefa 7] Época [10/100] -> CE:4.1332 | L_LVQ:0.0000 | Acc treino: 0.00% | AAC acumulado: 5.13% | n02883205: 0.00% | n01983481: 0.00% | n01944390: 0.00% | n02128385: 0.00% | n01855672: 0.00% | n07697313: 0.00% | n04192698: 0.00% | n02226429: 0.00% | n02007558: 0.00% | n09835506: 0.00% | n03372029: 0.00% | n02909870: 0.00% | n07714571: 0.00% | n02992529: 0.00% | n02655020: 0.00% | n02110185: 0.00% | n02092339: 0.00% | n03947888: 0.00% | n07697537: 0.00% | n07745940: 0.00%
+2026-12-02 22:30:02,270 [INFO]    [Tarefa 7] Época [20/100] -> CE:4.1240 | L_LVQ:0.0000 | Acc treino: 0.00% | AAC acumulado: 5.13% | n02883205: 0.00% | n01983481: 0.00% | n01944390: 0.00% | n02128385: 0.00% | n01855672: 0.00% | n07697313: 0.00% | n04192698: 0.00% | n02226429: 0.00% | n02007558: 0.00% | n09835506: 0.00% | n03372029: 0.00% | n02909870: 0.00% | n07714571: 0.00% | n02992529: 0.00% | n02655020: 0.00% | n02110185: 0.00% | n02092339: 0.00% | n03947888: 0.00% | n07697537: 0.00% | n07745940: 0.00%
+2026-12-02 22:30:08,685 [INFO]    [Tarefa 7] Época [30/100] -> CE:4.1203 | L_LVQ:0.0000 | Acc treino: 0.42% | AAC acumulado: 5.24% | n02883205: 0.00% | n01983481: 0.00% | n01944390: 0.00% | n02128385: 0.00% | n01855672: 0.00% | n07697313: 0.00% | n04192698: 0.00% | n02226429: 0.00% | n02007558: 0.00% | n09835506: 0.00% | n03372029: 0.00% | n02909870: 0.00% | n07714571: 0.00% | n02992529: 0.00% | n02655020: 0.00% | n02110185: 8.00% | n02092339: 0.00% | n03947888: 0.00% | n07697537: 0.00% | n07745940: 9.68%
+2026-12-02 22:30:15,263 [INFO]    [Tarefa 7] Época [40/100] -> CE:4.1183 | L_LVQ:0.0000 | Acc treino: 4.39% | AAC acumulado: 5.84% | n02883205: 0.00% | n01983481: 0.00% | n01944390: 0.00% | n02128385: 5.56% | n01855672: 0.00% | n07697313: 9.62% | n04192698: 0.00% | n02226429: 0.00% | n02007558: 0.00% | n09835506: 0.00% | n03372029: 0.00% | n02909870: 0.00% | n07714571: 23.81% | n02992529: 0.00% | n02655020: 0.00% | n02110185: 40.00% | n02092339: 12.50% | n03947888: 0.00% | n07697537: 0.00% | n07745940: 22.58%
+2026-12-02 22:30:21,566 [INFO]    [Tarefa 7] Época [50/100] -> CE:4.1169 | L_LVQ:0.0000 | Acc treino: 15.47% | AAC acumulado: 6.81% | n02883205: 0.00% | n01983481: 0.00% | n01944390: 8.77% | n02128385: 22.22% | n01855672: 0.00% | n07697313: 38.46% | n04192698: 3.23% | n02226429: 10.00% | n02007558: 4.35% | n09835506: 5.00% | n03372029: 0.00% | n02909870: 3.23% | n07714571: 28.57% | n02992529: 28.57% | n02655020: 5.26% | n02110185: 52.00% | n02092339: 31.25% | n03947888: 0.00% | n07697537: 8.33% | n07745940: 45.16%
+2026-12-02 22:30:28,063 [INFO]    [Tarefa 7] Época [60/100] -> CE:4.1160 | L_LVQ:0.0000 | Acc treino: 34.99% | AAC acumulado: 7.95% | n02883205: 3.70% | n01983481: 42.86% | n01944390: 24.56% | n02128385: 44.44% | n01855672: 11.11% | n07697313: 51.92% | n04192698: 12.90% | n02226429: 30.00% | n02007558: 20.29% | n09835506: 20.00% | n03372029: 0.00% | n02909870: 12.90% | n07714571: 47.62% | n02992529: 35.71% | n02655020: 28.95% | n02110185: 60.00% | n02092339: 37.50% | n03947888: 21.43% | n07697537: 22.22% | n07745940: 61.29%
+2026-12-02 22:30:34,800 [INFO]    [Tarefa 7] Época [70/100] -> CE:4.1153 | L_LVQ:0.0000 | Acc treino: 45.53% | AAC acumulado: 8.02% | n02883205: 18.52% | n01983481: 57.14% | n01944390: 36.84% | n02128385: 61.11% | n01855672: 25.93% | n07697313: 55.77% | n04192698: 22.58% | n02226429: 50.00% | n02007558: 39.13% | n09835506: 25.00% | n03372029: 16.67% | n02909870: 19.35% | n07714571: 57.14% | n02992529: 35.71% | n02655020: 39.47% | n02110185: 60.00% | n02092339: 50.00% | n03947888: 42.86% | n07697537: 25.00% | n07745940: 62.90%
+2026-12-02 22:30:41,525 [INFO]    [Tarefa 7] Época [80/100] -> CE:4.1147 | L_LVQ:0.0000 | Acc treino: 48.59% | AAC acumulado: 7.23% | n02883205: 25.93% | n01983481: 57.14% | n01944390: 40.35% | n02128385: 61.11% | n01855672: 33.33% | n07697313: 55.77% | n04192698: 22.58% | n02226429: 60.00% | n02007558: 44.93% | n09835506: 27.50% | n03372029: 20.83% | n02909870: 19.35% | n07714571: 57.14% | n02992529: 35.71% | n02655020: 36.84% | n02110185: 60.00% | n02092339: 56.25% | n03947888: 46.43% | n07697537: 27.78% | n07745940: 62.90%
+2026-12-02 22:30:48,228 [INFO]    [Tarefa 7] Época [90/100] -> CE:4.1143 | L_LVQ:0.0000 | Acc treino: 48.82% | AAC acumulado: 6.85% | n02883205: 25.93% | n01983481: 57.14% | n01944390: 45.61% | n02128385: 61.11% | n01855672: 37.04% | n07697313: 57.69% | n04192698: 22.58% | n02226429: 60.00% | n02007558: 46.38% | n09835506: 30.00% | n03372029: 20.83% | n02909870: 19.35% | n07714571: 57.14% | n02992529: 35.71% | n02655020: 39.47% | n02110185: 64.00% | n02092339: 56.25% | n03947888: 46.43% | n07697537: 30.56% | n07745940: 62.90%
+2026-12-02 22:30:54,784 [INFO]    [Tarefa 7] Época [100/100] -> CE:4.1139 | L_LVQ:0.0000 | Acc treino: 49.35% | AAC acumulado: 6.60% | n02883205: 29.63% | n01983481: 57.14% | n01944390: 45.61% | n02128385: 61.11% | n01855672: 37.04% | n07697313: 57.69% | n04192698: 19.35% | n02226429: 60.00% | n02007558: 46.38% | n09835506: 30.00% | n03372029: 20.83% | n02909870: 19.35% | n07714571: 61.90% | n02992529: 35.71% | n02655020: 39.47% | n02110185: 64.00% | n02092339: 56.25% | n03947888: 46.43% | n07697537: 30.56% | n07745940: 62.90%
+2026-12-02 22:30:54,798 [INFO] [Tarefa 7] Adapter_7 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 6.60%; treino em 66s).
+2026-12-02 22:30:54,846 [INFO] [Tarefa 7] Protótipo (FC) de n02883205 substituído (110 imagens de treino).
+2026-12-02 22:30:54,885 [INFO] [Tarefa 7] Protótipo (FC) de n01983481 substituído (74 imagens de treino).
+2026-12-02 22:30:54,929 [INFO] [Tarefa 7] Protótipo (FC) de n01944390 substituído (206 imagens de treino).
+2026-12-02 22:30:54,970 [INFO] [Tarefa 7] Protótipo (FC) de n02128385 substituído (40 imagens de treino).
+2026-12-02 22:30:55,013 [INFO] [Tarefa 7] Protótipo (FC) de n01855672 substituído (96 imagens de treino).
+2026-12-02 22:30:55,062 [INFO] [Tarefa 7] Protótipo (FC) de n07697313 substituído (233 imagens de treino).
+2026-12-02 22:30:55,110 [INFO] [Tarefa 7] Protótipo (FC) de n04192698 substituído (106 imagens de treino).
+2026-12-02 22:30:55,160 [INFO] [Tarefa 7] Protótipo (FC) de n02226429 substituído (136 imagens de treino).
+2026-12-02 22:30:55,209 [INFO] [Tarefa 7] Protótipo (FC) de n02007558 substituído (308 imagens de treino).
+2026-12-02 22:30:55,253 [INFO] [Tarefa 7] Protótipo (FC) de n09835506 substituído (130 imagens de treino).
+2026-12-02 22:30:55,299 [INFO] [Tarefa 7] Protótipo (FC) de n03372029 substituído (122 imagens de treino).
+2026-12-02 22:30:55,348 [INFO] [Tarefa 7] Protótipo (FC) de n02909870 substituído (136 imagens de treino).
+2026-12-02 22:30:55,392 [INFO] [Tarefa 7] Protótipo (FC) de n07714571 substituído (62 imagens de treino).
+2026-12-02 22:30:55,436 [INFO] [Tarefa 7] Protótipo (FC) de n02992529 substituído (48 imagens de treino).
+2026-12-02 22:30:55,486 [INFO] [Tarefa 7] Protótipo (FC) de n02655020 substituído (139 imagens de treino).
+2026-12-02 22:30:55,533 [INFO] [Tarefa 7] Protótipo (FC) de n02110185 substituído (125 imagens de treino).
+2026-12-02 22:30:55,576 [INFO] [Tarefa 7] Protótipo (FC) de n02092339 substituído (60 imagens de treino).
+2026-12-02 22:30:55,622 [INFO] [Tarefa 7] Protótipo (FC) de n03947888 substituído (98 imagens de treino).
+2026-12-02 22:30:55,663 [INFO] [Tarefa 7] Protótipo (FC) de n07697537 substituído (174 imagens de treino).
+2026-12-02 22:30:55,705 [INFO] [Tarefa 7] Protótipo (FC) de n07745940 substituído (215 imagens de treino).
+2026-12-02 22:30:56,028 [INFO] [Banco] n02883205: 110 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1655).
+2026-12-02 22:30:56,044 [INFO] [Banco] n01983481: 74 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5209).
+2026-12-02 22:30:56,060 [INFO] [Banco] n01944390: 206 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6586).
+2026-12-02 22:30:56,076 [INFO] [Banco] n02128385: 40 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.6898).
+2026-12-02 22:30:56,092 [INFO] [Banco] n01855672: 96 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.5475).
+2026-12-02 22:30:56,108 [INFO] [Banco] n07697313: 233 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0576).
+2026-12-02 22:30:56,124 [INFO] [Banco] n04192698: 106 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1395).
+2026-12-02 22:30:56,140 [INFO] [Banco] n02226429: 136 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.3884).
+2026-12-02 22:30:56,157 [INFO] [Banco] n02007558: 308 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7921).
+2026-12-02 22:30:56,172 [INFO] [Banco] n09835506: 130 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7390).
+2026-12-02 22:30:56,187 [INFO] [Banco] n03372029: 122 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5814).
+2026-12-02 22:30:56,203 [INFO] [Banco] n02909870: 136 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5261).
+2026-12-02 22:30:56,217 [INFO] [Banco] n07714571: 62 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.0431).
+2026-12-02 22:30:56,232 [INFO] [Banco] n02992529: 48 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.2862).
+2026-12-02 22:30:56,247 [INFO] [Banco] n02655020: 139 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.2720).
+2026-12-02 22:30:56,262 [INFO] [Banco] n02110185: 125 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.4080).
+2026-12-02 22:30:56,277 [INFO] [Banco] n02092339: 60 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.4700).
+2026-12-02 22:30:56,292 [INFO] [Banco] n03947888: 98 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7285).
+2026-12-02 22:30:56,308 [INFO] [Banco] n07697537: 174 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9925).
+2026-12-02 22:30:56,323 [INFO] [Banco] n07745940: 215 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5214).
+2026-12-02 22:30:57,205 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 7 ===
+2026-12-02 22:30:57,205 [INFO]    Acurácia CIL ................   7.04%
+2026-12-02 22:30:57,205 [INFO]    Vazamento (Lambda) ..........  84.59%
+2026-12-02 22:30:57,205 [INFO]    Vazamento balanceado ........  86.43%
+2026-12-02 22:30:57,206 [INFO]    Erro dentro da task (E_WP) ..   8.37%
+2026-12-02 22:30:57,206 [INFO]    Parcela do erro por vazamento  90.99%
+2026-12-02 22:30:57,206 [INFO]    Acurácia com oráculo de task   44.28%
+2026-12-02 22:30:57,206 [INFO]    Teto de ganho ...............  37.24 p.p.
+2026-12-02 22:30:57,206 [INFO]    Índice de direção D .........     inf
+2026-12-02 22:30:57,206 [INFO]    Spearman(L, j-i) recência ...   0.590
+2026-12-02 22:30:57,206 [INFO]    Spearman(L, S) semântica ....   0.010
+2026-12-02 22:30:57,206 [INFO]      parcial, controlando j-i ..   0.051
+2026-12-02 22:30:57,206 [INFO]    Vazamento após normalização .  77.07%
+2026-12-02 22:30:57,206 [INFO]    Parcela atribuível a escala .   8.89%
+2026-12-02 22:30:57,206 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:30:57,206 [INFO]      k = -7: 0.000
+2026-12-02 22:30:57,206 [INFO]      k = -6: 0.000
+2026-12-02 22:30:57,207 [INFO]      k = -5: 0.000
+2026-12-02 22:30:57,207 [INFO]      k = -4: 0.000
+2026-12-02 22:30:57,207 [INFO]      k = -3: 0.000
+2026-12-02 22:30:57,207 [INFO]      k = -2: 0.000
+2026-12-02 22:30:57,207 [INFO]      k = -1: 0.000
+2026-12-02 22:30:57,207 [INFO]      k = +1: 0.134
+2026-12-02 22:30:57,207 [INFO]      k = +2: 0.166
+2026-12-02 22:30:57,207 [INFO]      k = +3: 0.200
+2026-12-02 22:30:57,207 [INFO]      k = +4: 0.251
+2026-12-02 22:30:57,207 [INFO]      k = +5: 0.331
+2026-12-02 22:30:57,207 [INFO]      k = +6: 0.497
+2026-12-02 22:30:57,207 [INFO]      k = +7: 0.996
+2026-12-02 22:30:57,207 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:30:57,207 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.004 0.996
+2026-12-02 22:30:57,208 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.010 0.990
+2026-12-02 22:30:57,208 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.018 0.982
+2026-12-02 22:30:57,208 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.015 0.985
+2026-12-02 22:30:57,208 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.017 0.983
+2026-12-02 22:30:57,208 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.024 0.976
+2026-12-02 22:30:57,208 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.086 0.914
+2026-12-02 22:30:57,208 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 1.000
+2026-12-02 22:30:57,244 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 7 (notas padronizadas) ===
+2026-12-02 22:30:57,245 [INFO]    Acurácia CIL ................  14.36%
+2026-12-02 22:30:57,245 [INFO]    Vazamento (Lambda) ..........  77.07%
+2026-12-02 22:30:57,245 [INFO]    Vazamento balanceado ........  77.35%
+2026-12-02 22:30:57,245 [INFO]    Erro dentro da task (E_WP) ..   8.57%
+2026-12-02 22:30:57,245 [INFO]    Parcela do erro por vazamento  89.99%
+2026-12-02 22:30:57,245 [INFO]    Acurácia com oráculo de task   44.28%
+2026-12-02 22:30:57,245 [INFO]    Teto de ganho ...............  29.92 p.p.
+2026-12-02 22:30:57,246 [INFO]    Índice de direção D .........   1.358
+2026-12-02 22:30:57,246 [INFO]    Spearman(L, j-i) recência ...   0.408
+2026-12-02 22:30:57,246 [INFO]    Spearman(L, S) semântica ....   0.074
+2026-12-02 22:30:57,246 [INFO]      parcial, controlando j-i ..   0.105
+2026-12-02 22:30:57,246 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:30:57,246 [INFO]      k = -7: 0.031
+2026-12-02 22:30:57,246 [INFO]      k = -6: 0.044
+2026-12-02 22:30:57,246 [INFO]      k = -5: 0.063
+2026-12-02 22:30:57,246 [INFO]      k = -4: 0.086
+2026-12-02 22:30:57,246 [INFO]      k = -3: 0.109
+2026-12-02 22:30:57,246 [INFO]      k = -2: 0.117
+2026-12-02 22:30:57,246 [INFO]      k = -1: 0.104
+2026-12-02 22:30:57,246 [INFO]      k = +1: 0.124
+2026-12-02 22:30:57,246 [INFO]      k = +2: 0.124
+2026-12-02 22:30:57,247 [INFO]      k = +3: 0.135
+2026-12-02 22:30:57,247 [INFO]      k = +4: 0.147
+2026-12-02 22:30:57,247 [INFO]      k = +5: 0.111
+2026-12-02 22:30:57,247 [INFO]      k = +6: 0.097
+2026-12-02 22:30:57,247 [INFO]      k = +7: 0.158
+2026-12-02 22:30:57,247 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:30:57,247 [INFO]      0.153 0.045 0.087 0.085 0.231 0.158 0.082 0.158
+2026-12-02 22:30:57,247 [INFO]      0.052 0.186 0.088 0.092 0.234 0.166 0.070 0.112
+2026-12-02 22:30:57,247 [INFO]      0.045 0.033 0.178 0.114 0.267 0.173 0.084 0.106
+2026-12-02 22:30:57,247 [INFO]      0.047 0.038 0.075 0.240 0.308 0.125 0.060 0.108
+2026-12-02 22:30:57,247 [INFO]      0.045 0.050 0.088 0.103 0.367 0.142 0.083 0.122
+2026-12-02 22:30:57,247 [INFO]      0.049 0.068 0.089 0.132 0.257 0.248 0.064 0.093
+2026-12-02 22:30:57,248 [INFO]      0.041 0.041 0.082 0.108 0.268 0.148 0.203 0.108
+2026-12-02 22:30:57,248 [INFO]      0.031 0.046 0.098 0.149 0.251 0.129 0.060 0.237
+2026-12-02 22:30:57,793 [INFO] [Tarefa 7] Acurácia no teste acumulado após a tarefa: 7.04% (notas padronizadas: 14.36%)
+2026-12-02 22:31:05,056 [INFO] [Tarefa 7] Cabeça Mahalanobis: acurácia no teste acumulado 7.74% (padronizada: 13.24%)
+2026-12-02 22:31:05,790 [INFO] [Tarefa 8] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:31:05,790 [INFO] [Tarefa 8] Snapshots de θ_init (Adapter_8 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:31:05,803 [INFO] === Tarefa 8 (n02939185, n01833805, n02206856, n04389033, n01616318, n03495258, n02096585, n02526121, n02814860, n07714990, n07880968, n03602883, n02110341, n02672831, n02802426, n02950826, n03773504, n04552348, n03481172, n02236044): treinando Adapter_8 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:31:14,448 [INFO]    [Tarefa 8] Época [10/100] -> CE:4.4140 | L_LVQ:0.0000 | Acc treino: 0.00% | AAC acumulado: 5.82% | n02939185: 0.00% | n01833805: 0.00% | n02206856: 0.00% | n04389033: 0.00% | n01616318: 0.00% | n03495258: 0.00% | n02096585: 0.00% | n02526121: 0.00% | n02814860: 0.00% | n07714990: 0.00% | n07880968: 0.00% | n03602883: 0.00% | n02110341: 0.00% | n02672831: 0.00% | n02802426: 0.00% | n02950826: 0.00% | n03773504: 0.00% | n04552348: 0.00% | n03481172: 0.00% | n02236044: 0.00%
+2026-12-02 22:31:22,349 [INFO]    [Tarefa 8] Época [20/100] -> CE:4.4043 | L_LVQ:0.0000 | Acc treino: 0.00% | AAC acumulado: 5.82% | n02939185: 0.00% | n01833805: 0.00% | n02206856: 0.00% | n04389033: 0.00% | n01616318: 0.00% | n03495258: 0.00% | n02096585: 0.00% | n02526121: 0.00% | n02814860: 0.00% | n07714990: 0.00% | n07880968: 0.00% | n03602883: 0.00% | n02110341: 0.00% | n02672831: 0.00% | n02802426: 0.00% | n02950826: 0.00% | n03773504: 0.00% | n04552348: 0.00% | n03481172: 0.00% | n02236044: 0.00%
+2026-12-02 22:31:30,126 [INFO]    [Tarefa 8] Época [30/100] -> CE:4.4005 | L_LVQ:0.0000 | Acc treino: 0.07% | AAC acumulado: 5.83% | n02939185: 0.00% | n01833805: 0.00% | n02206856: 0.00% | n04389033: 0.00% | n01616318: 0.00% | n03495258: 0.00% | n02096585: 0.00% | n02526121: 0.00% | n02814860: 0.00% | n07714990: 0.00% | n07880968: 0.00% | n03602883: 0.00% | n02110341: 2.17% | n02672831: 0.00% | n02802426: 0.00% | n02950826: 0.00% | n03773504: 0.00% | n04552348: 0.00% | n03481172: 0.00% | n02236044: 0.00%
+2026-12-02 22:31:37,977 [INFO]    [Tarefa 8] Época [40/100] -> CE:4.3983 | L_LVQ:0.0000 | Acc treino: 0.74% | AAC acumulado: 5.96% | n02939185: 0.00% | n01833805: 0.00% | n02206856: 0.00% | n04389033: 2.08% | n01616318: 0.00% | n03495258: 0.00% | n02096585: 3.85% | n02526121: 0.00% | n02814860: 0.00% | n07714990: 0.00% | n07880968: 0.00% | n03602883: 0.00% | n02110341: 13.04% | n02672831: 0.00% | n02802426: 0.00% | n02950826: 0.00% | n03773504: 0.00% | n04552348: 7.14% | n03481172: 0.00% | n02236044: 0.00%
+2026-12-02 22:31:45,734 [INFO]    [Tarefa 8] Época [50/100] -> CE:4.3970 | L_LVQ:0.0000 | Acc treino: 5.21% | AAC acumulado: 6.31% | n02939185: 0.00% | n01833805: 0.00% | n02206856: 1.41% | n04389033: 8.33% | n01616318: 0.00% | n03495258: 0.00% | n02096585: 21.15% | n02526121: 0.00% | n02814860: 4.08% | n07714990: 0.00% | n07880968: 0.00% | n03602883: 0.00% | n02110341: 17.39% | n02672831: 0.00% | n02802426: 0.00% | n02950826: 5.26% | n03773504: 0.00% | n04552348: 32.14% | n03481172: 0.00% | n02236044: 0.00%
+2026-12-02 22:31:53,594 [INFO]    [Tarefa 8] Época [60/100] -> CE:4.3960 | L_LVQ:0.0000 | Acc treino: 13.94% | AAC acumulado: 6.97% | n02939185: 0.00% | n01833805: 3.95% | n02206856: 15.49% | n04389033: 20.83% | n01616318: 5.41% | n03495258: 3.45% | n02096585: 38.46% | n02526121: 0.00% | n02814860: 32.65% | n07714990: 0.00% | n07880968: 0.00% | n03602883: 0.00% | n02110341: 32.61% | n02672831: 17.86% | n02802426: 0.00% | n02950826: 10.53% | n03773504: 0.00% | n04552348: 50.00% | n03481172: 5.13% | n02236044: 0.00%
+2026-12-02 22:32:01,396 [INFO]    [Tarefa 8] Época [70/100] -> CE:4.3953 | L_LVQ:0.0000 | Acc treino: 27.31% | AAC acumulado: 7.76% | n02939185: 11.76% | n01833805: 15.79% | n02206856: 25.35% | n04389033: 43.75% | n01616318: 16.22% | n03495258: 10.34% | n02096585: 48.08% | n02526121: 11.76% | n02814860: 42.86% | n07714990: 15.38% | n07880968: 0.00% | n03602883: 7.14% | n02110341: 41.30% | n02672831: 32.14% | n02802426: 0.00% | n02950826: 10.53% | n03773504: 5.56% | n04552348: 64.29% | n03481172: 23.08% | n02236044: 11.48%
+2026-12-02 22:32:09,144 [INFO]    [Tarefa 8] Época [80/100] -> CE:4.3947 | L_LVQ:0.0000 | Acc treino: 38.77% | AAC acumulado: 7.89% | n02939185: 17.65% | n01833805: 31.58% | n02206856: 38.03% | n04389033: 50.00% | n01616318: 24.32% | n03495258: 27.59% | n02096585: 55.77% | n02526121: 11.76% | n02814860: 53.06% | n07714990: 30.77% | n07880968: 31.58% | n03602883: 28.57% | n02110341: 50.00% | n02672831: 50.00% | n02802426: 25.71% | n02950826: 10.53% | n03773504: 11.11% | n04552348: 64.29% | n03481172: 33.33% | n02236044: 32.79%
+2026-12-02 22:32:16,863 [INFO]    [Tarefa 8] Época [90/100] -> CE:4.3942 | L_LVQ:0.0000 | Acc treino: 45.16% | AAC acumulado: 7.73% | n02939185: 41.18% | n01833805: 43.42% | n02206856: 45.07% | n04389033: 50.00% | n01616318: 40.54% | n03495258: 27.59% | n02096585: 57.69% | n02526121: 11.76% | n02814860: 55.10% | n07714990: 38.46% | n07880968: 42.11% | n03602883: 35.71% | n02110341: 60.87% | n02672831: 53.57% | n02802426: 40.00% | n02950826: 10.53% | n03773504: 11.11% | n04552348: 64.29% | n03481172: 41.03% | n02236044: 40.98%
+2026-12-02 22:32:24,468 [INFO]    [Tarefa 8] Época [100/100] -> CE:4.3939 | L_LVQ:0.0000 | Acc treino: 47.46% | AAC acumulado: 7.00% | n02939185: 41.18% | n01833805: 43.42% | n02206856: 46.48% | n04389033: 50.00% | n01616318: 43.24% | n03495258: 31.03% | n02096585: 59.62% | n02526121: 11.76% | n02814860: 55.10% | n07714990: 46.15% | n07880968: 42.11% | n03602883: 42.86% | n02110341: 60.87% | n02672831: 53.57% | n02802426: 48.57% | n02950826: 5.26% | n03773504: 11.11% | n04552348: 71.43% | n03481172: 41.03% | n02236044: 40.98%
+2026-12-02 22:32:24,481 [INFO] [Tarefa 8] Adapter_8 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 7.00%; treino em 79s).
+2026-12-02 22:32:24,531 [INFO] [Tarefa 8] Protótipo (FC) de n02939185 substituído (85 imagens de treino).
+2026-12-02 22:32:24,584 [INFO] [Tarefa 8] Protótipo (FC) de n01833805 substituído (270 imagens de treino).
+2026-12-02 22:32:24,628 [INFO] [Tarefa 8] Protótipo (FC) de n02206856 substituído (310 imagens de treino).
+2026-12-02 22:32:24,680 [INFO] [Tarefa 8] Protótipo (FC) de n04389033 substituído (200 imagens de treino).
+2026-12-02 22:32:24,732 [INFO] [Tarefa 8] Protótipo (FC) de n01616318 substituído (145 imagens de treino).
+2026-12-02 22:32:24,783 [INFO] [Tarefa 8] Protótipo (FC) de n03495258 substituído (104 imagens de treino).
+2026-12-02 22:32:24,836 [INFO] [Tarefa 8] Protótipo (FC) de n02096585 substituído (213 imagens de treino).
+2026-12-02 22:32:24,885 [INFO] [Tarefa 8] Protótipo (FC) de n02526121 substituído (95 imagens de treino).
+2026-12-02 22:32:24,936 [INFO] [Tarefa 8] Protótipo (FC) de n02814860 substituído (166 imagens de treino).
+2026-12-02 22:32:24,985 [INFO] [Tarefa 8] Protótipo (FC) de n07714990 substituído (127 imagens de treino).
+2026-12-02 22:32:25,031 [INFO] [Tarefa 8] Protótipo (FC) de n07880968 substituído (48 imagens de treino).
+2026-12-02 22:32:25,078 [INFO] [Tarefa 8] Protótipo (FC) de n03602883 substituído (72 imagens de treino).
+2026-12-02 22:32:25,129 [INFO] [Tarefa 8] Protótipo (FC) de n02110341 substituído (169 imagens de treino).
+2026-12-02 22:32:25,178 [INFO] [Tarefa 8] Protótipo (FC) de n02672831 substituído (104 imagens de treino).
+2026-12-02 22:32:25,228 [INFO] [Tarefa 8] Protótipo (FC) de n02802426 substituído (126 imagens de treino).
+2026-12-02 22:32:25,275 [INFO] [Tarefa 8] Protótipo (FC) de n02950826 substituído (54 imagens de treino).
+2026-12-02 22:32:25,323 [INFO] [Tarefa 8] Protótipo (FC) de n03773504 substituído (79 imagens de treino).
+2026-12-02 22:32:25,374 [INFO] [Tarefa 8] Protótipo (FC) de n04552348 substituído (132 imagens de treino).
+2026-12-02 22:32:25,425 [INFO] [Tarefa 8] Protótipo (FC) de n03481172 substituído (131 imagens de treino).
+2026-12-02 22:32:25,476 [INFO] [Tarefa 8] Protótipo (FC) de n02236044 substituído (189 imagens de treino).
+2026-12-02 22:32:25,810 [INFO] [Banco] n02939185: 85 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7374).
+2026-12-02 22:32:25,827 [INFO] [Banco] n01833805: 270 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9467).
+2026-12-02 22:32:25,845 [INFO] [Banco] n02206856: 310 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0517).
+2026-12-02 22:32:25,861 [INFO] [Banco] n04389033: 200 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5571).
+2026-12-02 22:32:25,878 [INFO] [Banco] n01616318: 145 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.0908).
+2026-12-02 22:32:25,894 [INFO] [Banco] n03495258: 104 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.3418).
+2026-12-02 22:32:25,910 [INFO] [Banco] n02096585: 213 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.4338).
+2026-12-02 22:32:25,925 [INFO] [Banco] n02526121: 95 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8855).
+2026-12-02 22:32:25,941 [INFO] [Banco] n02814860: 166 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5017).
+2026-12-02 22:32:25,956 [INFO] [Banco] n07714990: 127 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.2896).
+2026-12-02 22:32:25,971 [INFO] [Banco] n07880968: 48 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.1907).
+2026-12-02 22:32:25,986 [INFO] [Banco] n03602883: 72 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5050).
+2026-12-02 22:32:26,001 [INFO] [Banco] n02110341: 169 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4366).
+2026-12-02 22:32:26,016 [INFO] [Banco] n02672831: 104 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.9264).
+2026-12-02 22:32:26,031 [INFO] [Banco] n02802426: 126 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7252).
+2026-12-02 22:32:26,046 [INFO] [Banco] n02950826: 54 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.4964).
+2026-12-02 22:32:26,060 [INFO] [Banco] n03773504: 79 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8574).
+2026-12-02 22:32:26,076 [INFO] [Banco] n04552348: 132 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7105).
+2026-12-02 22:32:26,091 [INFO] [Banco] n03481172: 131 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.0369).
+2026-12-02 22:32:26,107 [INFO] [Banco] n02236044: 189 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.0709).
+2026-12-02 22:32:27,208 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 8 ===
+2026-12-02 22:32:27,209 [INFO]    Acurácia CIL ................   8.75%
+2026-12-02 22:32:27,209 [INFO]    Vazamento (Lambda) ..........  83.48%
+2026-12-02 22:32:27,209 [INFO]    Vazamento balanceado ........  86.33%
+2026-12-02 22:32:27,209 [INFO]    Erro dentro da task (E_WP) ..   7.77%
+2026-12-02 22:32:27,209 [INFO]    Parcela do erro por vazamento  91.49%
+2026-12-02 22:32:27,209 [INFO]    Acurácia com oráculo de task   44.51%
+2026-12-02 22:32:27,209 [INFO]    Teto de ganho ...............  35.76 p.p.
+2026-12-02 22:32:27,209 [INFO]    Índice de direção D ......... 268.708
+2026-12-02 22:32:27,209 [INFO]    Spearman(L, j-i) recência ...   0.609
+2026-12-02 22:32:27,209 [INFO]    Spearman(L, S) semântica ....  -0.004
+2026-12-02 22:32:27,209 [INFO]      parcial, controlando j-i ..   0.133
+2026-12-02 22:32:27,209 [INFO]    Vazamento após normalização .  78.76%
+2026-12-02 22:32:27,210 [INFO]    Parcela atribuível a escala .   5.66%
+2026-12-02 22:32:27,210 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:32:27,210 [INFO]      k = -8: 0.000
+2026-12-02 22:32:27,210 [INFO]      k = -7: 0.000
+2026-12-02 22:32:27,210 [INFO]      k = -6: 0.000
+2026-12-02 22:32:27,210 [INFO]      k = -5: 0.000
+2026-12-02 22:32:27,210 [INFO]      k = -4: 0.000
+2026-12-02 22:32:27,210 [INFO]      k = -3: 0.000
+2026-12-02 22:32:27,210 [INFO]      k = -2: 0.000
+2026-12-02 22:32:27,210 [INFO]      k = -1: 0.004
+2026-12-02 22:32:27,210 [INFO]      k = +1: 0.111
+2026-12-02 22:32:27,210 [INFO]      k = +2: 0.135
+2026-12-02 22:32:27,210 [INFO]      k = +3: 0.172
+2026-12-02 22:32:27,210 [INFO]      k = +4: 0.186
+2026-12-02 22:32:27,210 [INFO]      k = +5: 0.260
+2026-12-02 22:32:27,210 [INFO]      k = +6: 0.341
+2026-12-02 22:32:27,210 [INFO]      k = +7: 0.495
+2026-12-02 22:32:27,211 [INFO]      k = +8: 0.895
+2026-12-02 22:32:27,211 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.105 0.895
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.002 0.114 0.884
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.002 0.088 0.910
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.051 0.949
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.002 0.123 0.875
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.006 0.083 0.911
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.048 0.093 0.859
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.211 0.789
+2026-12-02 22:32:27,211 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.029 0.971
+2026-12-02 22:32:27,250 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 8 (notas padronizadas) ===
+2026-12-02 22:32:27,250 [INFO]    Acurácia CIL ................  13.82%
+2026-12-02 22:32:27,250 [INFO]    Vazamento (Lambda) ..........  78.76%
+2026-12-02 22:32:27,250 [INFO]    Vazamento balanceado ........  78.93%
+2026-12-02 22:32:27,250 [INFO]    Erro dentro da task (E_WP) ..   7.43%
+2026-12-02 22:32:27,250 [INFO]    Parcela do erro por vazamento  91.38%
+2026-12-02 22:32:27,250 [INFO]    Acurácia com oráculo de task   44.51%
+2026-12-02 22:32:27,251 [INFO]    Teto de ganho ...............  30.69 p.p.
+2026-12-02 22:32:27,251 [INFO]    Índice de direção D .........   1.183
+2026-12-02 22:32:27,251 [INFO]    Spearman(L, j-i) recência ...   0.316
+2026-12-02 22:32:27,251 [INFO]    Spearman(L, S) semântica ....   0.061
+2026-12-02 22:32:27,251 [INFO]      parcial, controlando j-i ..   0.126
+2026-12-02 22:32:27,251 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:32:27,251 [INFO]      k = -8: 0.048
+2026-12-02 22:32:27,251 [INFO]      k = -7: 0.039
+2026-12-02 22:32:27,251 [INFO]      k = -6: 0.058
+2026-12-02 22:32:27,251 [INFO]      k = -5: 0.078
+2026-12-02 22:32:27,251 [INFO]      k = -4: 0.112
+2026-12-02 22:32:27,251 [INFO]      k = -3: 0.104
+2026-12-02 22:32:27,251 [INFO]      k = -2: 0.102
+2026-12-02 22:32:27,251 [INFO]      k = -1: 0.093
+2026-12-02 22:32:27,252 [INFO]      k = +1: 0.105
+2026-12-02 22:32:27,252 [INFO]      k = +2: 0.107
+2026-12-02 22:32:27,252 [INFO]      k = +3: 0.118
+2026-12-02 22:32:27,252 [INFO]      k = +4: 0.119
+2026-12-02 22:32:27,252 [INFO]      k = +5: 0.081
+2026-12-02 22:32:27,252 [INFO]      k = +6: 0.095
+2026-12-02 22:32:27,252 [INFO]      k = +7: 0.113
+2026-12-02 22:32:27,252 [INFO]      k = +8: 0.122
+2026-12-02 22:32:27,252 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:32:27,252 [INFO]      0.151 0.042 0.087 0.085 0.222 0.105 0.051 0.135 0.122
+2026-12-02 22:32:27,252 [INFO]      0.048 0.184 0.084 0.090 0.232 0.122 0.054 0.094 0.092
+2026-12-02 22:32:27,252 [INFO]      0.041 0.033 0.169 0.104 0.263 0.118 0.059 0.073 0.141
+2026-12-02 22:32:27,252 [INFO]      0.045 0.038 0.074 0.234 0.296 0.091 0.049 0.081 0.092
+2026-12-02 22:32:27,252 [INFO]      0.045 0.050 0.085 0.097 0.353 0.097 0.060 0.100 0.113
+2026-12-02 22:32:27,253 [INFO]      0.046 0.063 0.088 0.129 0.251 0.190 0.044 0.068 0.122
+2026-12-02 22:32:27,253 [INFO]      0.041 0.040 0.077 0.107 0.258 0.115 0.189 0.084 0.089
+2026-12-02 22:32:27,253 [INFO]      0.031 0.044 0.093 0.142 0.247 0.109 0.044 0.201 0.089
+2026-12-02 22:32:27,253 [INFO]      0.048 0.047 0.088 0.132 0.230 0.086 0.058 0.085 0.226
+2026-12-02 22:32:27,991 [INFO] [Tarefa 8] Acurácia no teste acumulado após a tarefa: 8.75% (notas padronizadas: 13.82%)
+2026-12-02 22:32:35,354 [INFO] [Tarefa 8] Cabeça Mahalanobis: acurácia no teste acumulado 9.62% (padronizada: 12.51%)
+2026-12-02 22:32:36,160 [INFO] [Tarefa 9] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-02 22:32:36,161 [INFO] [Tarefa 9] Snapshots de θ_init (Adapter_9 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-02 22:32:36,174 [INFO] === Tarefa 9 (n02481823, n02123045, n03630383, n02086240, n10565667, n02823750, n01882714, n02091032, n02109525, n04465501, n02113799, n02088364, n02948072, n01484850, n02445715, n07734744, n01770393, n03124170, n01514859, n01443537): treinando Adapter_9 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-02 22:32:45,962 [INFO]    [Tarefa 9] Época [10/100] -> CE:4.6353 | L_LVQ:0.0000 | Acc treino: 0.00% | AAC acumulado: 6.30% | n02481823: 0.00% | n02123045: 0.00% | n03630383: 0.00% | n02086240: 0.00% | n10565667: 0.00% | n02823750: 0.00% | n01882714: 0.00% | n02091032: 0.00% | n02109525: 0.00% | n04465501: 0.00% | n02113799: 0.00% | n02088364: 0.00% | n02948072: 0.00% | n01484850: 0.00% | n02445715: 0.00% | n07734744: 0.00% | n01770393: 0.00% | n03124170: 0.00% | n01514859: 0.00% | n01443537: 0.00%
+2026-12-02 22:32:54,591 [INFO]    [Tarefa 9] Época [20/100] -> CE:4.6255 | L_LVQ:0.0000 | Acc treino: 0.00% | AAC acumulado: 6.30% | n02481823: 0.00% | n02123045: 0.00% | n03630383: 0.00% | n02086240: 0.00% | n10565667: 0.00% | n02823750: 0.00% | n01882714: 0.00% | n02091032: 0.00% | n02109525: 0.00% | n04465501: 0.00% | n02113799: 0.00% | n02088364: 0.00% | n02948072: 0.00% | n01484850: 0.00% | n02445715: 0.00% | n07734744: 0.00% | n01770393: 0.00% | n03124170: 0.00% | n01514859: 0.00% | n01443537: 0.00%
+2026-12-02 22:33:03,309 [INFO]    [Tarefa 9] Época [30/100] -> CE:4.6217 | L_LVQ:0.0000 | Acc treino: 0.49% | AAC acumulado: 6.41% | n02481823: 0.00% | n02123045: 0.00% | n03630383: 0.00% | n02086240: 6.67% | n10565667: 0.00% | n02823750: 0.00% | n01882714: 0.00% | n02091032: 0.00% | n02109525: 0.00% | n04465501: 0.00% | n02113799: 0.00% | n02088364: 15.79% | n02948072: 0.00% | n01484850: 0.00% | n02445715: 0.00% | n07734744: 0.00% | n01770393: 0.00% | n03124170: 0.00% | n01514859: 0.00% | n01443537: 0.00%
+2026-12-02 22:33:12,089 [INFO]    [Tarefa 9] Época [40/100] -> CE:4.6195 | L_LVQ:0.0000 | Acc treino: 1.43% | AAC acumulado: 6.44% | n02481823: 0.00% | n02123045: 0.00% | n03630383: 0.00% | n02086240: 13.33% | n10565667: 0.00% | n02823750: 0.00% | n01882714: 0.00% | n02091032: 0.00% | n02109525: 0.00% | n04465501: 0.00% | n02113799: 0.00% | n02088364: 21.05% | n02948072: 0.00% | n01484850: 0.00% | n02445715: 0.00% | n07734744: 0.00% | n01770393: 0.00% | n03124170: 0.00% | n01514859: 0.00% | n01443537: 0.00%
+2026-12-02 22:33:20,781 [INFO]    [Tarefa 9] Época [50/100] -> CE:4.6182 | L_LVQ:0.0000 | Acc treino: 3.04% | AAC acumulado: 6.75% | n02481823: 0.00% | n02123045: 2.86% | n03630383: 0.00% | n02086240: 20.00% | n10565667: 0.00% | n02823750: 0.00% | n01882714: 0.00% | n02091032: 0.00% | n02109525: 23.08% | n04465501: 0.00% | n02113799: 11.11% | n02088364: 36.84% | n02948072: 0.00% | n01484850: 0.00% | n02445715: 0.00% | n07734744: 0.00% | n01770393: 0.00% | n03124170: 0.00% | n01514859: 0.00% | n01443537: 2.17%
+2026-12-02 22:33:29,626 [INFO]    [Tarefa 9] Época [60/100] -> CE:4.6172 | L_LVQ:0.0000 | Acc treino: 6.88% | AAC acumulado: 6.89% | n02481823: 6.25% | n02123045: 2.86% | n03630383: 0.00% | n02086240: 20.00% | n10565667: 0.00% | n02823750: 0.00% | n01882714: 0.00% | n02091032: 9.09% | n02109525: 30.77% | n04465501: 0.00% | n02113799: 33.33% | n02088364: 36.84% | n02948072: 0.00% | n01484850: 0.00% | n02445715: 2.94% | n07734744: 0.00% | n01770393: 2.44% | n03124170: 0.00% | n01514859: 2.44% | n01443537: 4.35%
+2026-12-02 22:33:38,458 [INFO]    [Tarefa 9] Época [70/100] -> CE:4.6164 | L_LVQ:0.0000 | Acc treino: 12.33% | AAC acumulado: 7.29% | n02481823: 20.83% | n02123045: 14.29% | n03630383: 0.00% | n02086240: 33.33% | n10565667: 4.76% | n02823750: 0.00% | n01882714: 1.72% | n02091032: 27.27% | n02109525: 30.77% | n04465501: 7.14% | n02113799: 44.44% | n02088364: 42.11% | n02948072: 0.00% | n01484850: 2.13% | n02445715: 5.88% | n07734744: 0.00% | n01770393: 7.32% | n03124170: 0.00% | n01514859: 2.44% | n01443537: 28.26%
+2026-12-02 22:33:47,324 [INFO]    [Tarefa 9] Época [80/100] -> CE:4.6159 | L_LVQ:0.0000 | Acc treino: 22.95% | AAC acumulado: 7.78% | n02481823: 25.00% | n02123045: 20.00% | n03630383: 11.76% | n02086240: 40.00% | n10565667: 14.29% | n02823750: 5.26% | n01882714: 6.90% | n02091032: 27.27% | n02109525: 30.77% | n04465501: 21.43% | n02113799: 55.56% | n02088364: 47.37% | n02948072: 1.96% | n01484850: 6.38% | n02445715: 8.82% | n07734744: 7.41% | n01770393: 29.27% | n03124170: 8.20% | n01514859: 9.76% | n01443537: 43.48%
+2026-12-02 22:33:56,323 [INFO]    [Tarefa 9] Época [90/100] -> CE:4.6154 | L_LVQ:0.0000 | Acc treino: 34.93% | AAC acumulado: 8.17% | n02481823: 37.50% | n02123045: 25.71% | n03630383: 35.29% | n02086240: 46.67% | n10565667: 23.81% | n02823750: 36.84% | n01882714: 18.97% | n02091032: 36.36% | n02109525: 38.46% | n04465501: 26.19% | n02113799: 55.56% | n02088364: 47.37% | n02948072: 27.45% | n01484850: 14.89% | n02445715: 29.41% | n07734744: 23.46% | n01770393: 39.02% | n03124170: 19.67% | n01514859: 19.51% | n01443537: 56.52%
+2026-12-02 22:34:05,199 [INFO]    [Tarefa 9] Época [100/100] -> CE:4.6150 | L_LVQ:0.0000 | Acc treino: 41.36% | AAC acumulado: 7.81% | n02481823: 39.58% | n02123045: 31.43% | n03630383: 52.94% | n02086240: 46.67% | n10565667: 28.57% | n02823750: 57.89% | n01882714: 22.41% | n02091032: 36.36% | n02109525: 38.46% | n04465501: 47.62% | n02113799: 55.56% | n02088364: 52.63% | n02948072: 31.37% | n01484850: 21.28% | n02445715: 38.24% | n07734744: 39.51% | n01770393: 51.22% | n03124170: 22.95% | n01514859: 26.83% | n01443537: 60.87%
+2026-12-02 22:34:05,210 [INFO] [Tarefa 9] Adapter_9 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 7.81%; treino em 89s).
+2026-12-02 22:34:05,258 [INFO] [Tarefa 9] Protótipo (FC) de n02481823 substituído (175 imagens de treino).
+2026-12-02 22:34:05,305 [INFO] [Tarefa 9] Protótipo (FC) de n02123045 substituído (118 imagens de treino).
+2026-12-02 22:34:05,345 [INFO] [Tarefa 9] Protótipo (FC) de n03630383 substituído (61 imagens de treino).
+2026-12-02 22:34:05,386 [INFO] [Tarefa 9] Protótipo (FC) de n02086240 substituído (57 imagens de treino).
+2026-12-02 22:34:05,430 [INFO] [Tarefa 9] Protótipo (FC) de n10565667 substituído (131 imagens de treino).
+2026-12-02 22:34:05,472 [INFO] [Tarefa 9] Protótipo (FC) de n02823750 substituído (65 imagens de treino).
+2026-12-02 22:34:05,517 [INFO] [Tarefa 9] Protótipo (FC) de n01882714 substituído (259 imagens de treino).
+2026-12-02 22:34:05,558 [INFO] [Tarefa 9] Protótipo (FC) de n02091032 substituído (44 imagens de treino).
+2026-12-02 22:34:05,596 [INFO] [Tarefa 9] Protótipo (FC) de n02109525 substituído (38 imagens de treino).
+2026-12-02 22:34:05,639 [INFO] [Tarefa 9] Protótipo (FC) de n04465501 substituído (151 imagens de treino).
+2026-12-02 22:34:05,681 [INFO] [Tarefa 9] Protótipo (FC) de n02113799 substituído (52 imagens de treino).
+2026-12-02 22:34:05,730 [INFO] [Tarefa 9] Protótipo (FC) de n02088364 substituído (92 imagens de treino).
+2026-12-02 22:34:05,790 [INFO] [Tarefa 9] Protótipo (FC) de n02948072 substituído (216 imagens de treino).
+2026-12-02 22:34:05,853 [INFO] [Tarefa 9] Protótipo (FC) de n01484850 substituído (160 imagens de treino).
+2026-12-02 22:34:05,907 [INFO] [Tarefa 9] Protótipo (FC) de n02445715 substituído (125 imagens de treino).
+2026-12-02 22:34:05,963 [INFO] [Tarefa 9] Protótipo (FC) de n07734744 substituído (349 imagens de treino).
+2026-12-02 22:34:06,017 [INFO] [Tarefa 9] Protótipo (FC) de n01770393 substituído (175 imagens de treino).
+2026-12-02 22:34:06,071 [INFO] [Tarefa 9] Protótipo (FC) de n03124170 substituído (230 imagens de treino).
+2026-12-02 22:34:06,121 [INFO] [Tarefa 9] Protótipo (FC) de n01514859 substituído (181 imagens de treino).
+2026-12-02 22:34:06,173 [INFO] [Tarefa 9] Protótipo (FC) de n01443537 substituído (184 imagens de treino).
+2026-12-02 22:34:06,518 [INFO] [Banco] n02481823: 175 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.8351).
+2026-12-02 22:34:06,534 [INFO] [Banco] n02123045: 118 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.4854).
+2026-12-02 22:34:06,549 [INFO] [Banco] n03630383: 61 vetores phi -> gaussiana (posto 32, variância média por dimensão 2.6509).
+2026-12-02 22:34:06,565 [INFO] [Banco] n02086240: 57 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2660).
+2026-12-02 22:34:06,581 [INFO] [Banco] n10565667: 131 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.5486).
+2026-12-02 22:34:06,597 [INFO] [Banco] n02823750: 65 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.2876).
+2026-12-02 22:34:06,614 [INFO] [Banco] n01882714: 259 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4337).
+2026-12-02 22:34:06,629 [INFO] [Banco] n02091032: 44 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.3383).
+2026-12-02 22:34:06,645 [INFO] [Banco] n02109525: 38 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.9611).
+2026-12-02 22:34:06,661 [INFO] [Banco] n04465501: 151 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.7091).
+2026-12-02 22:34:06,676 [INFO] [Banco] n02113799: 52 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.2417).
+2026-12-02 22:34:06,692 [INFO] [Banco] n02088364: 92 vetores phi -> gaussiana (posto 32, variância média por dimensão 5.8195).
+2026-12-02 22:34:06,707 [INFO] [Banco] n02948072: 216 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8363).
+2026-12-02 22:34:06,723 [INFO] [Banco] n01484850: 160 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.2730).
+2026-12-02 22:34:06,738 [INFO] [Banco] n02445715: 125 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8450).
+2026-12-02 22:34:06,754 [INFO] [Banco] n07734744: 349 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.8571).
+2026-12-02 22:34:06,770 [INFO] [Banco] n01770393: 175 vetores phi -> gaussiana (posto 32, variância média por dimensão 3.6577).
+2026-12-02 22:34:06,786 [INFO] [Banco] n03124170: 230 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.1280).
+2026-12-02 22:34:06,801 [INFO] [Banco] n01514859: 181 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.4060).
+2026-12-02 22:34:06,817 [INFO] [Banco] n01443537: 184 vetores phi -> gaussiana (posto 32, variância média por dimensão 4.2359).
+2026-12-02 22:34:08,145 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 9 ===
+2026-12-02 22:34:08,146 [INFO]    Acurácia CIL ................   9.40%
+2026-12-02 22:34:08,146 [INFO]    Vazamento (Lambda) ..........  82.32%
+2026-12-02 22:34:08,146 [INFO]    Vazamento balanceado ........  85.10%
+2026-12-02 22:34:08,146 [INFO]    Erro dentro da task (E_WP) ..   8.28%
+2026-12-02 22:34:08,146 [INFO]    Parcela do erro por vazamento  90.86%
+2026-12-02 22:34:08,146 [INFO]    Acurácia com oráculo de task   44.23%
+2026-12-02 22:34:08,146 [INFO]    Teto de ganho ...............  34.83 p.p.
+2026-12-02 22:34:08,146 [INFO]    Índice de direção D .........  46.530
+2026-12-02 22:34:08,146 [INFO]    Spearman(L, j-i) recência ...   0.611
+2026-12-02 22:34:08,146 [INFO]    Spearman(L, S) semântica ....   0.102
+2026-12-02 22:34:08,147 [INFO]      parcial, controlando j-i ..   0.264
+2026-12-02 22:34:08,147 [INFO]    Vazamento após normalização .  80.50%
+2026-12-02 22:34:08,147 [INFO]    Parcela atribuível a escala .   2.21%
+2026-12-02 22:34:08,147 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:34:08,147 [INFO]      k = -9: 0.000
+2026-12-02 22:34:08,147 [INFO]      k = -8: 0.000
+2026-12-02 22:34:08,147 [INFO]      k = -7: 0.000
+2026-12-02 22:34:08,147 [INFO]      k = -6: 0.000
+2026-12-02 22:34:08,147 [INFO]      k = -5: 0.000
+2026-12-02 22:34:08,147 [INFO]      k = -4: 0.000
+2026-12-02 22:34:08,147 [INFO]      k = -3: 0.000
+2026-12-02 22:34:08,147 [INFO]      k = -2: 0.001
+2026-12-02 22:34:08,147 [INFO]      k = -1: 0.019
+2026-12-02 22:34:08,148 [INFO]      k = +1: 0.079
+2026-12-02 22:34:08,148 [INFO]      k = +2: 0.107
+2026-12-02 22:34:08,148 [INFO]      k = +3: 0.161
+2026-12-02 22:34:08,148 [INFO]      k = +4: 0.159
+2026-12-02 22:34:08,148 [INFO]      k = +5: 0.216
+2026-12-02 22:34:08,148 [INFO]      k = +6: 0.258
+2026-12-02 22:34:08,148 [INFO]      k = +7: 0.292
+2026-12-02 22:34:08,148 [INFO]      k = +8: 0.497
+2026-12-02 22:34:08,148 [INFO]      k = +9: 0.700
+2026-12-02 22:34:08,148 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:34:08,148 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.011 0.289 0.700
+2026-12-02 22:34:08,148 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.022 0.274 0.704
+2026-12-02 22:34:08,148 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.027 0.382 0.590
+2026-12-02 22:34:08,149 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.008 0.366 0.626
+2026-12-02 22:34:08,149 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.022 0.293 0.685
+2026-12-02 22:34:08,149 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.014 0.331 0.655
+2026-12-02 22:34:08,149 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.010 0.005 0.208 0.777
+2026-12-02 22:34:08,149 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.093 0.270 0.637
+2026-12-02 22:34:08,149 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.003 0.562 0.435
+2026-12-02 22:34:08,149 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.011 0.165 0.824
+2026-12-02 22:34:08,196 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 9 (notas padronizadas) ===
+2026-12-02 22:34:08,196 [INFO]    Acurácia CIL ................  12.83%
+2026-12-02 22:34:08,196 [INFO]    Vazamento (Lambda) ..........  80.50%
+2026-12-02 22:34:08,196 [INFO]    Vazamento balanceado ........  80.49%
+2026-12-02 22:34:08,196 [INFO]    Erro dentro da task (E_WP) ..   6.67%
+2026-12-02 22:34:08,196 [INFO]    Parcela do erro por vazamento  92.35%
+2026-12-02 22:34:08,197 [INFO]    Acurácia com oráculo de task   44.23%
+2026-12-02 22:34:08,197 [INFO]    Teto de ganho ...............  31.40 p.p.
+2026-12-02 22:34:08,197 [INFO]    Índice de direção D .........   1.003
+2026-12-02 22:34:08,197 [INFO]    Spearman(L, j-i) recência ...   0.090
+2026-12-02 22:34:08,197 [INFO]    Spearman(L, S) semântica ....  -0.021
+2026-12-02 22:34:08,197 [INFO]      parcial, controlando j-i ..  -0.005
+2026-12-02 22:34:08,197 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:34:08,197 [INFO]      k = -9: 0.052
+2026-12-02 22:34:08,197 [INFO]      k = -8: 0.047
+2026-12-02 22:34:08,197 [INFO]      k = -7: 0.053
+2026-12-02 22:34:08,197 [INFO]      k = -6: 0.070
+2026-12-02 22:34:08,197 [INFO]      k = -5: 0.107
+2026-12-02 22:34:08,198 [INFO]      k = -4: 0.105
+2026-12-02 22:34:08,198 [INFO]      k = -3: 0.095
+2026-12-02 22:34:08,198 [INFO]      k = -2: 0.098
+2026-12-02 22:34:08,198 [INFO]      k = -1: 0.090
+2026-12-02 22:34:08,198 [INFO]      k = +1: 0.092
+2026-12-02 22:34:08,198 [INFO]      k = +2: 0.095
+2026-12-02 22:34:08,198 [INFO]      k = +3: 0.104
+2026-12-02 22:34:08,198 [INFO]      k = +4: 0.100
+2026-12-02 22:34:08,198 [INFO]      k = +5: 0.070
+2026-12-02 22:34:08,198 [INFO]      k = +6: 0.075
+2026-12-02 22:34:08,198 [INFO]      k = +7: 0.084
+2026-12-02 22:34:08,198 [INFO]      k = +8: 0.084
+2026-12-02 22:34:08,198 [INFO]      k = +9: 0.055
+2026-12-02 22:34:08,199 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:34:08,199 [INFO]      0.149 0.042 0.087 0.085 0.218 0.089 0.040 0.122 0.113 0.055
+2026-12-02 22:34:08,199 [INFO]      0.048 0.184 0.084 0.090 0.224 0.110 0.044 0.082 0.078 0.056
+2026-12-02 22:34:08,199 [INFO]      0.041 0.033 0.165 0.104 0.263 0.108 0.041 0.067 0.127 0.051
+2026-12-02 22:34:08,199 [INFO]      0.045 0.038 0.072 0.232 0.289 0.079 0.038 0.074 0.083 0.051
+2026-12-02 22:34:08,199 [INFO]      0.043 0.048 0.083 0.095 0.345 0.083 0.050 0.090 0.097 0.065
+2026-12-02 22:34:08,199 [INFO]      0.046 0.058 0.088 0.126 0.246 0.176 0.038 0.057 0.107 0.060
+2026-12-02 22:34:08,199 [INFO]      0.041 0.040 0.076 0.107 0.249 0.100 0.163 0.077 0.074 0.074
+2026-12-02 22:34:08,199 [INFO]      0.031 0.043 0.092 0.142 0.245 0.103 0.031 0.184 0.074 0.057
+2026-12-02 22:34:08,199 [INFO]      0.048 0.047 0.086 0.130 0.225 0.081 0.052 0.078 0.215 0.037
+2026-12-02 22:34:08,199 [INFO]      0.052 0.047 0.080 0.109 0.230 0.086 0.051 0.096 0.111 0.138
+2026-12-02 22:34:09,103 [INFO] [Tarefa 9] Acurácia no teste acumulado após a tarefa: 9.40% (notas padronizadas: 12.83%)
+2026-12-02 22:34:16,297 [INFO] [Tarefa 9] Cabeça Mahalanobis: acurácia no teste acumulado 10.07% (padronizada: 11.57%)
+2026-12-02 22:34:16,297 [INFO] ============================================================
+2026-12-02 22:34:16,297 [INFO] === RESULTADO FINAL (10 Adapters + LVQ, score combinado) ===
+2026-12-02 22:34:17,246 [INFO]  > Acc tarefa 0 (n04266014, n02483362, n01498041, n02841315, n02325366, n03649909, n02129604, n07873807, n07695742, n07614500, n03494278, n07768694, n01531178, n02088466, n02966193, n01986214, n02480855, n01820546, n04146614, n02769748): 0.00%
+2026-12-02 22:34:17,323 [INFO]  > Acc tarefa 1 (n02165456, n02114367, n02808440, n02106166, n02423022, n02134084, n04487394, n07720875, n03594945, n01614925, n02233338, n02094433, n03930630, n01677366, n02279972, n07920052, n01806143, n07693725, n02980441, n02099601): 0.00%
+2026-12-02 22:34:17,393 [INFO]  > Acc tarefa 2 (n02190166, n02117135, n04409515, n02268443, n07718472, n02701002, n01694178, n01534433, n02906734, n02797295, n03452741, n02138441, n02098286, n02486410, n02749479, n02398521, n02356798, n04536866, n02130308, n02088238): 0.00%
+2026-12-02 22:34:17,460 [INFO]  > Acc tarefa 3 (n02106030, n03710193, n02510455, n02066245, n04086273, n03676483, n02106550, n02951358, n02607072, n02088094, n03272010, n09472597, n01774750, n02346627, n01630670, n04522168, n02077923, n01843383, n02009912, n02437616): 0.00%
+2026-12-02 22:34:17,530 [INFO]  > Acc tarefa 4 (n07749582, n01644373, n02793495, n02113023, n12267677, n02119022, n01847000, n04147183, n03345487, n02364673, n02071294, n04133789, n02099712, n02113624, n01910747, n07742313, n03888257, n02110958, n02410509, n02051845): 0.00%
+2026-12-02 22:34:17,606 [INFO]  > Acc tarefa 5 (n02091134, n02128757, n01784675, n02363005, n03467068, n02108915, n07753275, n04275548, n02219486, n01748264, n07753592, n01518878, n04118538, n02843684, n02106662, n03424325, n03498962, n02102318, n02391049, n04310018): 0.00%
+2026-12-02 22:34:17,678 [INFO]  > Acc tarefa 6 (n02112137, n02097298, n02085620, n01860187, n02108089, n01632777, n04254680, n02129165, n03775071, n02317335, n02395406, n04141076, n02112018, n02056570, n04325704, n04347754, n01494475, n04591713, n02480495, n02447366): 1.03%
+2026-12-02 22:34:17,754 [INFO]  > Acc tarefa 7 (n02883205, n01983481, n01944390, n02128385, n01855672, n07697313, n04192698, n02226429, n02007558, n09835506, n03372029, n02909870, n07714571, n02992529, n02655020, n02110185, n02092339, n03947888, n07697537, n07745940): 8.12%
+2026-12-02 22:34:17,847 [INFO]  > Acc tarefa 8 (n02939185, n01833805, n02206856, n04389033, n01616318, n03495258, n02096585, n02526121, n02814860, n07714990, n07880968, n03602883, n02110341, n02672831, n02802426, n02950826, n03773504, n04552348, n03481172, n02236044): 32.51%
+2026-12-02 22:34:17,950 [INFO]  > Acc tarefa 9 (n02481823, n02123045, n03630383, n02086240, n10565667, n02823750, n01882714, n02091032, n02109525, n04465501, n02113799, n02088364, n02948072, n01484850, n02445715, n07734744, n01770393, n03124170, n01514859, n01443537): 37.80%
+2026-12-02 22:34:17,950 [INFO]  > AAC (10 tarefas): 7.95%
+2026-12-02 22:34:17,950 [INFO]  > AAC incremental (média das acurácias após cada tarefa): 16.43%
+2026-12-02 22:34:18,827 [INFO]  > Acurácia final padronizada (10 tarefas): 12.97% | AAC incremental padronizada: 23.32% | por tarefa: [13.1, 16.6, 11.4, 17.0, 16.7, 11.1, 9.3, 10.6, 15.1, 8.9]
+2026-12-02 22:34:18,957 [INFO] === MÉTRICAS DE VAZAMENTO — final ===
+2026-12-02 22:34:18,958 [INFO]    Acurácia CIL ................   9.40%
+2026-12-02 22:34:18,958 [INFO]    Vazamento (Lambda) ..........  82.32%
+2026-12-02 22:34:18,958 [INFO]    Vazamento balanceado ........  85.10%
+2026-12-02 22:34:18,958 [INFO]    Erro dentro da task (E_WP) ..   8.28%
+2026-12-02 22:34:18,958 [INFO]    Parcela do erro por vazamento  90.86%
+2026-12-02 22:34:18,958 [INFO]    Acurácia com oráculo de task   44.23%
+2026-12-02 22:34:18,958 [INFO]    Teto de ganho ...............  34.83 p.p.
+2026-12-02 22:34:18,958 [INFO]    Índice de direção D .........  46.530
+2026-12-02 22:34:18,958 [INFO]    Spearman(L, j-i) recência ...   0.611
+2026-12-02 22:34:18,958 [INFO]    Spearman(L, S) semântica ....   0.102
+2026-12-02 22:34:18,958 [INFO]      parcial, controlando j-i ..   0.264
+2026-12-02 22:34:18,958 [INFO]    Vazamento após normalização .  80.50%
+2026-12-02 22:34:18,959 [INFO]    Parcela atribuível a escala .   2.21%
+2026-12-02 22:34:18,959 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:34:18,959 [INFO]      k = -9: 0.000
+2026-12-02 22:34:18,959 [INFO]      k = -8: 0.000
+2026-12-02 22:34:18,959 [INFO]      k = -7: 0.000
+2026-12-02 22:34:18,959 [INFO]      k = -6: 0.000
+2026-12-02 22:34:18,959 [INFO]      k = -5: 0.000
+2026-12-02 22:34:18,959 [INFO]      k = -4: 0.000
+2026-12-02 22:34:18,959 [INFO]      k = -3: 0.000
+2026-12-02 22:34:18,959 [INFO]      k = -2: 0.001
+2026-12-02 22:34:18,959 [INFO]      k = -1: 0.019
+2026-12-02 22:34:18,959 [INFO]      k = +1: 0.079
+2026-12-02 22:34:18,959 [INFO]      k = +2: 0.107
+2026-12-02 22:34:18,959 [INFO]      k = +3: 0.161
+2026-12-02 22:34:18,959 [INFO]      k = +4: 0.159
+2026-12-02 22:34:18,959 [INFO]      k = +5: 0.216
+2026-12-02 22:34:18,960 [INFO]      k = +6: 0.258
+2026-12-02 22:34:18,960 [INFO]      k = +7: 0.292
+2026-12-02 22:34:18,960 [INFO]      k = +8: 0.497
+2026-12-02 22:34:18,960 [INFO]      k = +9: 0.700
+2026-12-02 22:34:18,960 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.011 0.289 0.700
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.022 0.274 0.704
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.027 0.382 0.590
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.008 0.366 0.626
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.022 0.293 0.685
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.014 0.331 0.655
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.010 0.005 0.208 0.777
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.093 0.270 0.637
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.003 0.562 0.435
+2026-12-02 22:34:18,960 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.011 0.165 0.824
+2026-12-02 22:34:19,051 [INFO] === MÉTRICAS DE VAZAMENTO — final (notas padronizadas) ===
+2026-12-02 22:34:19,051 [INFO]    Acurácia CIL ................  12.83%
+2026-12-02 22:34:19,052 [INFO]    Vazamento (Lambda) ..........  80.50%
+2026-12-02 22:34:19,052 [INFO]    Vazamento balanceado ........  80.49%
+2026-12-02 22:34:19,052 [INFO]    Erro dentro da task (E_WP) ..   6.67%
+2026-12-02 22:34:19,052 [INFO]    Parcela do erro por vazamento  92.35%
+2026-12-02 22:34:19,052 [INFO]    Acurácia com oráculo de task   44.23%
+2026-12-02 22:34:19,052 [INFO]    Teto de ganho ...............  31.40 p.p.
+2026-12-02 22:34:19,052 [INFO]    Índice de direção D .........   1.003
+2026-12-02 22:34:19,052 [INFO]    Spearman(L, j-i) recência ...   0.090
+2026-12-02 22:34:19,052 [INFO]    Spearman(L, S) semântica ....  -0.021
+2026-12-02 22:34:19,052 [INFO]      parcial, controlando j-i ..  -0.005
+2026-12-02 22:34:19,052 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:34:19,052 [INFO]      k = -9: 0.052
+2026-12-02 22:34:19,052 [INFO]      k = -8: 0.047
+2026-12-02 22:34:19,052 [INFO]      k = -7: 0.053
+2026-12-02 22:34:19,052 [INFO]      k = -6: 0.070
+2026-12-02 22:34:19,053 [INFO]      k = -5: 0.107
+2026-12-02 22:34:19,053 [INFO]      k = -4: 0.105
+2026-12-02 22:34:19,053 [INFO]      k = -3: 0.095
+2026-12-02 22:34:19,053 [INFO]      k = -2: 0.098
+2026-12-02 22:34:19,053 [INFO]      k = -1: 0.090
+2026-12-02 22:34:19,053 [INFO]      k = +1: 0.092
+2026-12-02 22:34:19,053 [INFO]      k = +2: 0.095
+2026-12-02 22:34:19,053 [INFO]      k = +3: 0.104
+2026-12-02 22:34:19,053 [INFO]      k = +4: 0.100
+2026-12-02 22:34:19,061 [INFO]      k = +5: 0.070
+2026-12-02 22:34:19,062 [INFO]      k = +6: 0.075
+2026-12-02 22:34:19,062 [INFO]      k = +7: 0.084
+2026-12-02 22:34:19,062 [INFO]      k = +8: 0.084
+2026-12-02 22:34:19,062 [INFO]      k = +9: 0.055
+2026-12-02 22:34:19,062 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:34:19,062 [INFO]      0.149 0.042 0.087 0.085 0.218 0.089 0.040 0.122 0.113 0.055
+2026-12-02 22:34:19,062 [INFO]      0.048 0.184 0.084 0.090 0.224 0.110 0.044 0.082 0.078 0.056
+2026-12-02 22:34:19,062 [INFO]      0.041 0.033 0.165 0.104 0.263 0.108 0.041 0.067 0.127 0.051
+2026-12-02 22:34:19,062 [INFO]      0.045 0.038 0.072 0.232 0.289 0.079 0.038 0.074 0.083 0.051
+2026-12-02 22:34:19,062 [INFO]      0.043 0.048 0.083 0.095 0.345 0.083 0.050 0.090 0.097 0.065
+2026-12-02 22:34:19,062 [INFO]      0.046 0.058 0.088 0.126 0.246 0.176 0.038 0.057 0.107 0.060
+2026-12-02 22:34:19,062 [INFO]      0.041 0.040 0.076 0.107 0.249 0.100 0.163 0.077 0.074 0.074
+2026-12-02 22:34:19,062 [INFO]      0.031 0.043 0.092 0.142 0.245 0.103 0.031 0.184 0.074 0.057
+2026-12-02 22:34:19,062 [INFO]      0.048 0.047 0.086 0.130 0.225 0.081 0.052 0.078 0.215 0.037
+2026-12-02 22:34:19,062 [INFO]      0.052 0.047 0.080 0.109 0.230 0.086 0.051 0.096 0.111 0.138
+2026-12-02 22:34:19,256 [INFO] === MÉTRICAS DE VAZAMENTO — final — cabeça Mahalanobis ===
+2026-12-02 22:34:19,257 [INFO]    Acurácia CIL ................  10.07%
+2026-12-02 22:34:19,257 [INFO]    Vazamento (Lambda) ..........  81.87%
+2026-12-02 22:34:19,257 [INFO]    Vazamento balanceado ........  84.64%
+2026-12-02 22:34:19,257 [INFO]    Erro dentro da task (E_WP) ..   8.07%
+2026-12-02 22:34:19,257 [INFO]    Parcela do erro por vazamento  91.03%
+2026-12-02 22:34:19,257 [INFO]    Acurácia com oráculo de task   46.25%
+2026-12-02 22:34:19,257 [INFO]    Teto de ganho ...............  36.18 p.p.
+2026-12-02 22:34:19,257 [INFO]    Índice de direção D .........  44.233
+2026-12-02 22:34:19,257 [INFO]    Spearman(L, j-i) recência ...   0.622
+2026-12-02 22:34:19,257 [INFO]    Spearman(L, S) semântica ....   0.104
+2026-12-02 22:34:19,258 [INFO]      parcial, controlando j-i ..   0.273
+2026-12-02 22:34:19,258 [INFO]    Vazamento após normalização .  82.35%
+2026-12-02 22:34:19,258 [INFO]    Parcela atribuível a escala .  -0.59%
+2026-12-02 22:34:19,258 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:34:19,258 [INFO]      k = -9: 0.000
+2026-12-02 22:34:19,258 [INFO]      k = -8: 0.000
+2026-12-02 22:34:19,258 [INFO]      k = -7: 0.000
+2026-12-02 22:34:19,258 [INFO]      k = -6: 0.000
+2026-12-02 22:34:19,258 [INFO]      k = -5: 0.000
+2026-12-02 22:34:19,258 [INFO]      k = -4: 0.000
+2026-12-02 22:34:19,258 [INFO]      k = -3: 0.000
+2026-12-02 22:34:19,258 [INFO]      k = -2: 0.002
+2026-12-02 22:34:19,258 [INFO]      k = -1: 0.019
+2026-12-02 22:34:19,258 [INFO]      k = +1: 0.075
+2026-12-02 22:34:19,259 [INFO]      k = +2: 0.109
+2026-12-02 22:34:19,259 [INFO]      k = +3: 0.158
+2026-12-02 22:34:19,259 [INFO]      k = +4: 0.155
+2026-12-02 22:34:19,259 [INFO]      k = +5: 0.202
+2026-12-02 22:34:19,259 [INFO]      k = +6: 0.258
+2026-12-02 22:34:19,259 [INFO]      k = +7: 0.340
+2026-12-02 22:34:19,259 [INFO]      k = +8: 0.465
+2026-12-02 22:34:19,259 [INFO]      k = +9: 0.700
+2026-12-02 22:34:19,259 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:34:19,259 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.022 0.278 0.700
+2026-12-02 22:34:19,259 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.032 0.316 0.652
+2026-12-02 22:34:19,259 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.020 0.298 0.682
+2026-12-02 22:34:19,259 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.002 0.013 0.283 0.702
+2026-12-02 22:34:19,260 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.030 0.263 0.707
+2026-12-02 22:34:19,260 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.025 0.319 0.656
+2026-12-02 22:34:19,260 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.034 0.021 0.189 0.756
+2026-12-02 22:34:19,260 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.132 0.210 0.658
+2026-12-02 22:34:19,260 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.016 0.540 0.443
+2026-12-02 22:34:19,260 [INFO]      0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.016 0.155 0.829
+2026-12-02 22:34:19,311 [INFO] === MÉTRICAS DE VAZAMENTO — final — cabeça Mahalanobis (notas padronizadas) ===
+2026-12-02 22:34:19,312 [INFO]    Acurácia CIL ................  11.57%
+2026-12-02 22:34:19,312 [INFO]    Vazamento (Lambda) ..........  82.35%
+2026-12-02 22:34:19,312 [INFO]    Vazamento balanceado ........  82.34%
+2026-12-02 22:34:19,312 [INFO]    Erro dentro da task (E_WP) ..   6.08%
+2026-12-02 22:34:19,312 [INFO]    Parcela do erro por vazamento  93.12%
+2026-12-02 22:34:19,312 [INFO]    Acurácia com oráculo de task   46.25%
+2026-12-02 22:34:19,312 [INFO]    Teto de ganho ...............  34.68 p.p.
+2026-12-02 22:34:19,312 [INFO]    Índice de direção D .........   1.014
+2026-12-02 22:34:19,313 [INFO]    Spearman(L, j-i) recência ...   0.214
+2026-12-02 22:34:19,313 [INFO]    Spearman(L, S) semântica ....   0.021
+2026-12-02 22:34:19,313 [INFO]      parcial, controlando j-i ..   0.060
+2026-12-02 22:34:19,313 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-02 22:34:19,313 [INFO]      k = -9: 0.003
+2026-12-02 22:34:19,313 [INFO]      k = -8: 0.012
+2026-12-02 22:34:19,313 [INFO]      k = -7: 0.015
+2026-12-02 22:34:19,313 [INFO]      k = -6: 0.026
+2026-12-02 22:34:19,313 [INFO]      k = -5: 0.159
+2026-12-02 22:34:19,313 [INFO]      k = -4: 0.121
+2026-12-02 22:34:19,313 [INFO]      k = -3: 0.110
+2026-12-02 22:34:19,313 [INFO]      k = -2: 0.101
+2026-12-02 22:34:19,314 [INFO]      k = -1: 0.089
+2026-12-02 22:34:19,314 [INFO]      k = +1: 0.096
+2026-12-02 22:34:19,314 [INFO]      k = +2: 0.114
+2026-12-02 22:34:19,314 [INFO]      k = +3: 0.120
+2026-12-02 22:34:19,314 [INFO]      k = +4: 0.129
+2026-12-02 22:34:19,314 [INFO]      k = +5: 0.029
+2026-12-02 22:34:19,314 [INFO]      k = +6: 0.041
+2026-12-02 22:34:19,314 [INFO]      k = +7: 0.064
+2026-12-02 22:34:19,314 [INFO]      k = +8: 0.068
+2026-12-02 22:34:19,314 [INFO]      k = +9: 0.122
+2026-12-02 22:34:19,314 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-02 22:34:19,314 [INFO]      0.047 0.015 0.024 0.078 0.631 0.005 0.005 0.035 0.038 0.122
+2026-12-02 22:34:19,314 [INFO]      0.008 0.140 0.030 0.088 0.546 0.002 0.010 0.022 0.056 0.098
+2026-12-02 22:34:19,314 [INFO]      0.004 0.008 0.090 0.096 0.629 0.000 0.004 0.020 0.047 0.102
+2026-12-02 22:34:19,315 [INFO]      0.009 0.015 0.015 0.257 0.564 0.000 0.004 0.021 0.026 0.089
+2026-12-02 22:34:19,315 [INFO]      0.002 0.020 0.015 0.048 0.773 0.000 0.005 0.018 0.037 0.082
+2026-12-02 22:34:19,315 [INFO]      0.003 0.011 0.025 0.100 0.667 0.017 0.009 0.013 0.077 0.077
+2026-12-02 22:34:19,315 [INFO]      0.000 0.017 0.019 0.101 0.653 0.000 0.040 0.019 0.033 0.119
+2026-12-02 22:34:19,315 [INFO]      0.003 0.025 0.026 0.104 0.605 0.002 0.003 0.081 0.028 0.124
+2026-12-02 22:34:19,315 [INFO]      0.001 0.011 0.023 0.125 0.590 0.003 0.001 0.023 0.122 0.100
+2026-12-02 22:34:19,315 [INFO]      0.003 0.023 0.031 0.056 0.626 0.000 0.010 0.020 0.032 0.199
+2026-12-02 22:34:19,316 [INFO]  > [Cabeça Mahalanobis] acurácia final 10.07% | padronizada 11.57% | DE 5.2119070515961745 | 71s
+2026-12-02 22:34:19,317 [INFO]  > [Fase B] DE = 4.75226223955396 | esquecimento médio = 38.95684449177441 (padronizado: 12.19148225232664) | memória do banco por classe = 66.1 KB
+2026-12-02 22:34:19,654 [INFO]  [Checkpoint] /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/checkpoints/checkpoint_baseline_cenario2_imagenet_r_inc20_resnet_seed2001_20261202_222429.pt
+2026-12-02 22:34:19,790 [INFO]  [JSON] /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/results/results_baseline_cenario2_imagenet_r_inc20_resnet_seed2001_20261202_222429.json

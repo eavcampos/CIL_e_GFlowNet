@@ -1,0 +1,730 @@
+{
+    "estrategia": "nova_estrategia_2",
+    "id_execucao": "gauss_ca_cenario8_vtab_inc10_vit_seed2001_20261202_195159",
+    "nome_config": "gauss_ca_cenario8_vtab_inc10_vit",
+    "arquivo_config": "/home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/config_gauss_ca.json",
+    "configuracao_efetiva": {
+        "seed": 2001,
+        "dataset": "vtab",
+        "num_tasks": 5,
+        "classes_por_tarefa": 10,
+        "classificador": "gauss_ca",
+        "backbone": "vit_b16_in21k",
+        "transformacao": "pilot",
+        "embedding_dim": 768,
+        "perfil": "cenario8_vtab_inc10_vit",
+        "fecam": null,
+        "gauss_ca": {
+            "epocas": 5,
+            "amostras_por_classe": 256,
+            "lr": 0.01,
+            "momentum": 0.9,
+            "lote": 48,
+            "escala": 16.0,
+            "relu": false
+        },
+        "pseudo_negativos": {
+            "modo": "nenhum",
+            "nota_modo": "'nenhum' reproduz a Nova Estratégia 1 (linha de base); 'gauss' = sorteio direto das gaussianas; 'is' = amostragem por importância focada onde há vazamento (recomendado começar por aqui); 'gfn' = GFlowNet híbrida com buffer do 'is' (só se o ESS do 'is' ficar muito baixo).",
+            "por_lote": 48,
+            "nota_por_lote": "Pseudo-negativos somados a cada lote real (default = batch_size).",
+            "lambda_pn": 0.5,
+            "nota_lambda_pn": "Peso da CE dos pseudo-negativos na perda total.",
+            "beta": 5.0,
+            "nota_beta": "Usado em 'is' e 'gfn'. Peso exp(beta * margem), margem = melhor score de classe nova - score da própria classe antiga (scores em [-1, 1]). beta = 0 equivale a 'gauss'; beta grande concentra tudo no pior ponto e derruba o ESS.",
+            "n_proposta": 4096,
+            "rank_cov": 32,
+            "encolhimento": 0.001,
+            "relu": false,
+            "nota_relu": "phi da ResNet-18 sai de ReLU + avgpool (não negativo); a gaussiana não é. relu=true aplica ReLU aos phi sintéticos antes de usá-los.",
+            "gfn": {
+                "passos": 4,
+                "oculta": 256,
+                "lr": 0.001,
+                "lr_logZ": 0.1,
+                "lote": 128,
+                "atualizacoes_por_lote": 1,
+                "fracao_buffer": 0.25,
+                "exploracao": 1.3
+            },
+            "nota_teste_rapido": "Para um primeiro teste de execução: treino.epochs_por_tarefa = 2 (mantendo 5 x 20). Isso já exercita todas as fronteiras, o banco com 80 classes e os gráficos de 100 classes.",
+            "nota_n_proposta": "Propostas da amostragem por importância por lote. Com até 80 classes antigas (tarefa 4), 4096 dá ~50 propostas por classe antiga; com 1024 seriam ~13, e o ESS ficaria instável.",
+            "margem_padronizada": false
+        }
+    },
+    "ambiente": {
+        "torch": "2.4.0",
+        "timm": "1.0.27",
+        "gpu": "NVIDIA RTX A6000"
+    },
+    "particao_tarefas": {
+        "classes_originais_por_tarefa": [
+            [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+            ],
+            [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+            ],
+            [
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+            ],
+            [
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39
+            ],
+            [
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49
+            ]
+        ],
+        "nomes_por_tarefa": [
+            [
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19"
+            ],
+            [
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29"
+            ],
+            [
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39"
+            ],
+            [
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49"
+            ],
+            [
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56",
+                "57",
+                "58",
+                "59"
+            ]
+        ]
+    },
+    "tarefas": {
+        "0": {
+            "classes": [
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19"
+            ],
+            "perda_realinhamento_por_epoca": [
+                0.5150173818692565,
+                0.4780598126351833,
+                0.4900151461362839,
+                0.4919963017106056,
+                0.5029670376330614
+            ],
+            "tempo_treino_s": 1.214853286743164
+        },
+        "1": {
+            "classes": [
+                "20",
+                "21",
+                "22",
+                "23",
+                "24",
+                "25",
+                "26",
+                "27",
+                "28",
+                "29"
+            ],
+            "perda_realinhamento_por_epoca": [
+                0.4445722196251154,
+                0.4520348773803562,
+                0.4449825427960604,
+                0.4479848513379693,
+                0.44556669481098654
+            ],
+            "tempo_treino_s": 1.1665737628936768
+        },
+        "2": {
+            "classes": [
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39"
+            ],
+            "perda_realinhamento_por_epoca": [
+                0.3976325345225632,
+                0.39683720329776406,
+                0.3833860080689192,
+                0.37917002765461805,
+                0.3804314118809998
+            ],
+            "tempo_treino_s": 1.6425294876098633
+        },
+        "3": {
+            "classes": [
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49"
+            ],
+            "perda_realinhamento_por_epoca": [
+                0.48622449587564914,
+                0.47965842492412775,
+                0.48601255053654313,
+                0.47310429108329116,
+                0.4798248785547912
+            ],
+            "tempo_treino_s": 2.0723252296447754
+        },
+        "4": {
+            "classes": [
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56",
+                "57",
+                "58",
+                "59"
+            ],
+            "perda_realinhamento_por_epoca": [
+                0.3898604095168412,
+                0.38948087610304355,
+                0.3832416094653308,
+                0.3931227517873049,
+                0.3872761249914765
+            ],
+            "tempo_treino_s": 2.7176084518432617
+        }
+    },
+    "acc_apos_tarefa": [
+        87.6,
+        86.21428571428571,
+        89.22431865828092,
+        82.85163776493256,
+        84.53416869706463
+    ],
+    "acc_por_tarefa_apos_tarefa": [
+        [
+            87.6
+        ],
+        [
+            87.8,
+            82.25
+        ],
+        [
+            87.8,
+            81.0,
+            94.01015228426395
+        ],
+        [
+            87.8,
+            80.75,
+            94.01015228426395,
+            80.05555555555556
+        ],
+        [
+            88.0,
+            80.25,
+            94.01015228426395,
+            80.12962962962963,
+            99.76019184652279
+        ]
+    ],
+    "metricas_vazamento_por_fronteira": {
+        "1": {
+            "acc": 0.8621428571428571,
+            "vazamento": 0.016428571428571428,
+            "vazamento_balanceado": 0.028000000000000025,
+            "erro_dentro_da_tarefa": 0.12142857142857143,
+            "parcela_do_erro_por_vazamento": 0.1191709844559585,
+            "acc_oraculo_tarefa": 0.8707142857142857,
+            "teto_de_ganho": 0.008571428571428563,
+            "matriz_L": [
+                [
+                    0.999,
+                    0.001
+                ],
+                [
+                    0.055,
+                    0.945
+                ]
+            ],
+            "contagens": [
+                [
+                    999,
+                    1
+                ],
+                [
+                    22,
+                    378
+                ]
+            ],
+            "indice_direcao": 0.01818181818181818,
+            "perfil_deslocamento": {
+                "-1": 0.055,
+                "1": 0.001
+            },
+            "spearman_recencia": -0.9999999999999999,
+            "spearman_semantica": -0.9999999999999999,
+            "spearman_semantica_parcial": -0.9999999999999999,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        },
+        "2": {
+            "acc": 0.8922431865828092,
+            "vazamento": 0.0129979035639413,
+            "vazamento_balanceado": 0.02533333333333332,
+            "erro_dentro_da_tarefa": 0.09475890985324947,
+            "parcela_do_erro_por_vazamento": 0.1206225680933852,
+            "acc_oraculo_tarefa": 0.89937106918239,
+            "teto_de_ganho": 0.007127882599580748,
+            "matriz_L": [
+                [
+                    0.999,
+                    0.001,
+                    0.0
+                ],
+                [
+                    0.0525,
+                    0.925,
+                    0.0225
+                ],
+                [
+                    0.0,
+                    0.0,
+                    1.0
+                ]
+            ],
+            "contagens": [
+                [
+                    999,
+                    1,
+                    0
+                ],
+                [
+                    21,
+                    370,
+                    9
+                ],
+                [
+                    0,
+                    0,
+                    985
+                ]
+            ],
+            "indice_direcao": 0.44761904761904764,
+            "perfil_deslocamento": {
+                "-2": 0.0,
+                "-1": 0.02625,
+                "1": 0.01175,
+                "2": 0.0
+            },
+            "spearman_recencia": 0.06253053994807224,
+            "spearman_semantica": 0.3946648814672956,
+            "spearman_semantica_parcial": 0.4463088844523658,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        },
+        "3": {
+            "acc": 0.8285163776493256,
+            "vazamento": 0.006936416184971098,
+            "vazamento_balanceado": 0.02530555555555558,
+            "erro_dentro_da_tarefa": 0.16454720616570329,
+            "parcela_do_erro_por_vazamento": 0.04044943820224719,
+            "acc_oraculo_tarefa": 0.8323699421965318,
+            "teto_de_ganho": 0.003853564547206201,
+            "matriz_L": [
+                [
+                    0.996,
+                    0.001,
+                    0.0,
+                    0.003
+                ],
+                [
+                    0.045,
+                    0.905,
+                    0.02,
+                    0.03
+                ],
+                [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                [
+                    0.0022222222222222222,
+                    0.0,
+                    0.0,
+                    0.9977777777777778
+                ]
+            ],
+            "contagens": [
+                [
+                    996,
+                    1,
+                    0,
+                    3
+                ],
+                [
+                    18,
+                    362,
+                    8,
+                    12
+                ],
+                [
+                    0,
+                    0,
+                    985,
+                    0
+                ],
+                [
+                    12,
+                    0,
+                    0,
+                    5388
+                ]
+            ],
+            "indice_direcao": 1.143529411764706,
+            "perfil_deslocamento": {
+                "-3": 0.0022222222222222222,
+                "-2": 0.0,
+                "-1": 0.015,
+                "1": 0.007,
+                "2": 0.015,
+                "3": 0.003
+            },
+            "spearman_recencia": 0.286850459466592,
+            "spearman_semantica": 0.38069773632727405,
+            "spearman_semantica_parcial": 0.41743970731591,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        },
+        "4": {
+            "acc": 0.8453416869706463,
+            "vazamento": 0.0064972734655992575,
+            "vazamento_balanceado": 0.0212444444444444,
+            "erro_dentro_da_tarefa": 0.1481610395637545,
+            "parcela_do_erro_por_vazamento": 0.04201050262565642,
+            "acc_oraculo_tarefa": 0.8491704374057315,
+            "teto_de_ganho": 0.0038287504350852375,
+            "matriz_L": [
+                [
+                    0.996,
+                    0.001,
+                    0.0,
+                    0.003,
+                    0.0
+                ],
+                [
+                    0.045,
+                    0.9,
+                    0.0175,
+                    0.025,
+                    0.0125
+                ],
+                [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0022222222222222222,
+                    0.0,
+                    0.0,
+                    0.9977777777777778,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ]
+            ],
+            "contagens": [
+                [
+                    996,
+                    1,
+                    0,
+                    3,
+                    0
+                ],
+                [
+                    18,
+                    360,
+                    7,
+                    10,
+                    5
+                ],
+                [
+                    0,
+                    0,
+                    985,
+                    0,
+                    0
+                ],
+                [
+                    12,
+                    0,
+                    0,
+                    5388,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    834
+                ]
+            ],
+            "indice_direcao": 1.2494117647058827,
+            "perfil_deslocamento": {
+                "-4": 0.0,
+                "-3": 0.0011111111111111111,
+                "-2": 0.0,
+                "-1": 0.01125,
+                "1": 0.004625000000000001,
+                "2": 0.008333333333333333,
+                "3": 0.00775,
+                "4": 0.0
+            },
+            "spearman_recencia": 0.29269385478040766,
+            "spearman_semantica": 0.35113060790710404,
+            "spearman_semantica_parcial": 0.4042338616692827,
+            "vazamento_apos_normalizacao": null,
+            "parcela_atribuivel_a_escala": null
+        }
+    },
+    "resultado_final": {
+        "acc_por_tarefa": [
+            88.0,
+            80.25,
+            94.01015228426395,
+            80.12962962962963,
+            99.76019184652279
+        ],
+        "aac": 88.42999475208327,
+        "aac_incremental": 86.08488216691276
+    },
+    "metricas_vazamento_final": {
+        "acc": 0.8453416869706463,
+        "vazamento": 0.0064972734655992575,
+        "vazamento_balanceado": 0.0212444444444444,
+        "erro_dentro_da_tarefa": 0.1481610395637545,
+        "parcela_do_erro_por_vazamento": 0.04201050262565642,
+        "acc_oraculo_tarefa": 0.8491704374057315,
+        "teto_de_ganho": 0.0038287504350852375,
+        "matriz_L": [
+            [
+                0.996,
+                0.001,
+                0.0,
+                0.003,
+                0.0
+            ],
+            [
+                0.045,
+                0.9,
+                0.0175,
+                0.025,
+                0.0125
+            ],
+            [
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0022222222222222222,
+                0.0,
+                0.0,
+                0.9977777777777778,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ]
+        ],
+        "contagens": [
+            [
+                996,
+                1,
+                0,
+                3,
+                0
+            ],
+            [
+                18,
+                360,
+                7,
+                10,
+                5
+            ],
+            [
+                0,
+                0,
+                985,
+                0,
+                0
+            ],
+            [
+                12,
+                0,
+                0,
+                5388,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                834
+            ]
+        ],
+        "indice_direcao": 1.2494117647058827,
+        "perfil_deslocamento": {
+            "-4": 0.0,
+            "-3": 0.0011111111111111111,
+            "-2": 0.0,
+            "-1": 0.01125,
+            "1": 0.004625000000000001,
+            "2": 0.008333333333333333,
+            "3": 0.00775,
+            "4": 0.0
+        },
+        "spearman_recencia": 0.29269385478040766,
+        "spearman_semantica": 0.35113060790710404,
+        "spearman_semantica_parcial": 0.4042338616692827,
+        "vazamento_apos_normalizacao": null,
+        "parcela_atribuivel_a_escala": null
+    },
+    "metricas_vazamento_final_padronizada": null,
+    "versao_principal": "original",
+    "esquecimento_medio": 0.5,
+    "memoria": {
+        "bytes_por_classe": 72343.52,
+        "descricao": "banco de gaussianas + um vetor do classificador por classe"
+    },
+    "tempos": {
+        "cache_phi_s": 0.011832475662231445,
+        "treino_por_tarefa_s": [
+            1.214853286743164,
+            1.1665737628936768,
+            1.6425294876098633,
+            2.0723252296447754,
+            2.7176084518432617
+        ],
+        "total_s": 11.868884563446045
+    }
+}

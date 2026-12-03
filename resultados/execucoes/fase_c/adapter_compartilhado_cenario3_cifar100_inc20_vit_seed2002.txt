@@ -1,0 +1,565 @@
+2026-12-01 08:09:09,548 [INFO] [Reprodutibilidade] Seed=2002 (random, numpy, torch, cudnn determinístico). Esta mesma seed também controla o sorteio das classes por tarefa.
+2026-12-01 08:09:09,548 [INFO] [Configuração] dataset=cifar100 | num_tasks=auto | classes_por_tarefa=20 | batch_size=48 | otimizador=SGD | device=cuda:0 | pseudo_negativos=nenhum
+2026-12-01 08:09:09,548 [INFO] === [Nova Estratégia 2] Generalização da Estratégia 26 — auto tarefas x 20 classes, dataset=cifar100, seed=2002 ===
+2026-12-01 08:09:11,075 [INFO] [Dataset] cifar100 carregado — 100 classes, 50000 imagens de treino, 10000 imagens de teste, entrada Resize(256, bicúbica) + CenterCrop(224), sem normalização (transformação do PILOT).
+2026-12-01 08:09:11,075 [INFO] [Tarefas] num_tasks automático: 100 classes / 20 = 5 tarefas
+2026-12-01 08:09:11,076 [INFO] [Partição de tarefas] Tarefa 0: classes originais [93, 21, 91, 23, 71, 62, 3, 10, 68, 60, 76, 50, 42, 53, 34, 14, 33, 78, 83, 35] -> ['turtle', 'chimpanzee', 'trout', 'cloud', 'sea', 'poppy', 'bear', 'bowl', 'road', 'plain', 'skyscraper', 'mouse', 'leopard', 'orange', 'fox', 'butterfly', 'forest', 'snake', 'sweet_pepper', 'girl']
+2026-12-01 08:09:11,076 [INFO] [Partição de tarefas] Tarefa 1: classes originais [99, 77, 90, 58, 48, 80, 85, 95, 17, 36, 40, 89, 82, 11, 65, 19, 52, 98, 0, 12] -> ['worm', 'snail', 'train', 'pickup_truck', 'motorcycle', 'squirrel', 'tank', 'whale', 'castle', 'hamster', 'lamp', 'tractor', 'sunflower', 'boy', 'rabbit', 'cattle', 'oak_tree', 'woman', 'apple', 'bridge']
+2026-12-01 08:09:11,076 [INFO] [Partição de tarefas] Tarefa 2: classes originais [51, 20, 94, 97, 86, 6, 27, 30, 55, 5, 24, 28, 84, 47, 16, 49, 29, 38, 92, 43] -> ['mushroom', 'chair', 'wardrobe', 'wolf', 'telephone', 'bee', 'crocodile', 'dolphin', 'otter', 'bed', 'cockroach', 'cup', 'table', 'maple_tree', 'can', 'mountain', 'dinosaur', 'kangaroo', 'tulip', 'lion']
+2026-12-01 08:09:11,076 [INFO] [Partição de tarefas] Tarefa 3: classes originais [54, 61, 64, 15, 96, 31, 88, 74, 2, 32, 63, 39, 66, 26, 41, 72, 46, 1, 67, 37] -> ['orchid', 'plate', 'possum', 'camel', 'willow_tree', 'elephant', 'tiger', 'shrew', 'baby', 'flatfish', 'porcupine', 'keyboard', 'raccoon', 'crab', 'lawn_mower', 'seal', 'man', 'aquarium_fish', 'ray', 'house']
+2026-12-01 08:09:11,076 [INFO] [Partição de tarefas] Tarefa 4: classes originais [45, 9, 70, 69, 7, 22, 59, 75, 57, 79, 25, 4, 87, 13, 56, 44, 73, 8, 18, 81] -> ['lobster', 'bottle', 'rose', 'rocket', 'beetle', 'clock', 'pine_tree', 'skunk', 'pear', 'spider', 'couch', 'beaver', 'television', 'bus', 'palm_tree', 'lizard', 'shark', 'bicycle', 'caterpillar', 'streetcar']
+2026-12-01 08:09:12,778 [INFO] Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg_in21k)
+2026-12-01 08:09:13,103 [INFO] HTTP Request: HEAD https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-01 08:09:13,104 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-01 08:09:13,105 [INFO] [timm/vit_base_patch16_224.augreg_in21k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-12-01 08:09:13,174 [INFO] [Backbone] ViT-B/16 ImageNet-21k (vit_base_patch16_224.augreg_in21k, timm 1.0.27), congelado; dimensão de saída 768.
+/home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/cil_nova_estrategia_2.py:585: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  dados = torch.load(caminho, map_location="cpu")
+2026-12-01 08:09:13,757 [INFO] [Cache phi] lido de /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/cache_phi/cifar100_vit_b16_in21k_49b79404e7.pt
+2026-12-01 08:09:13,789 [INFO] [Cache phi] ATIVO: os Adapters treinam sobre phi pré-calculado.
+2026-12-01 08:09:14,026 [INFO] [Mapa LVQ] Grade hexagonal 20x80=1600 unidades (5 blocos de linha x 20 blocos de coluna, 16 unidades/classe).
+2026-12-01 08:09:14,056 [INFO] [Estratégia 2] Pseudo-negativos: modo=nenhum ("nenhum" reproduz a Nova Estratégia 1).
+2026-12-01 08:09:14,351 [INFO] [Tarefa 0] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-01 08:09:14,351 [INFO] [Tarefa 0] Snapshots de θ_init (Adapter_0 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-01 08:09:14,358 [INFO] === Tarefa 0 (turtle, chimpanzee, trout, cloud, sea, poppy, bear, bowl, road, plain, skyscraper, mouse, leopard, orange, fox, butterfly, forest, snake, sweet_pepper, girl): treinando Adapter_0 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-01 08:09:23,140 [INFO]    [Tarefa 0] Época [10/100] -> CE:0.1367 | L_LVQ:0.0000 | Acc treino: 96.26% | AAC acumulado: 95.00% | turtle: 97.00% | chimpanzee: 98.00% | trout: 97.00% | cloud: 85.00% | sea: 94.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 97.00% | plain: 87.00% | skyscraper: 96.00% | mouse: 98.00% | leopard: 90.00% | orange: 100.00% | fox: 89.00% | butterfly: 95.00% | forest: 90.00% | snake: 99.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:09:32,681 [INFO]    [Tarefa 0] Época [20/100] -> CE:0.0620 | L_LVQ:0.0000 | Acc treino: 98.76% | AAC acumulado: 95.55% | turtle: 97.00% | chimpanzee: 99.00% | trout: 97.00% | cloud: 90.00% | sea: 93.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 97.00% | plain: 91.00% | skyscraper: 97.00% | mouse: 98.00% | leopard: 89.00% | orange: 100.00% | fox: 92.00% | butterfly: 94.00% | forest: 90.00% | snake: 98.00% | sweet_pepper: 99.00% | girl: 100.00%
+2026-12-01 08:09:41,255 [INFO]    [Tarefa 0] Época [30/100] -> CE:0.0352 | L_LVQ:0.0000 | Acc treino: 99.38% | AAC acumulado: 95.40% | turtle: 99.00% | chimpanzee: 99.00% | trout: 98.00% | cloud: 84.00% | sea: 92.00% | poppy: 97.00% | bear: 94.00% | bowl: 98.00% | road: 97.00% | plain: 92.00% | skyscraper: 97.00% | mouse: 98.00% | leopard: 90.00% | orange: 100.00% | fox: 91.00% | butterfly: 94.00% | forest: 92.00% | snake: 98.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:09:50,184 [INFO]    [Tarefa 0] Época [40/100] -> CE:0.0223 | L_LVQ:0.0000 | Acc treino: 99.74% | AAC acumulado: 95.60% | turtle: 99.00% | chimpanzee: 98.00% | trout: 99.00% | cloud: 85.00% | sea: 97.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 96.00% | plain: 90.00% | skyscraper: 97.00% | mouse: 97.00% | leopard: 90.00% | orange: 100.00% | fox: 92.00% | butterfly: 95.00% | forest: 91.00% | snake: 98.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:09:59,452 [INFO]    [Tarefa 0] Época [50/100] -> CE:0.0147 | L_LVQ:0.0000 | Acc treino: 99.90% | AAC acumulado: 95.15% | turtle: 99.00% | chimpanzee: 98.00% | trout: 99.00% | cloud: 90.00% | sea: 89.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 96.00% | plain: 89.00% | skyscraper: 97.00% | mouse: 96.00% | leopard: 90.00% | orange: 100.00% | fox: 93.00% | butterfly: 93.00% | forest: 91.00% | snake: 95.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:10:08,652 [INFO]    [Tarefa 0] Época [60/100] -> CE:0.0107 | L_LVQ:0.0000 | Acc treino: 99.98% | AAC acumulado: 95.30% | turtle: 99.00% | chimpanzee: 98.00% | trout: 99.00% | cloud: 86.00% | sea: 93.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 97.00% | plain: 90.00% | skyscraper: 97.00% | mouse: 96.00% | leopard: 90.00% | orange: 100.00% | fox: 93.00% | butterfly: 94.00% | forest: 90.00% | snake: 96.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:10:16,653 [INFO]    [Tarefa 0] Época [70/100] -> CE:0.0086 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 95.35% | turtle: 99.00% | chimpanzee: 98.00% | trout: 99.00% | cloud: 86.00% | sea: 93.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 97.00% | plain: 90.00% | skyscraper: 97.00% | mouse: 96.00% | leopard: 90.00% | orange: 100.00% | fox: 94.00% | butterfly: 94.00% | forest: 90.00% | snake: 96.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:10:25,626 [INFO]    [Tarefa 0] Época [80/100] -> CE:0.0074 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 95.05% | turtle: 99.00% | chimpanzee: 98.00% | trout: 98.00% | cloud: 82.00% | sea: 94.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 97.00% | plain: 90.00% | skyscraper: 97.00% | mouse: 96.00% | leopard: 90.00% | orange: 100.00% | fox: 92.00% | butterfly: 94.00% | forest: 90.00% | snake: 96.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:10:34,678 [INFO]    [Tarefa 0] Época [90/100] -> CE:0.0065 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 95.35% | turtle: 99.00% | chimpanzee: 98.00% | trout: 99.00% | cloud: 85.00% | sea: 94.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 97.00% | plain: 90.00% | skyscraper: 97.00% | mouse: 96.00% | leopard: 90.00% | orange: 100.00% | fox: 94.00% | butterfly: 94.00% | forest: 90.00% | snake: 96.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:10:42,416 [INFO]    [Tarefa 0] Época [100/100] -> CE:0.0060 | L_LVQ:0.0000 | Acc treino: 100.00% | AAC acumulado: 95.30% | turtle: 99.00% | chimpanzee: 98.00% | trout: 99.00% | cloud: 84.00% | sea: 94.00% | poppy: 97.00% | bear: 95.00% | bowl: 98.00% | road: 97.00% | plain: 91.00% | skyscraper: 97.00% | mouse: 96.00% | leopard: 90.00% | orange: 100.00% | fox: 93.00% | butterfly: 94.00% | forest: 90.00% | snake: 96.00% | sweet_pepper: 98.00% | girl: 100.00%
+2026-12-01 08:10:42,425 [INFO] [Tarefa 0] Adapter_0 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 95.30%; treino em 88s). [Adapter compartilhado: volta a ser treinado na próxima tarefa]
+2026-12-01 08:10:42,558 [INFO] [Tarefa 0] Protótipo (FC) de turtle substituído (500 imagens de treino).
+2026-12-01 08:10:42,689 [INFO] [Tarefa 0] Protótipo (FC) de chimpanzee substituído (500 imagens de treino).
+2026-12-01 08:10:42,822 [INFO] [Tarefa 0] Protótipo (FC) de trout substituído (500 imagens de treino).
+2026-12-01 08:10:42,954 [INFO] [Tarefa 0] Protótipo (FC) de cloud substituído (500 imagens de treino).
+2026-12-01 08:10:43,086 [INFO] [Tarefa 0] Protótipo (FC) de sea substituído (500 imagens de treino).
+2026-12-01 08:10:43,219 [INFO] [Tarefa 0] Protótipo (FC) de poppy substituído (500 imagens de treino).
+2026-12-01 08:10:43,331 [INFO] [Tarefa 0] Protótipo (FC) de bear substituído (500 imagens de treino).
+2026-12-01 08:10:43,433 [INFO] [Tarefa 0] Protótipo (FC) de bowl substituído (500 imagens de treino).
+2026-12-01 08:10:43,534 [INFO] [Tarefa 0] Protótipo (FC) de road substituído (500 imagens de treino).
+2026-12-01 08:10:43,637 [INFO] [Tarefa 0] Protótipo (FC) de plain substituído (500 imagens de treino).
+2026-12-01 08:10:43,742 [INFO] [Tarefa 0] Protótipo (FC) de skyscraper substituído (500 imagens de treino).
+2026-12-01 08:10:43,855 [INFO] [Tarefa 0] Protótipo (FC) de mouse substituído (500 imagens de treino).
+2026-12-01 08:10:43,959 [INFO] [Tarefa 0] Protótipo (FC) de leopard substituído (500 imagens de treino).
+2026-12-01 08:10:44,064 [INFO] [Tarefa 0] Protótipo (FC) de orange substituído (500 imagens de treino).
+2026-12-01 08:10:44,172 [INFO] [Tarefa 0] Protótipo (FC) de fox substituído (500 imagens de treino).
+2026-12-01 08:10:44,293 [INFO] [Tarefa 0] Protótipo (FC) de butterfly substituído (500 imagens de treino).
+2026-12-01 08:10:44,411 [INFO] [Tarefa 0] Protótipo (FC) de forest substituído (500 imagens de treino).
+2026-12-01 08:10:44,560 [INFO] [Tarefa 0] Protótipo (FC) de snake substituído (500 imagens de treino).
+2026-12-01 08:10:44,697 [INFO] [Tarefa 0] Protótipo (FC) de sweet_pepper substituído (500 imagens de treino).
+2026-12-01 08:10:44,850 [INFO] [Tarefa 0] Protótipo (FC) de girl substituído (500 imagens de treino).
+2026-12-01 08:10:45,669 [INFO] [Banco] turtle: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5735).
+2026-12-01 08:10:45,697 [INFO] [Banco] chimpanzee: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.0093).
+2026-12-01 08:10:45,724 [INFO] [Banco] trout: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.8820).
+2026-12-01 08:10:45,751 [INFO] [Banco] cloud: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.4401).
+2026-12-01 08:10:45,778 [INFO] [Banco] sea: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6701).
+2026-12-01 08:10:45,806 [INFO] [Banco] poppy: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1739).
+2026-12-01 08:10:45,832 [INFO] [Banco] bear: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.4101).
+2026-12-01 08:10:45,858 [INFO] [Banco] bowl: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.8017).
+2026-12-01 08:10:45,883 [INFO] [Banco] road: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1071).
+2026-12-01 08:10:45,909 [INFO] [Banco] plain: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6449).
+2026-12-01 08:10:45,935 [INFO] [Banco] skyscraper: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6772).
+2026-12-01 08:10:45,961 [INFO] [Banco] mouse: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5112).
+2026-12-01 08:10:45,987 [INFO] [Banco] leopard: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2859).
+2026-12-01 08:10:46,012 [INFO] [Banco] orange: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.0284).
+2026-12-01 08:10:46,038 [INFO] [Banco] fox: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.0577).
+2026-12-01 08:10:46,064 [INFO] [Banco] butterfly: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.7279).
+2026-12-01 08:10:46,090 [INFO] [Banco] forest: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.4601).
+2026-12-01 08:10:46,116 [INFO] [Banco] snake: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.7649).
+2026-12-01 08:10:46,141 [INFO] [Banco] sweet_pepper: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3904).
+2026-12-01 08:10:46,167 [INFO] [Banco] girl: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5015).
+2026-12-01 08:10:46,357 [INFO] [Tarefa 0] Adapter compartilhado: μ_k, σ_k das tarefas 0..0 recalculados com o Adapter atual sobre 256 amostras do banco por classe.
+2026-12-01 08:10:46,384 [INFO] [Tarefa 0] Acurácia no teste acumulado após a tarefa: 95.35% (notas padronizadas: 95.35%)
+2026-12-01 08:10:46,443 [INFO] [Tarefa 1] Adapter COMPARTILHADO: o Adapter único continua sendo treinado (as classes antigas passam a ser pontuadas por ele, com os protótipos antigos fixos).
+2026-12-01 08:10:46,593 [INFO] [Tarefa 1] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-01 08:10:46,593 [INFO] [Tarefa 1] Snapshots de θ_init (Adapter_1 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-01 08:10:46,600 [INFO] === Tarefa 1 (worm, snail, train, pickup_truck, motorcycle, squirrel, tank, whale, castle, hamster, lamp, tractor, sunflower, boy, rabbit, cattle, oak_tree, woman, apple, bridge): treinando Adapter_1 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-01 08:10:56,531 [INFO]    [Tarefa 1] Época [10/100] -> CE:0.1043 | L_LVQ:0.0000 | Acc treino: 98.22% | AAC acumulado: 66.78% | worm: 99.00% | snail: 97.00% | train: 98.00% | pickup_truck: 98.00% | motorcycle: 96.00% | squirrel: 90.00% | tank: 92.00% | whale: 96.00% | castle: 98.00% | hamster: 98.00% | lamp: 98.00% | tractor: 98.00% | sunflower: 99.00% | boy: 90.00% | rabbit: 94.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 92.00% | apple: 100.00% | bridge: 95.00%
+2026-12-01 08:11:06,104 [INFO]    [Tarefa 1] Época [20/100] -> CE:0.0572 | L_LVQ:0.0000 | Acc treino: 99.37% | AAC acumulado: 63.80% | worm: 99.00% | snail: 97.00% | train: 98.00% | pickup_truck: 95.00% | motorcycle: 96.00% | squirrel: 93.00% | tank: 91.00% | whale: 97.00% | castle: 97.00% | hamster: 97.00% | lamp: 98.00% | tractor: 98.00% | sunflower: 98.00% | boy: 94.00% | rabbit: 94.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 91.00% | apple: 100.00% | bridge: 94.00%
+2026-12-01 08:11:16,233 [INFO]    [Tarefa 1] Época [30/100] -> CE:0.0391 | L_LVQ:0.0000 | Acc treino: 99.64% | AAC acumulado: 62.52% | worm: 99.00% | snail: 96.00% | train: 97.00% | pickup_truck: 95.00% | motorcycle: 96.00% | squirrel: 92.00% | tank: 92.00% | whale: 97.00% | castle: 98.00% | hamster: 97.00% | lamp: 98.00% | tractor: 98.00% | sunflower: 98.00% | boy: 94.00% | rabbit: 95.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 92.00% | apple: 100.00% | bridge: 95.00%
+2026-12-01 08:11:26,665 [INFO]    [Tarefa 1] Época [40/100] -> CE:0.0285 | L_LVQ:0.0000 | Acc treino: 99.75% | AAC acumulado: 61.08% | worm: 99.00% | snail: 97.00% | train: 97.00% | pickup_truck: 96.00% | motorcycle: 96.00% | squirrel: 90.00% | tank: 91.00% | whale: 97.00% | castle: 98.00% | hamster: 97.00% | lamp: 99.00% | tractor: 98.00% | sunflower: 98.00% | boy: 93.00% | rabbit: 95.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 92.00% | apple: 100.00% | bridge: 94.00%
+2026-12-01 08:11:36,914 [INFO]    [Tarefa 1] Época [50/100] -> CE:0.0222 | L_LVQ:0.0000 | Acc treino: 99.82% | AAC acumulado: 60.40% | worm: 99.00% | snail: 97.00% | train: 97.00% | pickup_truck: 95.00% | motorcycle: 97.00% | squirrel: 90.00% | tank: 91.00% | whale: 97.00% | castle: 98.00% | hamster: 97.00% | lamp: 99.00% | tractor: 98.00% | sunflower: 98.00% | boy: 93.00% | rabbit: 95.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 93.00% | apple: 100.00% | bridge: 93.00%
+2026-12-01 08:11:46,873 [INFO]    [Tarefa 1] Época [60/100] -> CE:0.0180 | L_LVQ:0.0000 | Acc treino: 99.88% | AAC acumulado: 59.85% | worm: 99.00% | snail: 97.00% | train: 97.00% | pickup_truck: 95.00% | motorcycle: 97.00% | squirrel: 91.00% | tank: 91.00% | whale: 97.00% | castle: 98.00% | hamster: 97.00% | lamp: 99.00% | tractor: 98.00% | sunflower: 98.00% | boy: 93.00% | rabbit: 96.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 92.00% | apple: 100.00% | bridge: 92.00%
+2026-12-01 08:11:57,136 [INFO]    [Tarefa 1] Época [70/100] -> CE:0.0150 | L_LVQ:0.0000 | Acc treino: 99.93% | AAC acumulado: 59.68% | worm: 99.00% | snail: 96.00% | train: 97.00% | pickup_truck: 95.00% | motorcycle: 97.00% | squirrel: 91.00% | tank: 92.00% | whale: 97.00% | castle: 98.00% | hamster: 97.00% | lamp: 99.00% | tractor: 98.00% | sunflower: 98.00% | boy: 93.00% | rabbit: 96.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 92.00% | apple: 100.00% | bridge: 92.00%
+2026-12-01 08:12:06,190 [INFO]    [Tarefa 1] Época [80/100] -> CE:0.0129 | L_LVQ:0.0000 | Acc treino: 99.97% | AAC acumulado: 59.45% | worm: 99.00% | snail: 96.00% | train: 97.00% | pickup_truck: 95.00% | motorcycle: 97.00% | squirrel: 91.00% | tank: 92.00% | whale: 97.00% | castle: 99.00% | hamster: 97.00% | lamp: 99.00% | tractor: 98.00% | sunflower: 98.00% | boy: 93.00% | rabbit: 96.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 93.00% | apple: 100.00% | bridge: 94.00%
+2026-12-01 08:12:15,650 [INFO]    [Tarefa 1] Época [90/100] -> CE:0.0113 | L_LVQ:0.0000 | Acc treino: 99.98% | AAC acumulado: 59.00% | worm: 99.00% | snail: 97.00% | train: 97.00% | pickup_truck: 95.00% | motorcycle: 97.00% | squirrel: 93.00% | tank: 91.00% | whale: 97.00% | castle: 96.00% | hamster: 97.00% | lamp: 99.00% | tractor: 98.00% | sunflower: 98.00% | boy: 94.00% | rabbit: 96.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 93.00% | apple: 100.00% | bridge: 94.00%
+2026-12-01 08:12:24,860 [INFO]    [Tarefa 1] Época [100/100] -> CE:0.0101 | L_LVQ:0.0000 | Acc treino: 99.99% | AAC acumulado: 58.50% | worm: 99.00% | snail: 96.00% | train: 97.00% | pickup_truck: 95.00% | motorcycle: 97.00% | squirrel: 93.00% | tank: 91.00% | whale: 97.00% | castle: 95.00% | hamster: 97.00% | lamp: 99.00% | tractor: 98.00% | sunflower: 98.00% | boy: 94.00% | rabbit: 96.00% | cattle: 97.00% | oak_tree: 99.00% | woman: 93.00% | apple: 100.00% | bridge: 93.00%
+2026-12-01 08:12:24,868 [INFO] [Tarefa 1] Adapter_1 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 58.50%; treino em 98s). [Adapter compartilhado: volta a ser treinado na próxima tarefa]
+2026-12-01 08:12:24,999 [INFO] [Tarefa 1] Protótipo (FC) de worm substituído (500 imagens de treino).
+2026-12-01 08:12:25,108 [INFO] [Tarefa 1] Protótipo (FC) de snail substituído (500 imagens de treino).
+2026-12-01 08:12:25,210 [INFO] [Tarefa 1] Protótipo (FC) de train substituído (500 imagens de treino).
+2026-12-01 08:12:25,310 [INFO] [Tarefa 1] Protótipo (FC) de pickup_truck substituído (500 imagens de treino).
+2026-12-01 08:12:25,413 [INFO] [Tarefa 1] Protótipo (FC) de motorcycle substituído (500 imagens de treino).
+2026-12-01 08:12:25,512 [INFO] [Tarefa 1] Protótipo (FC) de squirrel substituído (500 imagens de treino).
+2026-12-01 08:12:25,612 [INFO] [Tarefa 1] Protótipo (FC) de tank substituído (500 imagens de treino).
+2026-12-01 08:12:25,712 [INFO] [Tarefa 1] Protótipo (FC) de whale substituído (500 imagens de treino).
+2026-12-01 08:12:25,813 [INFO] [Tarefa 1] Protótipo (FC) de castle substituído (500 imagens de treino).
+2026-12-01 08:12:25,912 [INFO] [Tarefa 1] Protótipo (FC) de hamster substituído (500 imagens de treino).
+2026-12-01 08:12:26,012 [INFO] [Tarefa 1] Protótipo (FC) de lamp substituído (500 imagens de treino).
+2026-12-01 08:12:26,113 [INFO] [Tarefa 1] Protótipo (FC) de tractor substituído (500 imagens de treino).
+2026-12-01 08:12:26,215 [INFO] [Tarefa 1] Protótipo (FC) de sunflower substituído (500 imagens de treino).
+2026-12-01 08:12:26,314 [INFO] [Tarefa 1] Protótipo (FC) de boy substituído (500 imagens de treino).
+2026-12-01 08:12:26,414 [INFO] [Tarefa 1] Protótipo (FC) de rabbit substituído (500 imagens de treino).
+2026-12-01 08:12:26,515 [INFO] [Tarefa 1] Protótipo (FC) de cattle substituído (500 imagens de treino).
+2026-12-01 08:12:26,632 [INFO] [Tarefa 1] Protótipo (FC) de oak_tree substituído (500 imagens de treino).
+2026-12-01 08:12:26,742 [INFO] [Tarefa 1] Protótipo (FC) de woman substituído (500 imagens de treino).
+2026-12-01 08:12:26,842 [INFO] [Tarefa 1] Protótipo (FC) de apple substituído (500 imagens de treino).
+2026-12-01 08:12:26,944 [INFO] [Tarefa 1] Protótipo (FC) de bridge substituído (500 imagens de treino).
+2026-12-01 08:12:27,688 [INFO] [Banco] worm: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 2.5271).
+2026-12-01 08:12:27,715 [INFO] [Banco] snail: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3237).
+2026-12-01 08:12:27,742 [INFO] [Banco] train: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2693).
+2026-12-01 08:12:27,770 [INFO] [Banco] pickup_truck: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2465).
+2026-12-01 08:12:27,795 [INFO] [Banco] motorcycle: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1665).
+2026-12-01 08:12:27,821 [INFO] [Banco] squirrel: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3277).
+2026-12-01 08:12:27,847 [INFO] [Banco] tank: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2515).
+2026-12-01 08:12:27,873 [INFO] [Banco] whale: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5248).
+2026-12-01 08:12:27,899 [INFO] [Banco] castle: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3370).
+2026-12-01 08:12:27,925 [INFO] [Banco] hamster: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 0.9060).
+2026-12-01 08:12:27,951 [INFO] [Banco] lamp: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.9110).
+2026-12-01 08:12:27,976 [INFO] [Banco] tractor: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1192).
+2026-12-01 08:12:28,002 [INFO] [Banco] sunflower: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 0.9155).
+2026-12-01 08:12:28,028 [INFO] [Banco] boy: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6337).
+2026-12-01 08:12:28,054 [INFO] [Banco] rabbit: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3631).
+2026-12-01 08:12:28,080 [INFO] [Banco] cattle: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2286).
+2026-12-01 08:12:28,106 [INFO] [Banco] oak_tree: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 0.9831).
+2026-12-01 08:12:28,131 [INFO] [Banco] woman: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6257).
+2026-12-01 08:12:28,157 [INFO] [Banco] apple: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2165).
+2026-12-01 08:12:28,183 [INFO] [Banco] bridge: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6768).
+2026-12-01 08:12:28,381 [INFO] [Tarefa 1] Adapter compartilhado: μ_k, σ_k das tarefas 0..1 recalculados com o Adapter atual sobre 256 amostras do banco por classe.
+2026-12-01 08:12:28,469 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 1 ===
+2026-12-01 08:12:28,470 [INFO]    Acurácia CIL ................  58.55%
+2026-12-01 08:12:28,470 [INFO]    Vazamento (Lambda) ..........  39.25%
+2026-12-01 08:12:28,470 [INFO]    Vazamento balanceado ........  39.25%
+2026-12-01 08:12:28,470 [INFO]    Erro dentro da task (E_WP) ..   2.20%
+2026-12-01 08:12:28,470 [INFO]    Parcela do erro por vazamento  94.69%
+2026-12-01 08:12:28,470 [INFO]    Acurácia com oráculo de task   81.33%
+2026-12-01 08:12:28,470 [INFO]    Teto de ganho ...............  22.78 p.p.
+2026-12-01 08:12:28,470 [INFO]    Índice de direção D ......... 391.500
+2026-12-01 08:12:28,470 [INFO]    Spearman(L, j-i) recência ...   1.000
+2026-12-01 08:12:28,470 [INFO]    Spearman(L, S) semântica ....  -1.000
+2026-12-01 08:12:28,470 [INFO]      parcial, controlando j-i ..  -1.000
+2026-12-01 08:12:28,470 [INFO]    Vazamento após normalização .  18.07%
+2026-12-01 08:12:28,470 [INFO]    Parcela atribuível a escala .  53.95%
+2026-12-01 08:12:28,470 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:12:28,470 [INFO]      k = -1: 0.002
+2026-12-01 08:12:28,470 [INFO]      k = +1: 0.783
+2026-12-01 08:12:28,471 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:12:28,471 [INFO]      0.217 0.783
+2026-12-01 08:12:28,471 [INFO]      0.002 0.998
+2026-12-01 08:12:28,479 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 1 (notas padronizadas) ===
+2026-12-01 08:12:28,479 [INFO]    Acurácia CIL ................  66.03%
+2026-12-01 08:12:28,479 [INFO]    Vazamento (Lambda) ..........  18.07%
+2026-12-01 08:12:28,479 [INFO]    Vazamento balanceado ........  18.07%
+2026-12-01 08:12:28,479 [INFO]    Erro dentro da task (E_WP) ..  15.90%
+2026-12-01 08:12:28,479 [INFO]    Parcela do erro por vazamento  53.20%
+2026-12-01 08:12:28,479 [INFO]    Acurácia com oráculo de task   81.33%
+2026-12-01 08:12:28,479 [INFO]    Teto de ganho ...............  15.30 p.p.
+2026-12-01 08:12:28,479 [INFO]    Índice de direção D .........   0.121
+2026-12-01 08:12:28,479 [INFO]    Spearman(L, j-i) recência ...  -1.000
+2026-12-01 08:12:28,479 [INFO]    Spearman(L, S) semântica ....   1.000
+2026-12-01 08:12:28,479 [INFO]      parcial, controlando j-i ..   1.000
+2026-12-01 08:12:28,479 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:12:28,480 [INFO]      k = -1: 0.323
+2026-12-01 08:12:28,480 [INFO]      k = +1: 0.039
+2026-12-01 08:12:28,480 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:12:28,480 [INFO]      0.961 0.039
+2026-12-01 08:12:28,480 [INFO]      0.323 0.677
+2026-12-01 08:12:28,594 [INFO] [Tarefa 1] Acurácia no teste acumulado após a tarefa: 58.55% (notas padronizadas: 66.03%)
+2026-12-01 08:12:28,713 [INFO] [Tarefa 2] Adapter COMPARTILHADO: o Adapter único continua sendo treinado (as classes antigas passam a ser pontuadas por ele, com os protótipos antigos fixos).
+2026-12-01 08:12:28,865 [INFO] [Tarefa 2] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-01 08:12:28,865 [INFO] [Tarefa 2] Snapshots de θ_init (Adapter_2 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-01 08:12:28,872 [INFO] === Tarefa 2 (mushroom, chair, wardrobe, wolf, telephone, bee, crocodile, dolphin, otter, bed, cockroach, cup, table, maple_tree, can, mountain, dinosaur, kangaroo, tulip, lion): treinando Adapter_2 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-01 08:12:39,916 [INFO]    [Tarefa 2] Época [10/100] -> CE:0.1530 | L_LVQ:0.0000 | Acc treino: 97.90% | AAC acumulado: 47.50% | mushroom: 97.00% | chair: 96.00% | wardrobe: 96.00% | wolf: 90.00% | telephone: 95.00% | bee: 97.00% | crocodile: 86.00% | dolphin: 96.00% | otter: 89.00% | bed: 92.00% | cockroach: 95.00% | cup: 96.00% | table: 92.00% | maple_tree: 100.00% | can: 98.00% | mountain: 99.00% | dinosaur: 84.00% | kangaroo: 93.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:12:49,894 [INFO]    [Tarefa 2] Época [20/100] -> CE:0.0904 | L_LVQ:0.0000 | Acc treino: 99.21% | AAC acumulado: 45.07% | mushroom: 95.00% | chair: 96.00% | wardrobe: 96.00% | wolf: 92.00% | telephone: 95.00% | bee: 97.00% | crocodile: 88.00% | dolphin: 96.00% | otter: 88.00% | bed: 92.00% | cockroach: 95.00% | cup: 97.00% | table: 90.00% | maple_tree: 100.00% | can: 98.00% | mountain: 99.00% | dinosaur: 89.00% | kangaroo: 93.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:13:01,175 [INFO]    [Tarefa 2] Época [30/100] -> CE:0.0621 | L_LVQ:0.0000 | Acc treino: 99.74% | AAC acumulado: 44.22% | mushroom: 95.00% | chair: 96.00% | wardrobe: 95.00% | wolf: 93.00% | telephone: 96.00% | bee: 96.00% | crocodile: 90.00% | dolphin: 97.00% | otter: 89.00% | bed: 94.00% | cockroach: 97.00% | cup: 98.00% | table: 93.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 89.00% | kangaroo: 93.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:13:12,390 [INFO]    [Tarefa 2] Época [40/100] -> CE:0.0460 | L_LVQ:0.0000 | Acc treino: 99.90% | AAC acumulado: 43.03% | mushroom: 95.00% | chair: 96.00% | wardrobe: 95.00% | wolf: 91.00% | telephone: 96.00% | bee: 96.00% | crocodile: 91.00% | dolphin: 97.00% | otter: 89.00% | bed: 94.00% | cockroach: 97.00% | cup: 98.00% | table: 93.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 89.00% | kangaroo: 90.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:13:23,170 [INFO]    [Tarefa 2] Época [50/100] -> CE:0.0366 | L_LVQ:0.0000 | Acc treino: 99.95% | AAC acumulado: 42.27% | mushroom: 95.00% | chair: 96.00% | wardrobe: 95.00% | wolf: 92.00% | telephone: 96.00% | bee: 95.00% | crocodile: 90.00% | dolphin: 97.00% | otter: 91.00% | bed: 93.00% | cockroach: 97.00% | cup: 98.00% | table: 93.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 88.00% | kangaroo: 90.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:13:34,694 [INFO]    [Tarefa 2] Época [60/100] -> CE:0.0301 | L_LVQ:0.0000 | Acc treino: 99.97% | AAC acumulado: 41.67% | mushroom: 95.00% | chair: 96.00% | wardrobe: 95.00% | wolf: 92.00% | telephone: 96.00% | bee: 95.00% | crocodile: 88.00% | dolphin: 97.00% | otter: 91.00% | bed: 94.00% | cockroach: 99.00% | cup: 98.00% | table: 92.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 88.00% | kangaroo: 90.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:13:45,854 [INFO]    [Tarefa 2] Época [70/100] -> CE:0.0262 | L_LVQ:0.0000 | Acc treino: 99.98% | AAC acumulado: 41.07% | mushroom: 95.00% | chair: 96.00% | wardrobe: 95.00% | wolf: 92.00% | telephone: 96.00% | bee: 95.00% | crocodile: 88.00% | dolphin: 96.00% | otter: 91.00% | bed: 93.00% | cockroach: 98.00% | cup: 98.00% | table: 92.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 88.00% | kangaroo: 90.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:13:56,551 [INFO]    [Tarefa 2] Época [80/100] -> CE:0.0232 | L_LVQ:0.0000 | Acc treino: 99.98% | AAC acumulado: 40.60% | mushroom: 95.00% | chair: 96.00% | wardrobe: 95.00% | wolf: 92.00% | telephone: 96.00% | bee: 95.00% | crocodile: 87.00% | dolphin: 96.00% | otter: 91.00% | bed: 94.00% | cockroach: 99.00% | cup: 98.00% | table: 92.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 88.00% | kangaroo: 90.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:14:07,748 [INFO]    [Tarefa 2] Época [90/100] -> CE:0.0211 | L_LVQ:0.0000 | Acc treino: 99.99% | AAC acumulado: 40.40% | mushroom: 95.00% | chair: 96.00% | wardrobe: 96.00% | wolf: 93.00% | telephone: 97.00% | bee: 95.00% | crocodile: 89.00% | dolphin: 96.00% | otter: 91.00% | bed: 94.00% | cockroach: 99.00% | cup: 98.00% | table: 92.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 87.00% | kangaroo: 90.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:14:18,677 [INFO]    [Tarefa 2] Época [100/100] -> CE:0.0194 | L_LVQ:0.0000 | Acc treino: 99.99% | AAC acumulado: 40.18% | mushroom: 95.00% | chair: 96.00% | wardrobe: 95.00% | wolf: 93.00% | telephone: 97.00% | bee: 95.00% | crocodile: 89.00% | dolphin: 96.00% | otter: 90.00% | bed: 94.00% | cockroach: 99.00% | cup: 98.00% | table: 92.00% | maple_tree: 100.00% | can: 99.00% | mountain: 99.00% | dinosaur: 88.00% | kangaroo: 89.00% | tulip: 99.00% | lion: 95.00%
+2026-12-01 08:14:18,684 [INFO] [Tarefa 2] Adapter_2 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 40.18%; treino em 110s). [Adapter compartilhado: volta a ser treinado na próxima tarefa]
+2026-12-01 08:14:18,783 [INFO] [Tarefa 2] Protótipo (FC) de mushroom substituído (500 imagens de treino).
+2026-12-01 08:14:18,888 [INFO] [Tarefa 2] Protótipo (FC) de chair substituído (500 imagens de treino).
+2026-12-01 08:14:18,993 [INFO] [Tarefa 2] Protótipo (FC) de wardrobe substituído (500 imagens de treino).
+2026-12-01 08:14:19,095 [INFO] [Tarefa 2] Protótipo (FC) de wolf substituído (500 imagens de treino).
+2026-12-01 08:14:19,196 [INFO] [Tarefa 2] Protótipo (FC) de telephone substituído (500 imagens de treino).
+2026-12-01 08:14:19,297 [INFO] [Tarefa 2] Protótipo (FC) de bee substituído (500 imagens de treino).
+2026-12-01 08:14:19,399 [INFO] [Tarefa 2] Protótipo (FC) de crocodile substituído (500 imagens de treino).
+2026-12-01 08:14:19,500 [INFO] [Tarefa 2] Protótipo (FC) de dolphin substituído (500 imagens de treino).
+2026-12-01 08:14:19,601 [INFO] [Tarefa 2] Protótipo (FC) de otter substituído (500 imagens de treino).
+2026-12-01 08:14:19,703 [INFO] [Tarefa 2] Protótipo (FC) de bed substituído (500 imagens de treino).
+2026-12-01 08:14:19,808 [INFO] [Tarefa 2] Protótipo (FC) de cockroach substituído (500 imagens de treino).
+2026-12-01 08:14:19,932 [INFO] [Tarefa 2] Protótipo (FC) de cup substituído (500 imagens de treino).
+2026-12-01 08:14:20,041 [INFO] [Tarefa 2] Protótipo (FC) de table substituído (500 imagens de treino).
+2026-12-01 08:14:20,147 [INFO] [Tarefa 2] Protótipo (FC) de maple_tree substituído (500 imagens de treino).
+2026-12-01 08:14:20,257 [INFO] [Tarefa 2] Protótipo (FC) de can substituído (500 imagens de treino).
+2026-12-01 08:14:20,374 [INFO] [Tarefa 2] Protótipo (FC) de mountain substituído (500 imagens de treino).
+2026-12-01 08:14:20,492 [INFO] [Tarefa 2] Protótipo (FC) de dinosaur substituído (500 imagens de treino).
+2026-12-01 08:14:20,618 [INFO] [Tarefa 2] Protótipo (FC) de kangaroo substituído (500 imagens de treino).
+2026-12-01 08:14:20,769 [INFO] [Tarefa 2] Protótipo (FC) de tulip substituído (500 imagens de treino).
+2026-12-01 08:14:20,925 [INFO] [Tarefa 2] Protótipo (FC) de lion substituído (500 imagens de treino).
+2026-12-01 08:14:21,690 [INFO] [Banco] mushroom: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3572).
+2026-12-01 08:14:21,718 [INFO] [Banco] chair: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5176).
+2026-12-01 08:14:21,746 [INFO] [Banco] wardrobe: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5437).
+2026-12-01 08:14:21,773 [INFO] [Banco] wolf: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1825).
+2026-12-01 08:14:21,801 [INFO] [Banco] telephone: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5587).
+2026-12-01 08:14:21,829 [INFO] [Banco] bee: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.4850).
+2026-12-01 08:14:21,856 [INFO] [Banco] crocodile: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5280).
+2026-12-01 08:14:21,884 [INFO] [Banco] dolphin: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1548).
+2026-12-01 08:14:21,911 [INFO] [Banco] otter: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6303).
+2026-12-01 08:14:21,939 [INFO] [Banco] bed: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3260).
+2026-12-01 08:14:21,964 [INFO] [Banco] cockroach: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3720).
+2026-12-01 08:14:21,990 [INFO] [Banco] cup: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5856).
+2026-12-01 08:14:22,016 [INFO] [Banco] table: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5492).
+2026-12-01 08:14:22,042 [INFO] [Banco] maple_tree: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1741).
+2026-12-01 08:14:22,067 [INFO] [Banco] can: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.8955).
+2026-12-01 08:14:22,093 [INFO] [Banco] mountain: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.0905).
+2026-12-01 08:14:22,119 [INFO] [Banco] dinosaur: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.8470).
+2026-12-01 08:14:22,145 [INFO] [Banco] kangaroo: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1592).
+2026-12-01 08:14:22,170 [INFO] [Banco] tulip: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3588).
+2026-12-01 08:14:22,196 [INFO] [Banco] lion: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1202).
+2026-12-01 08:14:22,480 [INFO] [Tarefa 2] Adapter compartilhado: μ_k, σ_k das tarefas 0..2 recalculados com o Adapter atual sobre 256 amostras do banco por classe.
+2026-12-01 08:14:22,673 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 2 ===
+2026-12-01 08:14:22,673 [INFO]    Acurácia CIL ................  40.18%
+2026-12-01 08:14:22,673 [INFO]    Vazamento (Lambda) ..........  57.23%
+2026-12-01 08:14:22,673 [INFO]    Vazamento balanceado ........  57.23%
+2026-12-01 08:14:22,673 [INFO]    Erro dentro da task (E_WP) ..   2.58%
+2026-12-01 08:14:22,673 [INFO]    Parcela do erro por vazamento  95.68%
+2026-12-01 08:14:22,674 [INFO]    Acurácia com oráculo de task   65.85%
+2026-12-01 08:14:22,674 [INFO]    Teto de ganho ...............  25.67 p.p.
+2026-12-01 08:14:22,674 [INFO]    Índice de direção D ......... 213.625
+2026-12-01 08:14:22,674 [INFO]    Spearman(L, j-i) recência ...   0.971
+2026-12-01 08:14:22,674 [INFO]    Spearman(L, S) semântica ....   0.029
+2026-12-01 08:14:22,674 [INFO]      parcial, controlando j-i ..   0.000
+2026-12-01 08:14:22,674 [INFO]    Vazamento após normalização .  47.42%
+2026-12-01 08:14:22,674 [INFO]    Parcela atribuível a escala .  17.15%
+2026-12-01 08:14:22,674 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:14:22,674 [INFO]      k = -2: 0.000
+2026-12-01 08:14:22,674 [INFO]      k = -1: 0.004
+2026-12-01 08:14:22,674 [INFO]      k = +1: 0.395
+2026-12-01 08:14:22,674 [INFO]      k = +2: 0.918
+2026-12-01 08:14:22,675 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:14:22,675 [INFO]      0.020 0.061 0.918
+2026-12-01 08:14:22,675 [INFO]      0.007 0.264 0.729
+2026-12-01 08:14:22,675 [INFO]      0.000 0.001 1.000
+2026-12-01 08:14:22,687 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 2 (notas padronizadas) ===
+2026-12-01 08:14:22,687 [INFO]    Acurácia CIL ................  35.98%
+2026-12-01 08:14:22,687 [INFO]    Vazamento (Lambda) ..........  47.42%
+2026-12-01 08:14:22,687 [INFO]    Vazamento balanceado ........  47.42%
+2026-12-01 08:14:22,687 [INFO]    Erro dentro da task (E_WP) ..  16.60%
+2026-12-01 08:14:22,687 [INFO]    Parcela do erro por vazamento  74.07%
+2026-12-01 08:14:22,687 [INFO]    Acurácia com oráculo de task   65.85%
+2026-12-01 08:14:22,687 [INFO]    Teto de ganho ...............  29.87 p.p.
+2026-12-01 08:14:22,687 [INFO]    Índice de direção D .........   0.306
+2026-12-01 08:14:22,687 [INFO]    Spearman(L, j-i) recência ...  -0.677
+2026-12-01 08:14:22,687 [INFO]    Spearman(L, S) semântica ....   0.714
+2026-12-01 08:14:22,687 [INFO]      parcial, controlando j-i ..   0.998
+2026-12-01 08:14:22,687 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:14:22,687 [INFO]      k = -2: 0.428
+2026-12-01 08:14:22,687 [INFO]      k = -1: 0.331
+2026-12-01 08:14:22,687 [INFO]      k = +1: 0.159
+2026-12-01 08:14:22,688 [INFO]      k = +2: 0.016
+2026-12-01 08:14:22,688 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:14:22,688 [INFO]      0.675 0.308 0.016
+2026-12-01 08:14:22,688 [INFO]      0.441 0.550 0.009
+2026-12-01 08:14:22,688 [INFO]      0.428 0.221 0.351
+2026-12-01 08:14:22,873 [INFO] [Tarefa 2] Acurácia no teste acumulado após a tarefa: 40.18% (notas padronizadas: 35.98%)
+2026-12-01 08:14:23,023 [INFO] [Tarefa 3] Adapter COMPARTILHADO: o Adapter único continua sendo treinado (as classes antigas passam a ser pontuadas por ele, com os protótipos antigos fixos).
+2026-12-01 08:14:23,183 [INFO] [Tarefa 3] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-01 08:14:23,183 [INFO] [Tarefa 3] Snapshots de θ_init (Adapter_3 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-01 08:14:23,190 [INFO] === Tarefa 3 (orchid, plate, possum, camel, willow_tree, elephant, tiger, shrew, baby, flatfish, porcupine, keyboard, raccoon, crab, lawn_mower, seal, man, aquarium_fish, ray, house): treinando Adapter_3 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-01 08:14:35,625 [INFO]    [Tarefa 3] Época [10/100] -> CE:0.2397 | L_LVQ:0.0000 | Acc treino: 96.22% | AAC acumulado: 34.60% | orchid: 100.00% | plate: 93.00% | possum: 89.00% | camel: 93.00% | willow_tree: 94.00% | elephant: 90.00% | tiger: 92.00% | shrew: 87.00% | baby: 96.00% | flatfish: 83.00% | porcupine: 74.00% | keyboard: 96.00% | raccoon: 92.00% | crab: 97.00% | lawn_mower: 98.00% | seal: 93.00% | man: 91.00% | aquarium_fish: 96.00% | ray: 87.00% | house: 99.00%
+2026-12-01 08:14:45,846 [INFO]    [Tarefa 3] Época [20/100] -> CE:0.1507 | L_LVQ:0.0000 | Acc treino: 98.78% | AAC acumulado: 32.45% | orchid: 99.00% | plate: 97.00% | possum: 89.00% | camel: 94.00% | willow_tree: 92.00% | elephant: 89.00% | tiger: 91.00% | shrew: 84.00% | baby: 96.00% | flatfish: 86.00% | porcupine: 74.00% | keyboard: 97.00% | raccoon: 92.00% | crab: 98.00% | lawn_mower: 98.00% | seal: 94.00% | man: 89.00% | aquarium_fish: 95.00% | ray: 90.00% | house: 98.00%
+2026-12-01 08:14:56,965 [INFO]    [Tarefa 3] Época [30/100] -> CE:0.1098 | L_LVQ:0.0000 | Acc treino: 99.45% | AAC acumulado: 31.46% | orchid: 98.00% | plate: 97.00% | possum: 89.00% | camel: 94.00% | willow_tree: 93.00% | elephant: 90.00% | tiger: 92.00% | shrew: 83.00% | baby: 96.00% | flatfish: 87.00% | porcupine: 79.00% | keyboard: 98.00% | raccoon: 92.00% | crab: 98.00% | lawn_mower: 97.00% | seal: 94.00% | man: 89.00% | aquarium_fish: 97.00% | ray: 91.00% | house: 100.00%
+2026-12-01 08:15:08,957 [INFO]    [Tarefa 3] Época [40/100] -> CE:0.0884 | L_LVQ:0.0000 | Acc treino: 99.74% | AAC acumulado: 30.57% | orchid: 98.00% | plate: 98.00% | possum: 89.00% | camel: 93.00% | willow_tree: 92.00% | elephant: 90.00% | tiger: 92.00% | shrew: 83.00% | baby: 95.00% | flatfish: 88.00% | porcupine: 77.00% | keyboard: 98.00% | raccoon: 92.00% | crab: 98.00% | lawn_mower: 98.00% | seal: 94.00% | man: 90.00% | aquarium_fish: 96.00% | ray: 91.00% | house: 98.00%
+2026-12-01 08:15:20,324 [INFO]    [Tarefa 3] Época [50/100] -> CE:0.0754 | L_LVQ:0.0000 | Acc treino: 99.85% | AAC acumulado: 30.14% | orchid: 98.00% | plate: 97.00% | possum: 89.00% | camel: 93.00% | willow_tree: 92.00% | elephant: 91.00% | tiger: 92.00% | shrew: 83.00% | baby: 95.00% | flatfish: 88.00% | porcupine: 75.00% | keyboard: 97.00% | raccoon: 92.00% | crab: 95.00% | lawn_mower: 98.00% | seal: 94.00% | man: 90.00% | aquarium_fish: 97.00% | ray: 92.00% | house: 99.00%
+2026-12-01 08:15:31,983 [INFO]    [Tarefa 3] Época [60/100] -> CE:0.0667 | L_LVQ:0.0000 | Acc treino: 99.94% | AAC acumulado: 29.62% | orchid: 98.00% | plate: 97.00% | possum: 88.00% | camel: 93.00% | willow_tree: 92.00% | elephant: 91.00% | tiger: 92.00% | shrew: 83.00% | baby: 95.00% | flatfish: 88.00% | porcupine: 78.00% | keyboard: 98.00% | raccoon: 92.00% | crab: 96.00% | lawn_mower: 98.00% | seal: 94.00% | man: 90.00% | aquarium_fish: 97.00% | ray: 91.00% | house: 99.00%
+2026-12-01 08:15:43,970 [INFO]    [Tarefa 3] Época [70/100] -> CE:0.0603 | L_LVQ:0.0000 | Acc treino: 99.96% | AAC acumulado: 29.49% | orchid: 98.00% | plate: 97.00% | possum: 89.00% | camel: 94.00% | willow_tree: 92.00% | elephant: 91.00% | tiger: 92.00% | shrew: 84.00% | baby: 95.00% | flatfish: 89.00% | porcupine: 77.00% | keyboard: 98.00% | raccoon: 92.00% | crab: 96.00% | lawn_mower: 98.00% | seal: 95.00% | man: 90.00% | aquarium_fish: 97.00% | ray: 91.00% | house: 100.00%
+2026-12-01 08:15:55,873 [INFO]    [Tarefa 3] Época [80/100] -> CE:0.0555 | L_LVQ:0.0000 | Acc treino: 99.98% | AAC acumulado: 29.25% | orchid: 98.00% | plate: 97.00% | possum: 89.00% | camel: 94.00% | willow_tree: 92.00% | elephant: 91.00% | tiger: 92.00% | shrew: 84.00% | baby: 95.00% | flatfish: 89.00% | porcupine: 78.00% | keyboard: 98.00% | raccoon: 90.00% | crab: 96.00% | lawn_mower: 98.00% | seal: 95.00% | man: 90.00% | aquarium_fish: 97.00% | ray: 92.00% | house: 99.00%
+2026-12-01 08:16:07,594 [INFO]    [Tarefa 3] Época [90/100] -> CE:0.0513 | L_LVQ:0.0000 | Acc treino: 99.98% | AAC acumulado: 29.18% | orchid: 98.00% | plate: 97.00% | possum: 89.00% | camel: 94.00% | willow_tree: 92.00% | elephant: 91.00% | tiger: 92.00% | shrew: 85.00% | baby: 95.00% | flatfish: 89.00% | porcupine: 79.00% | keyboard: 98.00% | raccoon: 90.00% | crab: 96.00% | lawn_mower: 98.00% | seal: 96.00% | man: 90.00% | aquarium_fish: 97.00% | ray: 92.00% | house: 100.00%
+2026-12-01 08:16:19,447 [INFO]    [Tarefa 3] Época [100/100] -> CE:0.0478 | L_LVQ:0.0000 | Acc treino: 99.98% | AAC acumulado: 29.08% | orchid: 98.00% | plate: 97.00% | possum: 88.00% | camel: 94.00% | willow_tree: 93.00% | elephant: 91.00% | tiger: 92.00% | shrew: 86.00% | baby: 95.00% | flatfish: 89.00% | porcupine: 78.00% | keyboard: 98.00% | raccoon: 90.00% | crab: 96.00% | lawn_mower: 98.00% | seal: 95.00% | man: 90.00% | aquarium_fish: 97.00% | ray: 93.00% | house: 100.00%
+2026-12-01 08:16:19,457 [INFO] [Tarefa 3] Adapter_3 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 29.08%; treino em 116s). [Adapter compartilhado: volta a ser treinado na próxima tarefa]
+2026-12-01 08:16:19,601 [INFO] [Tarefa 3] Protótipo (FC) de orchid substituído (500 imagens de treino).
+2026-12-01 08:16:19,730 [INFO] [Tarefa 3] Protótipo (FC) de plate substituído (500 imagens de treino).
+2026-12-01 08:16:19,841 [INFO] [Tarefa 3] Protótipo (FC) de possum substituído (500 imagens de treino).
+2026-12-01 08:16:19,949 [INFO] [Tarefa 3] Protótipo (FC) de camel substituído (500 imagens de treino).
+2026-12-01 08:16:20,051 [INFO] [Tarefa 3] Protótipo (FC) de willow_tree substituído (500 imagens de treino).
+2026-12-01 08:16:20,152 [INFO] [Tarefa 3] Protótipo (FC) de elephant substituído (500 imagens de treino).
+2026-12-01 08:16:20,253 [INFO] [Tarefa 3] Protótipo (FC) de tiger substituído (500 imagens de treino).
+2026-12-01 08:16:20,354 [INFO] [Tarefa 3] Protótipo (FC) de shrew substituído (500 imagens de treino).
+2026-12-01 08:16:20,454 [INFO] [Tarefa 3] Protótipo (FC) de baby substituído (500 imagens de treino).
+2026-12-01 08:16:20,555 [INFO] [Tarefa 3] Protótipo (FC) de flatfish substituído (500 imagens de treino).
+2026-12-01 08:16:20,657 [INFO] [Tarefa 3] Protótipo (FC) de porcupine substituído (500 imagens de treino).
+2026-12-01 08:16:20,757 [INFO] [Tarefa 3] Protótipo (FC) de keyboard substituído (500 imagens de treino).
+2026-12-01 08:16:20,858 [INFO] [Tarefa 3] Protótipo (FC) de raccoon substituído (500 imagens de treino).
+2026-12-01 08:16:20,964 [INFO] [Tarefa 3] Protótipo (FC) de crab substituído (500 imagens de treino).
+2026-12-01 08:16:21,078 [INFO] [Tarefa 3] Protótipo (FC) de lawn_mower substituído (500 imagens de treino).
+2026-12-01 08:16:21,215 [INFO] [Tarefa 3] Protótipo (FC) de seal substituído (500 imagens de treino).
+2026-12-01 08:16:21,336 [INFO] [Tarefa 3] Protótipo (FC) de man substituído (500 imagens de treino).
+2026-12-01 08:16:21,443 [INFO] [Tarefa 3] Protótipo (FC) de aquarium_fish substituído (500 imagens de treino).
+2026-12-01 08:16:21,543 [INFO] [Tarefa 3] Protótipo (FC) de ray substituído (500 imagens de treino).
+2026-12-01 08:16:21,644 [INFO] [Tarefa 3] Protótipo (FC) de house substituído (500 imagens de treino).
+2026-12-01 08:16:22,342 [INFO] [Banco] orchid: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2771).
+2026-12-01 08:16:22,369 [INFO] [Banco] plate: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6087).
+2026-12-01 08:16:22,396 [INFO] [Banco] possum: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2749).
+2026-12-01 08:16:22,423 [INFO] [Banco] camel: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2091).
+2026-12-01 08:16:22,451 [INFO] [Banco] willow_tree: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2646).
+2026-12-01 08:16:22,478 [INFO] [Banco] elephant: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1208).
+2026-12-01 08:16:22,505 [INFO] [Banco] tiger: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1413).
+2026-12-01 08:16:22,531 [INFO] [Banco] shrew: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5968).
+2026-12-01 08:16:22,556 [INFO] [Banco] baby: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3679).
+2026-12-01 08:16:22,582 [INFO] [Banco] flatfish: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.8012).
+2026-12-01 08:16:22,608 [INFO] [Banco] porcupine: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5883).
+2026-12-01 08:16:22,634 [INFO] [Banco] keyboard: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.7876).
+2026-12-01 08:16:22,659 [INFO] [Banco] raccoon: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2632).
+2026-12-01 08:16:22,685 [INFO] [Banco] crab: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.7236).
+2026-12-01 08:16:22,711 [INFO] [Banco] lawn_mower: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2320).
+2026-12-01 08:16:22,737 [INFO] [Banco] seal: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.4797).
+2026-12-01 08:16:22,763 [INFO] [Banco] man: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5917).
+2026-12-01 08:16:22,789 [INFO] [Banco] aquarium_fish: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1846).
+2026-12-01 08:16:22,815 [INFO] [Banco] ray: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6212).
+2026-12-01 08:16:22,841 [INFO] [Banco] house: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2697).
+2026-12-01 08:16:23,216 [INFO] [Tarefa 3] Adapter compartilhado: μ_k, σ_k das tarefas 0..3 recalculados com o Adapter atual sobre 256 amostras do banco por classe.
+2026-12-01 08:16:23,512 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 3 ===
+2026-12-01 08:16:23,512 [INFO]    Acurácia CIL ................  29.11%
+2026-12-01 08:16:23,512 [INFO]    Vazamento (Lambda) ..........  68.51%
+2026-12-01 08:16:23,512 [INFO]    Vazamento balanceado ........  68.51%
+2026-12-01 08:16:23,512 [INFO]    Erro dentro da task (E_WP) ..   2.38%
+2026-12-01 08:16:23,512 [INFO]    Parcela do erro por vazamento  96.65%
+2026-12-01 08:16:23,512 [INFO]    Acurácia com oráculo de task   54.79%
+2026-12-01 08:16:23,512 [INFO]    Teto de ganho ...............  25.67 p.p.
+2026-12-01 08:16:23,513 [INFO]    Índice de direção D ......... 151.250
+2026-12-01 08:16:23,513 [INFO]    Spearman(L, j-i) recência ...   0.921
+2026-12-01 08:16:23,513 [INFO]    Spearman(L, S) semântica ....  -0.021
+2026-12-01 08:16:23,513 [INFO]      parcial, controlando j-i ..  -0.240
+2026-12-01 08:16:23,513 [INFO]    Vazamento após normalização .  60.84%
+2026-12-01 08:16:23,513 [INFO]    Parcela atribuível a escala .  11.20%
+2026-12-01 08:16:23,513 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:16:23,513 [INFO]      k = -3: 0.000
+2026-12-01 08:16:23,513 [INFO]      k = -2: 0.000
+2026-12-01 08:16:23,513 [INFO]      k = -1: 0.006
+2026-12-01 08:16:23,513 [INFO]      k = +1: 0.279
+2026-12-01 08:16:23,513 [INFO]      k = +2: 0.484
+2026-12-01 08:16:23,513 [INFO]      k = +3: 0.918
+2026-12-01 08:16:23,513 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:16:23,513 [INFO]      0.004 0.003 0.074 0.918
+2026-12-01 08:16:23,513 [INFO]      0.001 0.013 0.092 0.894
+2026-12-01 08:16:23,513 [INFO]      0.000 0.002 0.258 0.741
+2026-12-01 08:16:23,514 [INFO]      0.000 0.000 0.016 0.984
+2026-12-01 08:16:23,533 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 3 (notas padronizadas) ===
+2026-12-01 08:16:23,533 [INFO]    Acurácia CIL ................  21.52%
+2026-12-01 08:16:23,533 [INFO]    Vazamento (Lambda) ..........  60.84%
+2026-12-01 08:16:23,533 [INFO]    Vazamento balanceado ........  60.84%
+2026-12-01 08:16:23,533 [INFO]    Erro dentro da task (E_WP) ..  17.64%
+2026-12-01 08:16:23,533 [INFO]    Parcela do erro por vazamento  77.52%
+2026-12-01 08:16:23,534 [INFO]    Acurácia com oráculo de task   54.79%
+2026-12-01 08:16:23,534 [INFO]    Teto de ganho ...............  33.26 p.p.
+2026-12-01 08:16:23,534 [INFO]    Índice de direção D .........   0.281
+2026-12-01 08:16:23,534 [INFO]    Spearman(L, j-i) recência ...  -0.723
+2026-12-01 08:16:23,534 [INFO]    Spearman(L, S) semântica ....   0.336
+2026-12-01 08:16:23,534 [INFO]      parcial, controlando j-i ..   0.569
+2026-12-01 08:16:23,534 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:16:23,534 [INFO]      k = -3: 0.470
+2026-12-01 08:16:23,534 [INFO]      k = -2: 0.300
+2026-12-01 08:16:23,534 [INFO]      k = -1: 0.276
+2026-12-01 08:16:23,534 [INFO]      k = +1: 0.129
+2026-12-01 08:16:23,534 [INFO]      k = +2: 0.072
+2026-12-01 08:16:23,534 [INFO]      k = +3: 0.004
+2026-12-01 08:16:23,534 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:16:23,534 [INFO]      0.564 0.289 0.143 0.004
+2026-12-01 08:16:23,534 [INFO]      0.513 0.392 0.095 0.001
+2026-12-01 08:16:23,534 [INFO]      0.320 0.218 0.459 0.003
+2026-12-01 08:16:23,535 [INFO]      0.470 0.281 0.097 0.152
+2026-12-01 08:16:23,836 [INFO] [Tarefa 3] Acurácia no teste acumulado após a tarefa: 29.11% (notas padronizadas: 21.52%)
+2026-12-01 08:16:24,022 [INFO] [Tarefa 4] Adapter COMPARTILHADO: o Adapter único continua sendo treinado (as classes antigas passam a ser pontuadas por ele, com os protótipos antigos fixos).
+2026-12-01 08:16:24,177 [INFO] [Tarefa 4] Classes novas iniciadas pela média das saídas do Adapter novo (= média de phi, adapter residual).
+2026-12-01 08:16:24,178 [INFO] [Tarefa 4] Snapshots de θ_init (Adapter_4 e unidades LVQ da tarefa) capturados antes do treino (diagnóstico de negação).
+2026-12-01 08:16:24,184 [INFO] === Tarefa 4 (lobster, bottle, rose, rocket, beetle, clock, pine_tree, skunk, pear, spider, couch, beaver, television, bus, palm_tree, lizard, shark, bicycle, caterpillar, streetcar): treinando Adapter_4 (PERMANENTE) + unidades LVQ da tarefa ===
+2026-12-01 08:16:37,149 [INFO]    [Tarefa 4] Época [10/100] -> CE:0.3509 | L_LVQ:0.0000 | Acc treino: 95.85% | AAC acumulado: 27.72% | lobster: 84.00% | bottle: 93.00% | rose: 99.00% | rocket: 92.00% | beetle: 92.00% | clock: 96.00% | pine_tree: 95.00% | skunk: 93.00% | pear: 96.00% | spider: 88.00% | couch: 93.00% | beaver: 93.00% | television: 96.00% | bus: 87.00% | palm_tree: 98.00% | lizard: 91.00% | shark: 96.00% | bicycle: 100.00% | caterpillar: 89.00% | streetcar: 88.00%
+2026-12-01 08:16:49,800 [INFO]    [Tarefa 4] Época [20/100] -> CE:0.2641 | L_LVQ:0.0000 | Acc treino: 97.92% | AAC acumulado: 26.84% | lobster: 81.00% | bottle: 96.00% | rose: 99.00% | rocket: 92.00% | beetle: 91.00% | clock: 96.00% | pine_tree: 98.00% | skunk: 93.00% | pear: 96.00% | spider: 90.00% | couch: 96.00% | beaver: 95.00% | television: 99.00% | bus: 83.00% | palm_tree: 98.00% | lizard: 92.00% | shark: 96.00% | bicycle: 100.00% | caterpillar: 93.00% | streetcar: 90.00%
+2026-12-01 08:17:01,339 [INFO]    [Tarefa 4] Época [30/100] -> CE:0.2216 | L_LVQ:0.0000 | Acc treino: 98.74% | AAC acumulado: 26.01% | lobster: 87.00% | bottle: 97.00% | rose: 99.00% | rocket: 92.00% | beetle: 90.00% | clock: 97.00% | pine_tree: 99.00% | skunk: 93.00% | pear: 97.00% | spider: 90.00% | couch: 95.00% | beaver: 96.00% | television: 99.00% | bus: 84.00% | palm_tree: 97.00% | lizard: 92.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 91.00% | streetcar: 90.00%
+2026-12-01 08:17:13,743 [INFO]    [Tarefa 4] Época [40/100] -> CE:0.1937 | L_LVQ:0.0000 | Acc treino: 99.21% | AAC acumulado: 25.21% | lobster: 85.00% | bottle: 97.00% | rose: 99.00% | rocket: 92.00% | beetle: 93.00% | clock: 97.00% | pine_tree: 99.00% | skunk: 93.00% | pear: 97.00% | spider: 90.00% | couch: 95.00% | beaver: 96.00% | television: 99.00% | bus: 85.00% | palm_tree: 97.00% | lizard: 92.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 94.00% | streetcar: 90.00%
+2026-12-01 08:17:26,424 [INFO]    [Tarefa 4] Época [50/100] -> CE:0.1733 | L_LVQ:0.0000 | Acc treino: 99.41% | AAC acumulado: 24.74% | lobster: 87.00% | bottle: 97.00% | rose: 99.00% | rocket: 92.00% | beetle: 92.00% | clock: 98.00% | pine_tree: 98.00% | skunk: 94.00% | pear: 97.00% | spider: 92.00% | couch: 94.00% | beaver: 96.00% | television: 99.00% | bus: 86.00% | palm_tree: 97.00% | lizard: 92.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 93.00% | streetcar: 94.00%
+2026-12-01 08:17:39,342 [INFO]    [Tarefa 4] Época [60/100] -> CE:0.1574 | L_LVQ:0.0000 | Acc treino: 99.53% | AAC acumulado: 24.48% | lobster: 89.00% | bottle: 98.00% | rose: 99.00% | rocket: 93.00% | beetle: 91.00% | clock: 98.00% | pine_tree: 96.00% | skunk: 93.00% | pear: 97.00% | spider: 90.00% | couch: 94.00% | beaver: 96.00% | television: 99.00% | bus: 86.00% | palm_tree: 97.00% | lizard: 91.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 92.00% | streetcar: 95.00%
+2026-12-01 08:17:52,129 [INFO]    [Tarefa 4] Época [70/100] -> CE:0.1439 | L_LVQ:0.0000 | Acc treino: 99.64% | AAC acumulado: 24.13% | lobster: 89.00% | bottle: 98.00% | rose: 99.00% | rocket: 93.00% | beetle: 92.00% | clock: 98.00% | pine_tree: 97.00% | skunk: 93.00% | pear: 97.00% | spider: 90.00% | couch: 94.00% | beaver: 97.00% | television: 99.00% | bus: 86.00% | palm_tree: 97.00% | lizard: 92.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 92.00% | streetcar: 94.00%
+2026-12-01 08:18:04,766 [INFO]    [Tarefa 4] Época [80/100] -> CE:0.1323 | L_LVQ:0.0000 | Acc treino: 99.67% | AAC acumulado: 23.73% | lobster: 88.00% | bottle: 98.00% | rose: 99.00% | rocket: 93.00% | beetle: 92.00% | clock: 98.00% | pine_tree: 96.00% | skunk: 93.00% | pear: 97.00% | spider: 91.00% | couch: 95.00% | beaver: 97.00% | television: 99.00% | bus: 86.00% | palm_tree: 97.00% | lizard: 91.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 93.00% | streetcar: 88.00%
+2026-12-01 08:18:17,527 [INFO]    [Tarefa 4] Época [90/100] -> CE:0.1221 | L_LVQ:0.0000 | Acc treino: 99.73% | AAC acumulado: 23.62% | lobster: 88.00% | bottle: 98.00% | rose: 99.00% | rocket: 93.00% | beetle: 92.00% | clock: 98.00% | pine_tree: 98.00% | skunk: 93.00% | pear: 97.00% | spider: 90.00% | couch: 95.00% | beaver: 97.00% | television: 99.00% | bus: 86.00% | palm_tree: 96.00% | lizard: 91.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 95.00% | streetcar: 92.00%
+2026-12-01 08:18:29,746 [INFO]    [Tarefa 4] Época [100/100] -> CE:0.1131 | L_LVQ:0.0000 | Acc treino: 99.80% | AAC acumulado: 23.50% | lobster: 89.00% | bottle: 98.00% | rose: 99.00% | rocket: 93.00% | beetle: 93.00% | clock: 98.00% | pine_tree: 98.00% | skunk: 93.00% | pear: 97.00% | spider: 91.00% | couch: 95.00% | beaver: 97.00% | television: 99.00% | bus: 86.00% | palm_tree: 96.00% | lizard: 91.00% | shark: 97.00% | bicycle: 100.00% | caterpillar: 94.00% | streetcar: 92.00%
+2026-12-01 08:18:29,753 [INFO] [Tarefa 4] Adapter_4 CONGELADO e MANTIDO; unidades LVQ da tarefa CONGELADAS (AAC diagnóstica final: 23.50%; treino em 126s). [Adapter compartilhado: volta a ser treinado na próxima tarefa]
+2026-12-01 08:18:29,853 [INFO] [Tarefa 4] Protótipo (FC) de lobster substituído (500 imagens de treino).
+2026-12-01 08:18:29,955 [INFO] [Tarefa 4] Protótipo (FC) de bottle substituído (500 imagens de treino).
+2026-12-01 08:18:30,057 [INFO] [Tarefa 4] Protótipo (FC) de rose substituído (500 imagens de treino).
+2026-12-01 08:18:30,157 [INFO] [Tarefa 4] Protótipo (FC) de rocket substituído (500 imagens de treino).
+2026-12-01 08:18:30,259 [INFO] [Tarefa 4] Protótipo (FC) de beetle substituído (500 imagens de treino).
+2026-12-01 08:18:30,360 [INFO] [Tarefa 4] Protótipo (FC) de clock substituído (500 imagens de treino).
+2026-12-01 08:18:30,461 [INFO] [Tarefa 4] Protótipo (FC) de pine_tree substituído (500 imagens de treino).
+2026-12-01 08:18:30,562 [INFO] [Tarefa 4] Protótipo (FC) de skunk substituído (500 imagens de treino).
+2026-12-01 08:18:30,664 [INFO] [Tarefa 4] Protótipo (FC) de pear substituído (500 imagens de treino).
+2026-12-01 08:18:30,766 [INFO] [Tarefa 4] Protótipo (FC) de spider substituído (500 imagens de treino).
+2026-12-01 08:18:30,872 [INFO] [Tarefa 4] Protótipo (FC) de couch substituído (500 imagens de treino).
+2026-12-01 08:18:30,989 [INFO] [Tarefa 4] Protótipo (FC) de beaver substituído (500 imagens de treino).
+2026-12-01 08:18:31,090 [INFO] [Tarefa 4] Protótipo (FC) de television substituído (500 imagens de treino).
+2026-12-01 08:18:31,191 [INFO] [Tarefa 4] Protótipo (FC) de bus substituído (500 imagens de treino).
+2026-12-01 08:18:31,291 [INFO] [Tarefa 4] Protótipo (FC) de palm_tree substituído (500 imagens de treino).
+2026-12-01 08:18:31,392 [INFO] [Tarefa 4] Protótipo (FC) de lizard substituído (500 imagens de treino).
+2026-12-01 08:18:31,503 [INFO] [Tarefa 4] Protótipo (FC) de shark substituído (500 imagens de treino).
+2026-12-01 08:18:31,610 [INFO] [Tarefa 4] Protótipo (FC) de bicycle substituído (500 imagens de treino).
+2026-12-01 08:18:31,712 [INFO] [Tarefa 4] Protótipo (FC) de caterpillar substituído (500 imagens de treino).
+2026-12-01 08:18:31,813 [INFO] [Tarefa 4] Protótipo (FC) de streetcar substituído (500 imagens de treino).
+2026-12-01 08:18:32,480 [INFO] [Banco] lobster: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.7419).
+2026-12-01 08:18:32,508 [INFO] [Banco] bottle: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.9130).
+2026-12-01 08:18:32,535 [INFO] [Banco] rose: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.1976).
+2026-12-01 08:18:32,562 [INFO] [Banco] rocket: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5158).
+2026-12-01 08:18:32,590 [INFO] [Banco] beetle: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.7833).
+2026-12-01 08:18:32,617 [INFO] [Banco] clock: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.8206).
+2026-12-01 08:18:32,645 [INFO] [Banco] pine_tree: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.3854).
+2026-12-01 08:18:32,671 [INFO] [Banco] skunk: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2834).
+2026-12-01 08:18:32,697 [INFO] [Banco] pear: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5541).
+2026-12-01 08:18:32,723 [INFO] [Banco] spider: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5484).
+2026-12-01 08:18:32,748 [INFO] [Banco] couch: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.4922).
+2026-12-01 08:18:32,774 [INFO] [Banco] beaver: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5773).
+2026-12-01 08:18:32,800 [INFO] [Banco] television: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.6008).
+2026-12-01 08:18:32,826 [INFO] [Banco] bus: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2628).
+2026-12-01 08:18:32,851 [INFO] [Banco] palm_tree: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2659).
+2026-12-01 08:18:32,877 [INFO] [Banco] lizard: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.7154).
+2026-12-01 08:18:32,904 [INFO] [Banco] shark: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.5237).
+2026-12-01 08:18:32,929 [INFO] [Banco] bicycle: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2533).
+2026-12-01 08:18:32,955 [INFO] [Banco] caterpillar: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.8969).
+2026-12-01 08:18:32,981 [INFO] [Banco] streetcar: 500 vetores phi -> gaussiana (posto 32, variância média por dimensão 1.2449).
+2026-12-01 08:18:33,410 [INFO] [Tarefa 4] Adapter compartilhado: μ_k, σ_k das tarefas 0..4 recalculados com o Adapter atual sobre 256 amostras do banco por classe.
+2026-12-01 08:18:33,846 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 4 ===
+2026-12-01 08:18:33,846 [INFO]    Acurácia CIL ................  23.46%
+2026-12-01 08:18:33,846 [INFO]    Vazamento (Lambda) ..........  74.57%
+2026-12-01 08:18:33,846 [INFO]    Vazamento balanceado ........  74.57%
+2026-12-01 08:18:33,846 [INFO]    Erro dentro da task (E_WP) ..   1.97%
+2026-12-01 08:18:33,846 [INFO]    Parcela do erro por vazamento  97.43%
+2026-12-01 08:18:33,846 [INFO]    Acurácia com oráculo de task   46.42%
+2026-12-01 08:18:33,846 [INFO]    Teto de ganho ...............  22.96 p.p.
+2026-12-01 08:18:33,846 [INFO]    Índice de direção D ......... 172.419
+2026-12-01 08:18:33,846 [INFO]    Spearman(L, j-i) recência ...   0.826
+2026-12-01 08:18:33,846 [INFO]    Spearman(L, S) semântica ....   0.197
+2026-12-01 08:18:33,846 [INFO]      parcial, controlando j-i ..  -0.085
+2026-12-01 08:18:33,847 [INFO]    Vazamento após normalização .  73.08%
+2026-12-01 08:18:33,847 [INFO]    Parcela atribuível a escala .   2.00%
+2026-12-01 08:18:33,847 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:18:33,847 [INFO]      k = -4: 0.000
+2026-12-01 08:18:33,847 [INFO]      k = -3: 0.000
+2026-12-01 08:18:33,847 [INFO]      k = -2: 0.001
+2026-12-01 08:18:33,847 [INFO]      k = -1: 0.005
+2026-12-01 08:18:33,847 [INFO]      k = +1: 0.209
+2026-12-01 08:18:33,847 [INFO]      k = +2: 0.342
+2026-12-01 08:18:33,847 [INFO]      k = +3: 0.490
+2026-12-01 08:18:33,847 [INFO]      k = +4: 0.867
+2026-12-01 08:18:33,847 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:18:33,847 [INFO]      0.002 0.000 0.013 0.119 0.867
+2026-12-01 08:18:33,847 [INFO]      0.000 0.001 0.021 0.118 0.860
+2026-12-01 08:18:33,847 [INFO]      0.000 0.001 0.023 0.082 0.894
+2026-12-01 08:18:33,847 [INFO]      0.000 0.000 0.011 0.256 0.733
+2026-12-01 08:18:33,847 [INFO]      0.000 0.001 0.002 0.006 0.991
+2026-12-01 08:18:33,870 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 4 (notas padronizadas) ===
+2026-12-01 08:18:33,870 [INFO]    Acurácia CIL ................  12.21%
+2026-12-01 08:18:33,870 [INFO]    Vazamento (Lambda) ..........  73.08%
+2026-12-01 08:18:33,870 [INFO]    Vazamento balanceado ........  73.08%
+2026-12-01 08:18:33,870 [INFO]    Erro dentro da task (E_WP) ..  14.71%
+2026-12-01 08:18:33,870 [INFO]    Parcela do erro por vazamento  83.24%
+2026-12-01 08:18:33,870 [INFO]    Acurácia com oráculo de task   46.42%
+2026-12-01 08:18:33,871 [INFO]    Teto de ganho ...............  34.21 p.p.
+2026-12-01 08:18:33,871 [INFO]    Índice de direção D .........   0.410
+2026-12-01 08:18:33,871 [INFO]    Spearman(L, j-i) recência ...  -0.529
+2026-12-01 08:18:33,871 [INFO]    Spearman(L, S) semântica ....   0.083
+2026-12-01 08:18:33,871 [INFO]      parcial, controlando j-i ..   0.294
+2026-12-01 08:18:33,871 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:18:33,871 [INFO]      k = -4: 0.354
+2026-12-01 08:18:33,871 [INFO]      k = -3: 0.307
+2026-12-01 08:18:33,871 [INFO]      k = -2: 0.243
+2026-12-01 08:18:33,871 [INFO]      k = -1: 0.224
+2026-12-01 08:18:33,871 [INFO]      k = +1: 0.121
+2026-12-01 08:18:33,871 [INFO]      k = +2: 0.117
+2026-12-01 08:18:33,871 [INFO]      k = +3: 0.102
+2026-12-01 08:18:33,871 [INFO]      k = +4: 0.026
+2026-12-01 08:18:33,871 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:18:33,871 [INFO]      0.428 0.173 0.172 0.201 0.026
+2026-12-01 08:18:33,871 [INFO]      0.488 0.241 0.108 0.161 0.002
+2026-12-01 08:18:33,871 [INFO]      0.426 0.118 0.260 0.178 0.018
+2026-12-01 08:18:33,871 [INFO]      0.386 0.146 0.139 0.306 0.023
+2026-12-01 08:18:33,871 [INFO]      0.354 0.230 0.155 0.149 0.112
+2026-12-01 08:18:34,316 [INFO] [Tarefa 4] Acurácia no teste acumulado após a tarefa: 23.46% (notas padronizadas: 12.21%)
+2026-12-01 08:18:34,316 [INFO] ============================================================
+2026-12-01 08:18:34,316 [INFO] === RESULTADO FINAL (5 Adapters + LVQ, score combinado) ===
+2026-12-01 08:18:34,806 [INFO]  > Acc tarefa 0 (turtle, chimpanzee, trout, cloud, sea, poppy, bear, bowl, road, plain, skyscraper, mouse, leopard, orange, fox, butterfly, forest, snake, sweet_pepper, girl): 0.15%
+2026-12-01 08:18:34,893 [INFO]  > Acc tarefa 1 (worm, snail, train, pickup_truck, motorcycle, squirrel, tank, whale, castle, hamster, lamp, tractor, sunflower, boy, rabbit, cattle, oak_tree, woman, apple, bridge): 0.00%
+2026-12-01 08:18:34,979 [INFO]  > Acc tarefa 2 (mushroom, chair, wardrobe, wolf, telephone, bee, crocodile, dolphin, otter, bed, cockroach, cup, table, maple_tree, can, mountain, dinosaur, kangaroo, tulip, lion): 1.00%
+2026-12-01 08:18:35,061 [INFO]  > Acc tarefa 3 (orchid, plate, possum, camel, willow_tree, elephant, tiger, shrew, baby, flatfish, porcupine, keyboard, raccoon, crab, lawn_mower, seal, man, aquarium_fish, ray, house): 21.40%
+2026-12-01 08:18:35,143 [INFO]  > Acc tarefa 4 (lobster, bottle, rose, rocket, beetle, clock, pine_tree, skunk, pear, spider, couch, beaver, television, bus, palm_tree, lizard, shark, bicycle, caterpillar, streetcar): 94.75%
+2026-12-01 08:18:35,143 [INFO]  > AAC (5 tarefas): 23.46%
+2026-12-01 08:18:35,143 [INFO]  > AAC incremental (média das acurácias após cada tarefa): 49.33%
+2026-12-01 08:18:35,567 [INFO]  > Acurácia final padronizada (5 tarefas): 12.21% | AAC incremental padronizada: 46.22% | por tarefa: [9.5, 4.2, 10.7, 25.5, 11.2]
+2026-12-01 08:18:35,595 [INFO] === MÉTRICAS DE VAZAMENTO — final ===
+2026-12-01 08:18:35,595 [INFO]    Acurácia CIL ................  23.46%
+2026-12-01 08:18:35,595 [INFO]    Vazamento (Lambda) ..........  74.57%
+2026-12-01 08:18:35,595 [INFO]    Vazamento balanceado ........  74.57%
+2026-12-01 08:18:35,596 [INFO]    Erro dentro da task (E_WP) ..   1.97%
+2026-12-01 08:18:35,596 [INFO]    Parcela do erro por vazamento  97.43%
+2026-12-01 08:18:35,596 [INFO]    Acurácia com oráculo de task   46.42%
+2026-12-01 08:18:35,596 [INFO]    Teto de ganho ...............  22.96 p.p.
+2026-12-01 08:18:35,596 [INFO]    Índice de direção D ......... 172.419
+2026-12-01 08:18:35,596 [INFO]    Spearman(L, j-i) recência ...   0.826
+2026-12-01 08:18:35,596 [INFO]    Spearman(L, S) semântica ....   0.197
+2026-12-01 08:18:35,596 [INFO]      parcial, controlando j-i ..  -0.085
+2026-12-01 08:18:35,596 [INFO]    Vazamento após normalização .  73.08%
+2026-12-01 08:18:35,596 [INFO]    Parcela atribuível a escala .   2.00%
+2026-12-01 08:18:35,596 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:18:35,596 [INFO]      k = -4: 0.000
+2026-12-01 08:18:35,596 [INFO]      k = -3: 0.000
+2026-12-01 08:18:35,596 [INFO]      k = -2: 0.001
+2026-12-01 08:18:35,596 [INFO]      k = -1: 0.005
+2026-12-01 08:18:35,596 [INFO]      k = +1: 0.209
+2026-12-01 08:18:35,596 [INFO]      k = +2: 0.342
+2026-12-01 08:18:35,596 [INFO]      k = +3: 0.490
+2026-12-01 08:18:35,596 [INFO]      k = +4: 0.867
+2026-12-01 08:18:35,596 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:18:35,596 [INFO]      0.002 0.000 0.013 0.119 0.867
+2026-12-01 08:18:35,596 [INFO]      0.000 0.001 0.021 0.118 0.860
+2026-12-01 08:18:35,596 [INFO]      0.000 0.001 0.023 0.082 0.894
+2026-12-01 08:18:35,596 [INFO]      0.000 0.000 0.011 0.256 0.733
+2026-12-01 08:18:35,596 [INFO]      0.000 0.001 0.002 0.006 0.991
+2026-12-01 08:18:35,620 [INFO] === MÉTRICAS DE VAZAMENTO — final (notas padronizadas) ===
+2026-12-01 08:18:35,620 [INFO]    Acurácia CIL ................  12.21%
+2026-12-01 08:18:35,620 [INFO]    Vazamento (Lambda) ..........  73.08%
+2026-12-01 08:18:35,620 [INFO]    Vazamento balanceado ........  73.08%
+2026-12-01 08:18:35,620 [INFO]    Erro dentro da task (E_WP) ..  14.71%
+2026-12-01 08:18:35,620 [INFO]    Parcela do erro por vazamento  83.24%
+2026-12-01 08:18:35,620 [INFO]    Acurácia com oráculo de task   46.42%
+2026-12-01 08:18:35,620 [INFO]    Teto de ganho ...............  34.21 p.p.
+2026-12-01 08:18:35,620 [INFO]    Índice de direção D .........   0.410
+2026-12-01 08:18:35,620 [INFO]    Spearman(L, j-i) recência ...  -0.529
+2026-12-01 08:18:35,620 [INFO]    Spearman(L, S) semântica ....   0.083
+2026-12-01 08:18:35,620 [INFO]      parcial, controlando j-i ..   0.294
+2026-12-01 08:18:35,620 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-01 08:18:35,620 [INFO]      k = -4: 0.354
+2026-12-01 08:18:35,620 [INFO]      k = -3: 0.307
+2026-12-01 08:18:35,620 [INFO]      k = -2: 0.243
+2026-12-01 08:18:35,620 [INFO]      k = -1: 0.224
+2026-12-01 08:18:35,621 [INFO]      k = +1: 0.121
+2026-12-01 08:18:35,621 [INFO]      k = +2: 0.117
+2026-12-01 08:18:35,621 [INFO]      k = +3: 0.102
+2026-12-01 08:18:35,621 [INFO]      k = +4: 0.026
+2026-12-01 08:18:35,621 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-01 08:18:35,621 [INFO]      0.428 0.173 0.172 0.201 0.026
+2026-12-01 08:18:35,621 [INFO]      0.488 0.241 0.108 0.161 0.002
+2026-12-01 08:18:35,621 [INFO]      0.426 0.118 0.260 0.178 0.018
+2026-12-01 08:18:35,621 [INFO]      0.386 0.146 0.139 0.306 0.023
+2026-12-01 08:18:35,621 [INFO]      0.354 0.230 0.155 0.149 0.112
+2026-12-01 08:18:35,621 [INFO]  > [Fase B] DE = 2.546811268096964 | esquecimento médio = 89.225 (padronizado: 44.2875) | memória do banco por classe = 99.1 KB
+2026-12-01 08:18:35,706 [INFO]  [Checkpoint] /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/checkpoints/checkpoint_adapter_compartilhado_cenario3_cifar100_inc20_vit_seed2002_20261201_080909.pt
+2026-12-01 08:18:35,726 [INFO]  [JSON] /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/results/results_adapter_compartilhado_cenario3_cifar100_inc20_vit_seed2002_20261201_080909.json
+Files already downloaded and verified
+Files already downloaded and verified
