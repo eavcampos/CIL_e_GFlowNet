@@ -1,0 +1,135 @@
+2026-12-03 23:50:35,652 [INFO] [Reprodutibilidade] Seed=1993 (random, numpy, torch, cudnn determinístico). Esta mesma seed também controla o sorteio das classes por tarefa.
+2026-12-03 23:50:35,652 [INFO] [Configuração] dataset=vtab | num_tasks=auto | classes_por_tarefa=10 | batch_size=48 | otimizador=SGD | device=cuda:0 | pseudo_negativos=nenhum
+2026-12-03 23:50:35,653 [INFO] === [Fase B] Braço sem adapters: gauss_ca — dataset=vtab, seed=1993 ===
+2026-12-03 23:50:35,709 [INFO] [Dataset] vtab carregado — 50 classes, 1796 imagens de treino, 8619 imagens de teste, entrada Resize(256, bicúbica) + CenterCrop(224), sem normalização (transformação do PILOT).
+2026-12-03 23:50:40,149 [INFO] Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg_in21k)
+2026-12-03 23:50:40,481 [INFO] HTTP Request: HEAD https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-12-03 23:50:40,482 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-03 23:50:40,483 [INFO] [timm/vit_base_patch16_224.augreg_in21k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+2026-12-03 23:50:40,784 [INFO] [Backbone] ViT-B/16 ImageNet-21k (vit_base_patch16_224.augreg_in21k, timm 1.0.27), congelado; dimensão de saída 768.
+2026-12-03 23:50:41,183 [INFO] [Cache phi] lido de /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/cache_phi/vtab_vit_b16_in21k_09914fa5a9.pt
+2026-12-03 23:50:41,282 [INFO] [gauss_ca] 5 épocas por tarefa, 256 amostras por classe vista, lr 0.01, momentum 0.9, lote 48, escala 16.0, ReLU False
+2026-12-03 23:50:42,986 [INFO] [Tarefa 0] gauss_ca: acurácia no teste acumulado 87.60% (1.7s)
+2026-12-03 23:50:44,541 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 1 ===
+2026-12-03 23:50:44,550 [INFO]    Acurácia CIL ................  86.21%
+2026-12-03 23:50:44,550 [INFO]    Vazamento (Lambda) ..........   1.64%
+2026-12-03 23:50:44,550 [INFO]    Vazamento balanceado ........   2.80%
+2026-12-03 23:50:44,550 [INFO]    Erro dentro da task (E_WP) ..  12.14%
+2026-12-03 23:50:44,550 [INFO]    Parcela do erro por vazamento  11.92%
+2026-12-03 23:50:44,550 [INFO]    Acurácia com oráculo de task   87.07%
+2026-12-03 23:50:44,551 [INFO]    Teto de ganho ...............   0.86 p.p.
+2026-12-03 23:50:44,551 [INFO]    Índice de direção D .........   0.018
+2026-12-03 23:50:44,551 [INFO]    Spearman(L, j-i) recência ...  -1.000
+2026-12-03 23:50:44,551 [INFO]    Spearman(L, S) semântica ....  -1.000
+2026-12-03 23:50:44,551 [INFO]      parcial, controlando j-i ..  -1.000
+2026-12-03 23:50:44,551 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 23:50:44,556 [INFO]      k = -1: 0.055
+2026-12-03 23:50:44,556 [INFO]      k = +1: 0.001
+2026-12-03 23:50:44,556 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 23:50:44,556 [INFO]      0.999 0.001
+2026-12-03 23:50:44,556 [INFO]      0.055 0.945
+2026-12-03 23:50:44,556 [INFO] [Tarefa 1] gauss_ca: acurácia no teste acumulado 86.21% (1.5s)
+2026-12-03 23:50:46,814 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 2 ===
+2026-12-03 23:50:46,814 [INFO]    Acurácia CIL ................  89.22%
+2026-12-03 23:50:46,814 [INFO]    Vazamento (Lambda) ..........   1.30%
+2026-12-03 23:50:46,814 [INFO]    Vazamento balanceado ........   2.53%
+2026-12-03 23:50:46,815 [INFO]    Erro dentro da task (E_WP) ..   9.48%
+2026-12-03 23:50:46,815 [INFO]    Parcela do erro por vazamento  12.06%
+2026-12-03 23:50:46,815 [INFO]    Acurácia com oráculo de task   89.94%
+2026-12-03 23:50:46,815 [INFO]    Teto de ganho ...............   0.71 p.p.
+2026-12-03 23:50:46,815 [INFO]    Índice de direção D .........   0.448
+2026-12-03 23:50:46,815 [INFO]    Spearman(L, j-i) recência ...   0.063
+2026-12-03 23:50:46,815 [INFO]    Spearman(L, S) semântica ....   0.395
+2026-12-03 23:50:46,815 [INFO]      parcial, controlando j-i ..   0.446
+2026-12-03 23:50:46,815 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 23:50:46,815 [INFO]      k = -2: 0.000
+2026-12-03 23:50:46,815 [INFO]      k = -1: 0.026
+2026-12-03 23:50:46,815 [INFO]      k = +1: 0.012
+2026-12-03 23:50:46,815 [INFO]      k = +2: 0.000
+2026-12-03 23:50:46,815 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 23:50:46,815 [INFO]      0.999 0.001 0.000
+2026-12-03 23:50:46,815 [INFO]      0.052 0.925 0.022
+2026-12-03 23:50:46,816 [INFO]      0.000 0.000 1.000
+2026-12-03 23:50:46,816 [INFO] [Tarefa 2] gauss_ca: acurácia no teste acumulado 89.22% (2.2s)
+2026-12-03 23:50:49,576 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 3 ===
+2026-12-03 23:50:49,576 [INFO]    Acurácia CIL ................  82.88%
+2026-12-03 23:50:49,576 [INFO]    Vazamento (Lambda) ..........   0.69%
+2026-12-03 23:50:49,576 [INFO]    Vazamento balanceado ........   2.53%
+2026-12-03 23:50:49,576 [INFO]    Erro dentro da task (E_WP) ..  16.43%
+2026-12-03 23:50:49,577 [INFO]    Parcela do erro por vazamento   4.05%
+2026-12-03 23:50:49,577 [INFO]    Acurácia com oráculo de task   83.26%
+2026-12-03 23:50:49,577 [INFO]    Teto de ganho ...............   0.39 p.p.
+2026-12-03 23:50:49,577 [INFO]    Índice de direção D .........   1.144
+2026-12-03 23:50:49,577 [INFO]    Spearman(L, j-i) recência ...   0.287
+2026-12-03 23:50:49,577 [INFO]    Spearman(L, S) semântica ....   0.381
+2026-12-03 23:50:49,577 [INFO]      parcial, controlando j-i ..   0.417
+2026-12-03 23:50:49,577 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 23:50:49,577 [INFO]      k = -3: 0.002
+2026-12-03 23:50:49,577 [INFO]      k = -2: 0.000
+2026-12-03 23:50:49,577 [INFO]      k = -1: 0.015
+2026-12-03 23:50:49,577 [INFO]      k = +1: 0.007
+2026-12-03 23:50:49,578 [INFO]      k = +2: 0.015
+2026-12-03 23:50:49,578 [INFO]      k = +3: 0.003
+2026-12-03 23:50:49,578 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 23:50:49,578 [INFO]      0.996 0.001 0.000 0.003
+2026-12-03 23:50:49,578 [INFO]      0.045 0.905 0.020 0.030
+2026-12-03 23:50:49,578 [INFO]      0.000 0.000 1.000 0.000
+2026-12-03 23:50:49,578 [INFO]      0.002 0.000 0.000 0.998
+2026-12-03 23:50:49,578 [INFO] [Tarefa 3] gauss_ca: acurácia no teste acumulado 82.88% (2.7s)
+2026-12-03 23:50:53,025 [INFO] === MÉTRICAS DE VAZAMENTO — após a tarefa 4 ===
+2026-12-03 23:50:53,026 [INFO]    Acurácia CIL ................  84.52%
+2026-12-03 23:50:53,026 [INFO]    Vazamento (Lambda) ..........   0.65%
+2026-12-03 23:50:53,026 [INFO]    Vazamento balanceado ........   2.12%
+2026-12-03 23:50:53,026 [INFO]    Erro dentro da task (E_WP) ..  14.83%
+2026-12-03 23:50:53,026 [INFO]    Parcela do erro por vazamento   4.20%
+2026-12-03 23:50:53,026 [INFO]    Acurácia com oráculo de task   84.91%
+2026-12-03 23:50:53,026 [INFO]    Teto de ganho ...............   0.38 p.p.
+2026-12-03 23:50:53,026 [INFO]    Índice de direção D .........   1.249
+2026-12-03 23:50:53,026 [INFO]    Spearman(L, j-i) recência ...   0.293
+2026-12-03 23:50:53,026 [INFO]    Spearman(L, S) semântica ....   0.351
+2026-12-03 23:50:53,026 [INFO]      parcial, controlando j-i ..   0.404
+2026-12-03 23:50:53,026 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 23:50:53,027 [INFO]      k = -4: 0.000
+2026-12-03 23:50:53,027 [INFO]      k = -3: 0.001
+2026-12-03 23:50:53,027 [INFO]      k = -2: 0.000
+2026-12-03 23:50:53,027 [INFO]      k = -1: 0.011
+2026-12-03 23:50:53,027 [INFO]      k = +1: 0.005
+2026-12-03 23:50:53,027 [INFO]      k = +2: 0.008
+2026-12-03 23:50:53,027 [INFO]      k = +3: 0.008
+2026-12-03 23:50:53,027 [INFO]      k = +4: 0.000
+2026-12-03 23:50:53,027 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 23:50:53,027 [INFO]      0.996 0.001 0.000 0.003 0.000
+2026-12-03 23:50:53,027 [INFO]      0.045 0.900 0.018 0.025 0.013
+2026-12-03 23:50:53,027 [INFO]      0.000 0.000 1.000 0.000 0.000
+2026-12-03 23:50:53,027 [INFO]      0.002 0.000 0.000 0.998 0.000
+2026-12-03 23:50:53,027 [INFO]      0.000 0.000 0.000 0.000 1.000
+2026-12-03 23:50:53,028 [INFO] [Tarefa 4] gauss_ca: acurácia no teste acumulado 84.52% (3.4s)
+2026-12-03 23:50:53,040 [INFO] === MÉTRICAS DE VAZAMENTO — final ===
+2026-12-03 23:50:53,040 [INFO]    Acurácia CIL ................  84.52%
+2026-12-03 23:50:53,040 [INFO]    Vazamento (Lambda) ..........   0.65%
+2026-12-03 23:50:53,040 [INFO]    Vazamento balanceado ........   2.12%
+2026-12-03 23:50:53,040 [INFO]    Erro dentro da task (E_WP) ..  14.83%
+2026-12-03 23:50:53,040 [INFO]    Parcela do erro por vazamento   4.20%
+2026-12-03 23:50:53,041 [INFO]    Acurácia com oráculo de task   84.91%
+2026-12-03 23:50:53,041 [INFO]    Teto de ganho ...............   0.38 p.p.
+2026-12-03 23:50:53,041 [INFO]    Índice de direção D .........   1.249
+2026-12-03 23:50:53,041 [INFO]    Spearman(L, j-i) recência ...   0.293
+2026-12-03 23:50:53,041 [INFO]    Spearman(L, S) semântica ....   0.351
+2026-12-03 23:50:53,041 [INFO]      parcial, controlando j-i ..   0.404
+2026-12-03 23:50:53,041 [INFO]    Perfil por deslocamento k = j - i:
+2026-12-03 23:50:53,041 [INFO]      k = -4: 0.000
+2026-12-03 23:50:53,041 [INFO]      k = -3: 0.001
+2026-12-03 23:50:53,041 [INFO]      k = -2: 0.000
+2026-12-03 23:50:53,041 [INFO]      k = -1: 0.011
+2026-12-03 23:50:53,041 [INFO]      k = +1: 0.005
+2026-12-03 23:50:53,041 [INFO]      k = +2: 0.008
+2026-12-03 23:50:53,042 [INFO]      k = +3: 0.008
+2026-12-03 23:50:53,042 [INFO]      k = +4: 0.000
+2026-12-03 23:50:53,042 [INFO]    Matriz L (linha = task verdadeira, coluna = task prevista):
+2026-12-03 23:50:53,042 [INFO]      0.996 0.001 0.000 0.003 0.000
+2026-12-03 23:50:53,042 [INFO]      0.045 0.900 0.018 0.025 0.013
+2026-12-03 23:50:53,042 [INFO]      0.000 0.000 1.000 0.000 0.000
+2026-12-03 23:50:53,042 [INFO]      0.002 0.000 0.000 0.998 0.000
+2026-12-03 23:50:53,042 [INFO]      0.000 0.000 0.000 0.000 1.000
+2026-12-03 23:50:53,042 [INFO]  > gauss_ca: acurácia final 84.52% | AAC incremental 86.09% | esquecimento médio 0.5
+2026-12-03 23:50:53,044 [INFO]  [JSON] /home/My_CIL/tests/My_projects/ReLat_4/nova_estrategia_1/resultados/results/results_gauss_ca_cenario8_vtab_inc10_vit_seed1993_20261203_235035.json
